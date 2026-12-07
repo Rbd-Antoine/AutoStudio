@@ -5,6 +5,7 @@ import { SpeedInsights } from '@vercel/speed-insights/next'
 import { Providers } from '@/components/Providers'
 import { ChunkReloadGuard } from '@/components/ChunkReloadGuard'
 import { TranslationGuard } from '@/components/TranslationGuard'
+import { ConsentEarlyMark } from '@/components/consent/ConsentEarlyMark'
 import { SITE_URL, CALENDLY_URL } from '@/lib/site-config'
 import './globals.css'
 
@@ -42,6 +43,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             a browser translator no longer crashes React (see each component). */}
         <ChunkReloadGuard />
         <TranslationGuard />
+        <ConsentEarlyMark />
         <style>{`:root { --font-display: var(--font-inter); }`}</style>
         {/* Warms up the TCP+TLS handshake ahead of time for third-party origins the site
             actually loads (PostHog, Meta Pixel, Calendly) — each is still deferred/lazy on

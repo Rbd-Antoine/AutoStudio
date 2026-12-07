@@ -61,10 +61,15 @@ export function CookieBanner() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [bannerOpen])
 
-  if (status === 'unknown' || !bannerOpen) return null
+  // Rendered while consent is still 'unknown' (server HTML and first client render) so a first
+  // visitor sees it at first paint; data-pending lets the CSS rule fed by ConsentEarlyMark hide
+  // it for visitors who already answered, until ConsentProvider closes it after hydration.
+  if (status === 'decided' && !bannerOpen) return null
 
   return (
     <div
+      data-cookie-banner=""
+      data-pending={status === 'unknown' ? '' : undefined}
       role="dialog"
       aria-modal="false"
       aria-label="Préférences de cookies"

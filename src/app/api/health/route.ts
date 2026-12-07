@@ -27,6 +27,10 @@ const REQUIRED = [
   'STRIPE_PRICE_PACK_150',
   'STRIPE_PRICE_PACK_400',
   'CRON_SECRET',
+  // Publisher identity on the legal notice and terms (site-config.ts): required before charging.
+  'LEGAL_OWNER_NAME',
+  'LEGAL_TAX_ID',
+  'LEGAL_VAT',
 ] as const
 
 // The site works without them: Google sign-in (the button hides), videos, analytics, ads.
@@ -43,6 +47,7 @@ const OPTIONAL = [
   'OPS_ALERT_EMAIL',
   'VEHICLE_PROTECTION_URL',
   'VEHICLE_PROTECTION_TOKEN',
+  'LEGAL_PUBLICATION_DIRECTOR',
 ] as const
 
 function present(key: string): boolean {

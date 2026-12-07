@@ -258,3 +258,10 @@
     animation-duration: 1s !important;
   }
 }
+
+/* Visitor who already answered the cookie banner (ConsentEarlyMark): hide the server-rendered
+   banner until hydration confirms the stored choice. Only while pending, so reopening it from
+   the footer still works. */
+html[data-consent-stored] [data-cookie-banner][data-pending] {
+  display: none;
+}

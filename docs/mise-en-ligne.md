@@ -70,6 +70,9 @@ la base de test et contient `DEV_AUTH_BYPASS`.
 | `STRIPE_PRICE_PACK_50`, `STRIPE_PRICE_PACK_150`, `STRIPE_PRICE_PACK_400` | Identifiant du prix unique de chaque pack de crédits. |
 | `CRON_SECRET` | Valeur aléatoire longue (`openssl rand -hex 32`). Vercel l'envoie aux tâches planifiées, qui refusent de tourner sans elle. |
 | `SUPERUSER_EMAILS` | Adresses des administrateurs (crédits illimités, pages admin), séparées par des virgules. Comptent seulement une fois l'email vérifié. |
+| `LEGAL_OWNER_NAME` | Nom et prénom de l'entrepreneur individuel qui exploite AutoStudio (mentions légales, CGU). |
+| `LEGAL_TAX_ID` | Son NIF. |
+| `LEGAL_VAT` | Numéro de TVA intracommunautaire, ou la mention d'exonération qui s'applique (art. 53.º CIVA). |
 
 Facultatives :
 
@@ -82,6 +85,7 @@ Facultatives :
 | `NEXT_PUBLIC_POSTHOG_KEY`, `NEXT_PUBLIC_POSTHOG_HOST` | Statistiques. Le serveur n'envoie qu'en production Vercel. |
 | `NEXT_PUBLIC_META_PIXEL_ID`, `META_CAPI_ACCESS_TOKEN`, `FACEBOOK_DOMAIN_VERIFICATION` | Meta. |
 | `NEXT_PUBLIC_CALENDLY_URL` | Prise de rendez-vous sur l'accueil (masquée sans elle). |
+| `LEGAL_PUBLICATION_DIRECTOR` | Directeur de la publication, si ce n'est pas l'exploitant (par défaut : `LEGAL_OWNER_NAME`). |
 | `VEHICLE_PROTECTION_URL`, `VEHICLE_PROTECTION_TOKEN` | Service GPU qui remet la voiture photographiée dans le rendu ([vehicle-protection.md](vehicle-protection.md)). À n'activer qu'après le banc d'essai décrit là-bas. |
 
 Les variables `NEXT_PUBLIC_*` sont lues à la construction : redéployer après les avoir ajoutées.
@@ -143,8 +147,8 @@ les annulations ne sont rattrapés que par le webhook : traiter l'alerte le jour
 
 ## 6. Avant d'ouvrir au public
 
-- Pages légales : remplir `LEGAL_ENTITY` dans `src/lib/site-config.ts` (nom, NIF, TVA, directeur
-  de la publication). Obligatoire avant d'encaisser.
+- Pages légales : définir `LEGAL_OWNER_NAME`, `LEGAL_TAX_ID` et `LEGAL_VAT` dans Vercel (section 2),
+  puis redéployer. Obligatoire avant d'encaisser. Vérifier `/legal/mentions` et `/legal/terms`.
 - Faire un vrai parcours : inscription, email de vérification reçu, un rendu, une retouche, un
   achat de pack avec une vraie carte (puis remboursement dans Stripe), désinscription depuis un
   email de relance.

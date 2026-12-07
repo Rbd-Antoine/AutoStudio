@@ -49,12 +49,17 @@ export const GOOGLE_SIGN_IN_ENABLED = !!process.env.GOOGLE_CLIENT_ID && !!proces
 // Publisher identity, shown on the legal notice (/legal/mentions) and in the terms. Required
 // before taking payments: the owner's legal name, the NIF (Portuguese tax number), the VAT
 // number or the exemption that applies, and the publication director. Empty fields are not
-// displayed.
+// displayed. Read from the environment, like the rest of this file, so the owner fills them in
+// Vercel without a commit; /api/health reports LEGAL_* as required until they are set. The
+// legal pages are static: a change shows after the next deployment.
+const ownerName = process.env.LEGAL_OWNER_NAME?.trim() || '' // nom et prénom de l'entrepreneur individuel
+
 export const LEGAL_ENTITY = {
   tradeName:           'AutoStudio',
-  ownerName:           '', // nom et prénom de l'entrepreneur individuel
-  taxId:               '', // NIF
-  vat:                 '', // n° de TVA intracommunautaire, ou mention d'exonération (art. 53.º CIVA)
-  publicationDirector: '',
+  ownerName,
+  taxId:               process.env.LEGAL_TAX_ID?.trim() || '', // NIF
+  vat:                 process.env.LEGAL_VAT?.trim() || '', // n° de TVA intracommunautaire, ou mention d'exonération (art. 53.º CIVA)
+  // An individual entrepreneur is the publication director unless someone else is named.
+  publicationDirector: process.env.LEGAL_PUBLICATION_DIRECTOR?.trim() || ownerName,
   address:             ['201 Rua Saraiva de Carvalho', '1250-247 Lisbonne', 'Portugal'],
 }

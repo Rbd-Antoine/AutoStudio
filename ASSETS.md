@@ -31,6 +31,21 @@ Aucun crédit CC-BY n'est donc nécessaire dans le footer pour l'instant.
 - Ces rendus contiennent les fonds de `public/background/` redessinés par le modèle : la réserve de
   licence Freepik notée plus haut s'applique aussi à eux.
 
+## Anciens fonds Freepik retirés (05/12/2026)
+
+Les quatre anciens fonds (hangar, parking souterrain, pièce vide, garage néon) ont été supprimés de
+`public/background/` : l'éditeur ne s'en sert plus depuis le 24/11 (`src/lib/carBackgrounds.ts`) et
+aucune page ne les affichait. `prepare_assets.py` ne peut donc plus être relancé tel quel.
+
+**Restent en ligne**, dessinés sur ces fonds, donc toujours sous la réserve de licence Freepik :
+11 des 16 images de guides (`public/guides/images/`) : `changer-fond-photo-voiture`,
+`enlever-arriere-plan-photo-voiture`, `logiciel-retouche-photo-voiture`, `studio-photo-voiture`,
+`photo-voiture-fond-blanc`, `eclairage-photo-voiture`, `retouche-photo-voiture-ia`,
+`photo-voiture-fond-noir`, `photo-voiture-concession`, `photo-annonce-voiture`,
+`nombre-photos-annonce-voiture` ; et les `after.webp` de `public/showcase/voitures/`. Avant
+l'ouverture : soit le propriétaire confirme une licence Freepik Premium, soit ces images sont
+refaites sur les fonds générés (rendus Gemini payants, budget à fixer).
+
 ## Voitures premium du 23/11/2026
 
 - `public/showcase/premium/*/before.webp` : photos « avant » générées par Gemini pour la démonstration

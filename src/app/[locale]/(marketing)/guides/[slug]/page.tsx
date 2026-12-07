@@ -84,9 +84,9 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
 
       <article className="mx-auto max-w-3xl px-4 pb-20 pt-32 sm:px-8">
         <nav aria-label="Fil d'Ariane" className="text-xs text-[#9A968E]">
-          <Link href="/" className="hover:text-[#ECE8E1]">Accueil</Link>
+          <Link href="/" className="hit-area relative hover:text-[#ECE8E1]">Accueil</Link>
           <span className="mx-2">/</span>
-          <Link href="/guides" className="hover:text-[#ECE8E1]">Guides</Link>
+          <Link href="/guides" className="hit-area relative hover:text-[#ECE8E1]">Guides</Link>
           <span className="mx-2">/</span>
           <span className="text-[#CFCAC1]">{categorie}</span>
         </nav>

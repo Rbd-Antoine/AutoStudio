@@ -258,7 +258,7 @@ export function StudioLanding({ plans }: { plans: StudioPlan[] }) {
                 )
               })}
             </div>
-            <Link href="/pricing" className="mt-6 inline-block text-sm underline underline-offset-4 transition-colors hover:text-[#F2A93B]" style={{ color: C.ash }}>
+            <Link href="/pricing" className="hit-area relative mt-6 inline-block text-sm underline underline-offset-4 transition-colors hover:text-[#F2A93B]" style={{ color: C.ash }}>
               {t('tarifs.details')}
             </Link>
           </div>

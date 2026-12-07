@@ -254,7 +254,11 @@ export default function AppLayoutClient({
             plain flex column, so the banners just push `main` down normally. */}
         {!emailVerified && <VerifyReminderBanner />}
         <PromoBanner ctaHref="/app/billing" />
-        <main className="flex-1 min-w-0 overflow-auto pb-16 lg:pb-0">{children}</main>
+        {/* Below lg the window scrolls, not main (the layout is min-h-screen, not h-screen), so
+            overflow-auto made main a scroll container that never scrolls and broke every sticky
+            child (the editor's Generate button). overflow-x: clip still cuts wide content
+            without making main a scroll container. lg+ unchanged. */}
+        <main className="flex-1 min-w-0 overflow-x-clip lg:overflow-auto pb-16 lg:pb-0">{children}</main>
       </div>
 
       <nav className="lg:hidden fixed bottom-0 inset-x-0 z-20 h-16 bg-white border-t border-accent-100 flex">
@@ -265,7 +269,7 @@ export default function AppLayoutClient({
               className={cn('flex-1 flex flex-col items-center justify-center gap-0.5 transition-colors',
                 active ? 'text-accent-600' : 'text-charcoal/40')}>
               <it.icon className="w-5 h-5" strokeWidth={1.75} />
-              <span className="text-[10px] font-medium">{it.label}</span>
+              <span className="text-[11px] font-medium">{it.label}</span>
             </Link>
           )
         })}

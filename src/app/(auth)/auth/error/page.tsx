@@ -75,7 +75,7 @@ function ErrorContent() {
         dangerouslySetInnerHTML={{ __html: meta.description }}
       />
 
-      <div className="mt-2 text-[11px] uppercase tracking-widest text-charcoal/35 font-mono">
+      <div className="mt-2 text-xs uppercase tracking-widest text-charcoal/35 font-mono">
         Code: {errorKey}
       </div>
 

@@ -31,7 +31,7 @@ function CategoryToggle({ title, description, checked, onToggle }: {
         aria-label={`Autoriser : ${title}`}
         onClick={onToggle}
         className={cn(
-          'shrink-0 w-11 h-6 rounded-full transition-colors relative',
+          'hit-area shrink-0 w-11 h-6 rounded-full transition-colors relative',
           checked ? 'bg-accent-500' : 'bg-offwhite/15',
         )}
       >
@@ -73,15 +73,27 @@ export function CookieBanner() {
       role="dialog"
       aria-modal="false"
       aria-label="Préférences de cookies"
-      className="fixed inset-x-0 bottom-0 z-[100] px-4 pb-4 sm:px-6 sm:pb-6"
+      className="fixed inset-x-0 bottom-0 z-[100] px-3 pb-3 sm:px-6 sm:pb-6"
     >
       <div
-        className="mx-auto max-w-3xl rounded-3xl border border-charcoal/[0.10] bg-white shadow-card-hover p-5 sm:p-6"
-        style={{ paddingBottom: 'calc(1.25rem + env(safe-area-inset-bottom))' }}
+        className="mx-auto max-w-3xl rounded-2xl sm:rounded-3xl border border-charcoal/[0.10] bg-white shadow-card-hover p-4 sm:p-6"
+        style={{ paddingBottom: 'calc(1rem + env(safe-area-inset-bottom))' }}
       >
         {!showDetails ? (
           <>
-            <p className="text-sm text-charcoal/70 leading-relaxed mb-4">
+            {/* On a phone the full notice below took half the first screen (mobile audit,
+                2026-12-07): this short version keeps what consent needs (purposes, PostHog,
+                Meta and the transfer to Meta, a link to the full policy); the categories are
+                spelled out under « Personnaliser » and in the cookie policy. */}
+            <p className="sm:hidden text-sm text-charcoal/70 leading-relaxed mb-3">
+              Avec votre accord, nous utilisons des cookies de mesure d&apos;audience (PostHog) et
+              marketing (Meta, avec transfert de données à Meta). Les cookies nécessaires restent
+              toujours actifs.{' '}
+              <Link href="/legal/cookies" className="underline hover:text-charcoal">
+                En savoir plus
+              </Link>
+            </p>
+            <p className="hidden sm:block text-sm text-charcoal/70 leading-relaxed mb-4">
               Nous utilisons des cookies nécessaires au fonctionnement d&apos;AutoStudio et, avec votre
               consentement, des cookies de mesure d&apos;audience (PostHog) pour améliorer le site et
               des cookies marketing (Meta/Facebook) pour mesurer l&apos;efficacité de nos publicités ;
@@ -95,9 +107,11 @@ export function CookieBanner() {
               </Link>
               .
             </p>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            {/* Phone: refuse and accept side by side at the same size, « Personnaliser » full
+                width under them (two rows instead of three). From sm: one row of three. */}
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-2.5">
               <button onClick={rejectAll} className={PRIMARY_BUTTON}>Tout refuser</button>
-              <button onClick={() => setShowDetails(true)} className={OUTLINE_BUTTON}>Personnaliser</button>
+              <button onClick={() => setShowDetails(true)} className={cn(OUTLINE_BUTTON, 'col-span-2 order-last sm:col-span-1 sm:order-none')}>Personnaliser</button>
               <button onClick={acceptAll} className={PRIMARY_BUTTON}>Tout accepter</button>
             </div>
           </>

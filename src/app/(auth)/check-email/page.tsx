@@ -108,7 +108,7 @@ function CheckEmailContent() {
 
       <div className="mt-8 pt-6 border-t border-charcoal/[0.07]">
         <button onClick={backToSignIn} disabled={signingOut}
-          className="text-sm text-charcoal/40 hover:text-accent-600 transition-colors disabled:opacity-60">
+          className="hit-area relative text-sm text-charcoal/40 hover:text-accent-600 transition-colors disabled:opacity-60">
           ← Retour à la connexion
         </button>
       </div>

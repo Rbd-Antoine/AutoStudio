@@ -350,7 +350,7 @@ export default function BillingPage() {
               <button
                 onClick={openPortal}
                 disabled={portalLoading || !workspace}
-                className="text-accent-600 hover:text-accent-700 disabled:opacity-50 inline-flex items-center gap-1 text-sm font-medium"
+                className="hit-area relative text-accent-600 hover:text-accent-700 disabled:opacity-50 inline-flex items-center gap-1 text-sm font-medium"
               >
                 Gérer mon plan
                 <ExternalLink className="w-3 h-3" strokeWidth={1.75} />
@@ -385,7 +385,7 @@ export default function BillingPage() {
               <button
                 onClick={() => setShowTopUp(true)}
                 disabled={!workspace}
-                className="rounded-lg bg-accent-500 hover:bg-accent-600 disabled:opacity-50 text-white px-3 py-1.5 text-xs font-semibold flex items-center gap-1.5 transition-colors"
+                className="rounded-lg bg-accent-500 hover:bg-accent-600 disabled:opacity-50 text-white px-3 py-2.5 text-xs font-semibold flex items-center gap-1.5 transition-colors"
               >
                 <Plus className="w-3 h-3" strokeWidth={2.5} />
                 Recharger

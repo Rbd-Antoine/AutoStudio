@@ -114,7 +114,7 @@ export default function BrandKitPage() {
               onChange={e => { const f = e.target.files?.[0]; if (f) handleFile(f) }}
             />
             <div>
-              <button onClick={() => fileRef.current?.click()} className="text-sm font-medium text-accent-600 hover:text-accent-700">
+              <button onClick={() => fileRef.current?.click()} className="hit-area relative text-sm font-medium text-accent-600 hover:text-accent-700">
                 {displayedLogo ? 'Changer le logo' : 'Importer un logo'}
               </button>
               <p className="text-xs text-charcoal/40 mt-1">PNG avec fond transparent recommandé · 5 Mo max</p>
@@ -130,7 +130,7 @@ export default function BrandKitPage() {
               type="color"
               value={primaryColor}
               onChange={e => setPrimaryColor(e.target.value)}
-              className="w-12 h-12 rounded-xl cursor-pointer bg-transparent border-0 p-0"
+              className="w-12 h-12 shrink-0 rounded-xl cursor-pointer bg-transparent border-0 p-0"
             />
             <input
               type="text"

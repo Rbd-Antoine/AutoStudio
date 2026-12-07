@@ -23,7 +23,7 @@ function Slider({ id, label, value, min, max, step, unit, onChange }: { id: stri
         <span className="text-lg font-semibold tabular-nums" style={{ color: C.chalk }}>{value} <span className="text-xs font-normal" style={{ color: C.ash }}>{unit}</span></span>
       </div>
       <input id={id} type="range" min={min} max={max} step={step} value={value} onChange={e => onChange(Number(e.target.value))}
-        className="mt-2 w-full accent-[#F2A93B]" />
+        className="mt-1 h-8 w-full accent-[#F2A93B]" />
     </div>
   )
 }

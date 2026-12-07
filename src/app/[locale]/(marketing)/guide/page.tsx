@@ -88,7 +88,7 @@ export default function GuidePage() {
 
       <div className="page-container max-w-6xl">
         <nav className="flex items-center gap-1.5 text-xs text-charcoal/40 mb-6" aria-label="Fil d'ariane">
-          <Link href="/" className="hover:text-charcoal/70">Accueil</Link>
+          <Link href="/" className="hit-area relative hover:text-charcoal/70">Accueil</Link>
           <span>/</span>
           <span className="text-charcoal/60">Guide</span>
         </nav>

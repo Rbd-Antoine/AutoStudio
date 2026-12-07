@@ -74,30 +74,30 @@ export function Footer() {
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-8">
             <div>
               <h4 className={k('text-xs font-semibold uppercase tracking-widest text-charcoal/30 mb-4', 'text-xs font-semibold uppercase tracking-widest text-[#9A968E] mb-4')}>Produit</h4>
-              <ul className="flex flex-col gap-2.5">
-                <li><Link href="/features" className={k('text-sm text-charcoal/50 hover:text-charcoal/90 transition-colors', 'text-sm text-[#CFCAC1] hover:text-[#F2A93B] transition-colors')}>Fonctionnalités</Link></li>
-                <li><Link href="/#tarifs" className={k('text-sm text-charcoal/50 hover:text-charcoal/90 transition-colors', 'text-sm text-[#CFCAC1] hover:text-[#F2A93B] transition-colors')}>Tarifs</Link></li>
-                <li><Link href="/guide" className={k('text-sm text-charcoal/50 hover:text-charcoal/90 transition-colors', 'text-sm text-[#CFCAC1] hover:text-[#F2A93B] transition-colors')}>Guide utilisateur</Link></li>
-                {showGuides && <li><Link href="/guides" className={k('text-sm text-charcoal/50 hover:text-charcoal/90 transition-colors', 'text-sm text-[#CFCAC1] hover:text-[#F2A93B] transition-colors')}>Guides photo</Link></li>}
+              <ul className="flex flex-col">
+                <li><Link href="/features" className={k('inline-block py-1.5 text-sm text-charcoal/50 hover:text-charcoal/90 transition-colors', 'inline-block py-1.5 text-sm text-[#CFCAC1] hover:text-[#F2A93B] transition-colors')}>Fonctionnalités</Link></li>
+                <li><Link href="/#tarifs" className={k('inline-block py-1.5 text-sm text-charcoal/50 hover:text-charcoal/90 transition-colors', 'inline-block py-1.5 text-sm text-[#CFCAC1] hover:text-[#F2A93B] transition-colors')}>Tarifs</Link></li>
+                <li><Link href="/guide" className={k('inline-block py-1.5 text-sm text-charcoal/50 hover:text-charcoal/90 transition-colors', 'inline-block py-1.5 text-sm text-[#CFCAC1] hover:text-[#F2A93B] transition-colors')}>Guide utilisateur</Link></li>
+                {showGuides && <li><Link href="/guides" className={k('inline-block py-1.5 text-sm text-charcoal/50 hover:text-charcoal/90 transition-colors', 'inline-block py-1.5 text-sm text-[#CFCAC1] hover:text-[#F2A93B] transition-colors')}>Guides photo</Link></li>}
               </ul>
             </div>
             <div>
               <h4 className={k('text-xs font-semibold uppercase tracking-widest text-charcoal/30 mb-4', 'text-xs font-semibold uppercase tracking-widest text-[#9A968E] mb-4')}>Entreprise</h4>
-              <ul className="flex flex-col gap-2.5">
-                <li><Link href="/about" className={k('text-sm text-charcoal/50 hover:text-charcoal/90 transition-colors', 'text-sm text-[#CFCAC1] hover:text-[#F2A93B] transition-colors')}>À propos</Link></li>
-                <li><Link href="/blog" className={k('text-sm text-charcoal/50 hover:text-charcoal/90 transition-colors', 'text-sm text-[#CFCAC1] hover:text-[#F2A93B] transition-colors')}>Blog</Link></li>
-                <li><Link href="/contact" className={k('text-sm text-charcoal/50 hover:text-charcoal/90 transition-colors', 'text-sm text-[#CFCAC1] hover:text-[#F2A93B] transition-colors')}>Contact</Link></li>
+              <ul className="flex flex-col">
+                <li><Link href="/about" className={k('inline-block py-1.5 text-sm text-charcoal/50 hover:text-charcoal/90 transition-colors', 'inline-block py-1.5 text-sm text-[#CFCAC1] hover:text-[#F2A93B] transition-colors')}>À propos</Link></li>
+                <li><Link href="/blog" className={k('inline-block py-1.5 text-sm text-charcoal/50 hover:text-charcoal/90 transition-colors', 'inline-block py-1.5 text-sm text-[#CFCAC1] hover:text-[#F2A93B] transition-colors')}>Blog</Link></li>
+                <li><Link href="/contact" className={k('inline-block py-1.5 text-sm text-charcoal/50 hover:text-charcoal/90 transition-colors', 'inline-block py-1.5 text-sm text-[#CFCAC1] hover:text-[#F2A93B] transition-colors')}>Contact</Link></li>
               </ul>
             </div>
             <div>
               <h4 className={k('text-xs font-semibold uppercase tracking-widest text-charcoal/30 mb-4', 'text-xs font-semibold uppercase tracking-widest text-[#9A968E] mb-4')}>Légal</h4>
-              <ul className="flex flex-col gap-2.5">
-                <li><Link href="/legal/terms" className={k('text-sm text-charcoal/50 hover:text-charcoal/90 transition-colors', 'text-sm text-[#CFCAC1] hover:text-[#F2A93B] transition-colors')}>Conditions générales</Link></li>
-                <li><Link href="/legal/privacy" className={k('text-sm text-charcoal/50 hover:text-charcoal/90 transition-colors', 'text-sm text-[#CFCAC1] hover:text-[#F2A93B] transition-colors')}>Confidentialité</Link></li>
-                <li><Link href="/legal/cookies" className={k('text-sm text-charcoal/50 hover:text-charcoal/90 transition-colors', 'text-sm text-[#CFCAC1] hover:text-[#F2A93B] transition-colors')}>Cookies</Link></li>
-                <li><Link href="/legal/mentions" className={k('text-sm text-charcoal/50 hover:text-charcoal/90 transition-colors', 'text-sm text-[#CFCAC1] hover:text-[#F2A93B] transition-colors')}>Mentions légales</Link></li>
+              <ul className="flex flex-col">
+                <li><Link href="/legal/terms" className={k('inline-block py-1.5 text-sm text-charcoal/50 hover:text-charcoal/90 transition-colors', 'inline-block py-1.5 text-sm text-[#CFCAC1] hover:text-[#F2A93B] transition-colors')}>Conditions générales</Link></li>
+                <li><Link href="/legal/privacy" className={k('inline-block py-1.5 text-sm text-charcoal/50 hover:text-charcoal/90 transition-colors', 'inline-block py-1.5 text-sm text-[#CFCAC1] hover:text-[#F2A93B] transition-colors')}>Confidentialité</Link></li>
+                <li><Link href="/legal/cookies" className={k('inline-block py-1.5 text-sm text-charcoal/50 hover:text-charcoal/90 transition-colors', 'inline-block py-1.5 text-sm text-[#CFCAC1] hover:text-[#F2A93B] transition-colors')}>Cookies</Link></li>
+                <li><Link href="/legal/mentions" className={k('inline-block py-1.5 text-sm text-charcoal/50 hover:text-charcoal/90 transition-colors', 'inline-block py-1.5 text-sm text-[#CFCAC1] hover:text-[#F2A93B] transition-colors')}>Mentions légales</Link></li>
                 <li>
-                  <button onClick={openBanner} className={k('text-sm text-charcoal/50 hover:text-charcoal/90 transition-colors text-left', 'text-sm text-[#CFCAC1] hover:text-[#F2A93B] transition-colors text-left')}>
+                  <button onClick={openBanner} className={k('inline-block py-1.5 text-sm text-charcoal/50 hover:text-charcoal/90 transition-colors text-left', 'inline-block py-1.5 text-sm text-[#CFCAC1] hover:text-[#F2A93B] transition-colors text-left')}>
                     Gérer les cookies
                   </button>
                 </li>

@@ -52,7 +52,7 @@ export default function ForgotPasswordPage() {
   return (
     <div>
       <div className="mb-8">
-        <div className="text-[11px] font-semibold tracking-[0.16em] uppercase text-accent-500 mb-2">
+        <div className="text-xs font-semibold tracking-[0.16em] uppercase text-accent-500 mb-2">
           Mot de passe oublié
         </div>
         <h1 className="font-display font-bold tracking-tight text-3xl xl:text-4xl leading-[1.1] text-charcoal">
@@ -65,7 +65,7 @@ export default function ForgotPasswordPage() {
 
       <form onSubmit={submit} className="space-y-4">
         <div className="space-y-1.5">
-          <label htmlFor="email" className="text-[11px] font-semibold tracking-widest uppercase text-charcoal/50">
+          <label htmlFor="email" className="text-xs font-semibold tracking-widest uppercase text-charcoal/50">
             Email
           </label>
           <div className="relative">
@@ -98,7 +98,7 @@ export default function ForgotPasswordPage() {
       </form>
 
       <div className="mt-6 text-center">
-        <Link href="/signin" className="text-sm text-charcoal/40 hover:text-accent-600 transition-colors">
+        <Link href="/signin" className="hit-area relative text-sm text-charcoal/40 hover:text-accent-600 transition-colors">
           ← Retour à la connexion
         </Link>
       </div>

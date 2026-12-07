@@ -459,7 +459,9 @@ export default function EditorClient() {
   return (
     <div className="min-h-screen bg-offwhite text-charcoal">
       {/* Topbar */}
-      <header className="sticky top-0 z-10 flex items-center justify-between h-16 sm:h-20 px-3 sm:px-5 border-b border-accent-100 bg-white/95 backdrop-blur-xl">
+      {/* Phone: the header scrolls away (max-lg:static) to leave room for the photo, the
+          backgrounds and the sticky Generate button above the tab bar. */}
+      <header className="max-lg:static sticky top-0 z-10 flex items-center justify-between h-16 sm:h-20 px-3 sm:px-5 border-b border-accent-100 bg-white/95 backdrop-blur-xl">
         <Link href="/app" className="flex items-center gap-2 text-charcoal/45 hover:text-charcoal text-sm transition-colors shrink-0">
           <ArrowLeft className="w-4 h-4" />
           <span className="hidden sm:inline">Tableau de bord</span>
@@ -777,7 +779,7 @@ export default function EditorClient() {
           )}
 
           {/* Characteristics */}
-          <div className="order-8 lg:order-none rounded-2xl border border-accent-100 bg-white overflow-hidden shadow-sm">
+          <div className="order-6 lg:order-none rounded-2xl border border-accent-100 bg-white overflow-hidden shadow-sm">
             <div className="px-5 py-4 border-b border-accent-100 flex items-center gap-2">
               <PenLine className="w-4 h-4 text-accent-500" strokeWidth={1.75} />
               <div>
@@ -943,7 +945,7 @@ export default function EditorClient() {
                   aria-label="Ajouter mon logo sur les rendus"
                   onClick={() => saveLogoPref(!logoOn, logoCorner)}
                   className={cn(
-                    'relative w-11 h-6 rounded-full transition-colors shrink-0',
+                    'hit-area relative w-11 h-6 rounded-full transition-colors shrink-0',
                     'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2',
                     logoOn ? 'bg-accent-500' : 'bg-charcoal/15',
                   )}
@@ -967,7 +969,7 @@ export default function EditorClient() {
               ) : (
                 <div className="flex items-center gap-4">
                   {/* A miniature of the render frame: pick the corner where the logo goes. */}
-                  <div className={cn('relative w-28 aspect-[4/3] rounded-lg border bg-offwhite shrink-0 transition-opacity', logoOn ? 'border-accent-200' : 'border-accent-100 opacity-50')}>
+                  <div className={cn('relative w-36 aspect-[4/3] rounded-lg border bg-offwhite shrink-0 transition-opacity', logoOn ? 'border-accent-200' : 'border-accent-100 opacity-50')}>
                     {LOGO_CORNERS.map(c => {
                       const active = logoOn && logoCorner === c.id
                       return (
@@ -977,7 +979,7 @@ export default function EditorClient() {
                           aria-pressed={logoCorner === c.id}
                           onClick={() => saveLogoPref(true, c.id)}
                           className={cn(
-                            'absolute w-9 h-6 rounded-md flex items-center justify-center transition-all',
+                            'absolute w-11 h-8 rounded-md flex items-center justify-center transition-all',
                             c.id.startsWith('top') ? 'top-1.5' : 'bottom-1.5',
                             c.id.endsWith('left') ? 'left-1.5' : 'right-1.5',
                             active ? 'bg-white ring-2 ring-accent-500 shadow-sm' : 'hover:bg-white/80',
@@ -985,7 +987,7 @@ export default function EditorClient() {
                         >
                           {active ? (
                             // eslint-disable-next-line @next/next/no-img-element
-                            <img src={brandLogo} alt="" className="max-w-[30px] max-h-[18px] object-contain" />
+                            <img src={brandLogo} alt="" className="max-w-[36px] max-h-[22px] object-contain" />
                           ) : (
                             <span className="w-4 h-1.5 rounded-full bg-charcoal/15" />
                           )}
@@ -1008,8 +1010,12 @@ export default function EditorClient() {
             onClick={handleGenerate}
             disabled={!canGenerate}
             className={cn(
-              'order-6 lg:order-none w-full flex items-center justify-center gap-2 py-4 rounded-2xl font-semibold text-sm transition-all',
+              'order-7 lg:order-none w-full flex items-center justify-center gap-2 py-4 rounded-2xl font-semibold text-sm transition-all',
               'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2',
+              // On a phone the button sits below the five backgrounds and the logo card, about
+              // one and a half screens down: once a photo is chosen it sticks just above the
+              // bottom tab bar (h-16) so it stays in reach while the dealer picks a background.
+              files.length > 0 && 'max-lg:sticky max-lg:bottom-[calc(4rem+0.75rem)] max-lg:z-10 max-lg:shadow-lg',
               canGenerate
                 ? 'bg-accent-500 hover:bg-accent-600 text-white shadow-sm hover:shadow-md cursor-pointer'
                 : 'bg-accent-100 text-accent-300 cursor-not-allowed border border-accent-200',
@@ -1030,14 +1036,14 @@ export default function EditorClient() {
           </button>
 
           {gen.status === 'loading' && (
-            <p className="order-7 lg:order-none text-xs text-center text-charcoal/35 leading-relaxed">
+            <p className="order-8 lg:order-none text-xs text-center text-charcoal/35 leading-relaxed">
               L&apos;IA remplace l&apos;arrière-plan de vos photos, la voiture reste inchangée.<br />
               Comptez 30 à 90 secondes selon le nombre de photos.
             </p>
           )}
 
           {files.length === 0 && gen.status !== 'loading' && (
-            <p className="order-7 lg:order-none text-xs text-center text-charcoal/30">
+            <p className="order-8 lg:order-none text-xs text-center text-charcoal/30">
               Téléchargez d&apos;abord une ou plusieurs photos de votre véhicule
             </p>
           )}

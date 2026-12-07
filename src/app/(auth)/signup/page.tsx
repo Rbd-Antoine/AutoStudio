@@ -88,7 +88,7 @@ export default function SignUpPage() {
   return (
     <div>
       <div className="mb-7">
-        <div className="text-[11px] font-semibold tracking-[0.16em] uppercase text-accent-500 mb-2">
+        <div className="text-xs font-semibold tracking-[0.16em] uppercase text-accent-500 mb-2">
           Essai gratuit
         </div>
         <h1 className="font-display font-bold tracking-tight text-3xl xl:text-4xl leading-[1.1] text-charcoal">
@@ -126,15 +126,15 @@ export default function SignUpPage() {
         </Field>
 
         <div className="space-y-1.5">
-          <label className="text-[11px] font-semibold tracking-widest uppercase text-charcoal/50">Mot de passe</label>
+          <label className="text-xs font-semibold tracking-widest uppercase text-charcoal/50">Mot de passe</label>
           <div className="relative">
             <KeyRound className="w-4 h-4 text-charcoal/35 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" strokeWidth={1.75} />
             <input type="password" required autoComplete="new-password" value={password}
               onChange={e => setPassword(e.target.value)} placeholder="8 caractères minimum" className="auth-input" />
           </div>
-          {pwdError && <p className="text-[11px] text-rose-500">{pwdError}</p>}
+          {pwdError && <p className="text-xs text-rose-500">{pwdError}</p>}
           {!pwdError && password.length >= 8 && (
-            <p className="text-[11px] text-accent-600 flex items-center gap-1">
+            <p className="text-xs text-accent-600 flex items-center gap-1">
               <Check className="w-3 h-3" strokeWidth={3} /> Parfait
             </p>
           )}
@@ -152,7 +152,7 @@ export default function SignUpPage() {
           }
         </button>
 
-        <p className="text-[11px] text-charcoal/40 text-center leading-relaxed">
+        <p className="text-xs text-charcoal/40 text-center leading-relaxed">
           En créant un compte, vous acceptez nos{' '}
           <Link href="/legal/terms" className="text-charcoal/60 underline-offset-2 hover:underline">CGU</Link>
           {' '}et notre{' '}
@@ -194,7 +194,7 @@ export default function SignUpPage() {
 function Field({ label, icon: Icon, children }: { label: string; icon: typeof Mail; children: React.ReactNode }) {
   return (
     <div className="space-y-1.5">
-      <label className="text-[11px] font-semibold tracking-widest uppercase text-charcoal/50">{label}</label>
+      <label className="text-xs font-semibold tracking-widest uppercase text-charcoal/50">{label}</label>
       <div className="relative">
         <Icon className="w-4 h-4 text-charcoal/35 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" strokeWidth={1.75} />
         {children}

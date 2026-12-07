@@ -7,7 +7,7 @@ export function LegalPageLayout({
     <div className="pt-32 pb-20 bg-offwhite">
       <div className="page-container max-w-3xl">
         <nav className="flex items-center gap-1.5 text-xs text-charcoal/40 mb-6">
-          <Link href="/" className="hover:text-charcoal/70">Accueil</Link>
+          <Link href="/" className="hit-area relative hover:text-charcoal/70">Accueil</Link>
           <span>/</span>
           <span className="text-charcoal/60">{title}</span>
         </nav>

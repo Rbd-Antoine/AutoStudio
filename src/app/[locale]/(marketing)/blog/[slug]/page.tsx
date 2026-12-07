@@ -96,14 +96,14 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
       <div className="page-container max-w-3xl">
         {/* Breadcrumb */}
         <nav className="flex items-center gap-1.5 text-xs text-charcoal/40 mb-6" aria-label="Fil d'ariane">
-          <Link href="/" className="hover:text-charcoal/70">Accueil</Link>
+          <Link href="/" className="hit-area relative hover:text-charcoal/70">Accueil</Link>
           <span>/</span>
-          <Link href="/blog" className="hover:text-charcoal/70">Blog</Link>
+          <Link href="/blog" className="hit-area relative hover:text-charcoal/70">Blog</Link>
           <span>/</span>
           <span className="text-charcoal/60 truncate">{title}</span>
         </nav>
 
-        <Link href="/blog" className="inline-flex items-center gap-1.5 text-sm text-charcoal/50 hover:text-charcoal mb-8">
+        <Link href="/blog" className="hit-area relative inline-flex items-center gap-1.5 text-sm text-charcoal/50 hover:text-charcoal mb-8">
           <ArrowLeft className="w-3.5 h-3.5" strokeWidth={1.75} />
           Tous les articles
         </Link>

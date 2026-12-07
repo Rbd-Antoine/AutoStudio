@@ -38,7 +38,7 @@ export default function GuidesIndexPage() {
       <StudioBar active="/guides" />
       <div className="mx-auto max-w-6xl px-4 pb-24 pt-32 sm:px-8 lg:px-12">
         <nav aria-label="Fil d'Ariane" className="text-xs text-[#9A968E]">
-          <Link href="/" className="hover:text-[#ECE8E1]">Accueil</Link>
+          <Link href="/" className="hit-area relative hover:text-[#ECE8E1]">Accueil</Link>
           <span className="mx-2">/</span>
           <span className="text-[#CFCAC1]">Guides</span>
         </nav>

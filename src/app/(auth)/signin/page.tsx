@@ -36,7 +36,7 @@ export default function SignInPage() {
   return (
     <div>
       <div className="mb-8">
-        <div className="text-[11px] font-semibold tracking-[0.16em] uppercase text-accent-500 mb-2">
+        <div className="text-xs font-semibold tracking-[0.16em] uppercase text-accent-500 mb-2">
           Bon retour parmi vous
         </div>
         <h1 className="font-display font-bold tracking-tight text-3xl xl:text-4xl leading-[1.1] text-charcoal">
@@ -53,7 +53,7 @@ export default function SignInPage() {
       <form onSubmit={submit} className="space-y-4">
         {/* Email */}
         <div className="space-y-1.5">
-          <label htmlFor="email" className="text-[11px] font-semibold tracking-widest uppercase text-charcoal/50">
+          <label htmlFor="email" className="text-xs font-semibold tracking-widest uppercase text-charcoal/50">
             Email
           </label>
           <div className="relative">
@@ -74,10 +74,10 @@ export default function SignInPage() {
         {/* Password */}
         <div className="space-y-1.5">
           <div className="flex items-center justify-between">
-            <label htmlFor="password" className="text-[11px] font-semibold tracking-widest uppercase text-charcoal/50">
+            <label htmlFor="password" className="text-xs font-semibold tracking-widest uppercase text-charcoal/50">
               Mot de passe
             </label>
-            <Link href="/forgot-password" className="text-[11px] text-charcoal/35 hover:text-accent-500 transition-colors">
+            <Link href="/forgot-password" className="hit-area relative text-[13px] text-charcoal/50 hover:text-accent-500 transition-colors">
               Oublié ?
             </Link>
           </div>
@@ -111,7 +111,7 @@ export default function SignInPage() {
         </button>
       </form>
 
-      <div className="mt-8 pt-6 border-t border-charcoal/[0.07] flex items-center justify-center gap-4 text-[11px] text-charcoal/35">
+      <div className="mt-8 pt-6 border-t border-charcoal/[0.07] flex items-center justify-center gap-4 text-xs text-charcoal/35">
         <span className="flex items-center gap-1">
           <Lock className="w-3 h-3" strokeWidth={1.75} />
           Chiffrement SSL

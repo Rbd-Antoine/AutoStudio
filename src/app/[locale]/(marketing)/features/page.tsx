@@ -108,7 +108,7 @@ export default function FeaturesPage() {
           <p className="mt-4 max-w-xl text-[#BDB8AF]">Premier rendu offert, sans carte bancaire.</p>
           <div className="mt-7 flex flex-wrap items-center gap-4">
             <Link href="/signup" className="inline-block rounded-sm bg-[#F2A93B] px-7 py-3.5 font-semibold text-[#0C0D0F] transition-transform hover:-translate-y-0.5">Essayer gratuitement</Link>
-            <Link href="/#tarifs" className="text-sm text-[#9A968E] underline underline-offset-4 hover:text-[#F2A93B]">Voir les tarifs</Link>
+            <Link href="/#tarifs" className="hit-area relative text-sm text-[#9A968E] underline underline-offset-4 hover:text-[#F2A93B]">Voir les tarifs</Link>
           </div>
         </div>
       </div>

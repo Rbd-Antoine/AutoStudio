@@ -118,7 +118,7 @@ export default async function DashboardPage() {
                 Un rendu non téléchargé est automatiquement supprimé après 30 jours.
               </p>
             </div>
-            <Link href="/app/library" className="text-[12px] text-accent-600 hover:text-accent-700 inline-flex items-center gap-1 font-medium shrink-0">
+            <Link href="/app/library" className="hit-area relative text-[12px] text-accent-600 hover:text-accent-700 inline-flex items-center gap-1 font-medium shrink-0">
               Voir tout <ArrowRight className="w-3 h-3" />
             </Link>
           </header>

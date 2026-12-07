@@ -43,9 +43,9 @@ export default async function AuthLayout({ children }: { children: React.ReactNo
         <footer className="px-6 lg:px-10 py-6 border-t border-charcoal/[0.06] flex flex-wrap items-center justify-between gap-3 text-xs text-charcoal/40">
           <div>© {new Date().getFullYear()} AutoStudio</div>
           <div className="flex items-center gap-4">
-            <Link href="/legal/terms"   className="hover:text-charcoal/70">CGU</Link>
-            <Link href="/legal/privacy" className="hover:text-charcoal/70">Confidentialité</Link>
-            <Link href="/contact" className="hover:text-charcoal/70">Support</Link>
+            <Link href="/legal/terms"   className="hit-area relative hover:text-charcoal/70">CGU</Link>
+            <Link href="/legal/privacy" className="hit-area relative hover:text-charcoal/70">Confidentialité</Link>
+            <Link href="/contact" className="hit-area relative hover:text-charcoal/70">Support</Link>
           </div>
         </footer>
       </div>

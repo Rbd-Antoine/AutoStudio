@@ -69,7 +69,7 @@ function ResetPasswordForm() {
   return (
     <div>
       <div className="mb-8">
-        <div className="text-[11px] font-semibold tracking-[0.16em] uppercase text-accent-500 mb-2">
+        <div className="text-xs font-semibold tracking-[0.16em] uppercase text-accent-500 mb-2">
           Nouveau mot de passe
         </div>
         <h1 className="font-display font-bold tracking-tight text-3xl xl:text-4xl leading-[1.1] text-charcoal">
@@ -82,7 +82,7 @@ function ResetPasswordForm() {
 
       <form onSubmit={submit} className="space-y-4">
         <div className="space-y-1.5">
-          <label htmlFor="password" className="text-[11px] font-semibold tracking-widest uppercase text-charcoal/50">
+          <label htmlFor="password" className="text-xs font-semibold tracking-widest uppercase text-charcoal/50">
             Nouveau mot de passe
           </label>
           <div className="relative">
@@ -98,11 +98,11 @@ function ResetPasswordForm() {
               className="w-full bg-offwhite border border-charcoal/[0.10] rounded-xl pl-9 pr-3 py-2.5 text-base text-charcoal placeholder:text-charcoal/30 focus:outline-none focus:border-accent-400 focus:bg-white transition-colors"
             />
           </div>
-          {tooShort && <p className="text-[11px] text-rose-500">Au moins 8 caractères requis.</p>}
+          {tooShort && <p className="text-xs text-rose-500">Au moins 8 caractères requis.</p>}
         </div>
 
         <div className="space-y-1.5">
-          <label htmlFor="password2" className="text-[11px] font-semibold tracking-widest uppercase text-charcoal/50">
+          <label htmlFor="password2" className="text-xs font-semibold tracking-widest uppercase text-charcoal/50">
             Confirmer le mot de passe
           </label>
           <div className="relative">
@@ -118,7 +118,7 @@ function ResetPasswordForm() {
               className="w-full bg-offwhite border border-charcoal/[0.10] rounded-xl pl-9 pr-3 py-2.5 text-base text-charcoal placeholder:text-charcoal/30 focus:outline-none focus:border-accent-400 focus:bg-white transition-colors"
             />
           </div>
-          {mismatch && <p className="text-[11px] text-rose-500">Les mots de passe ne correspondent pas.</p>}
+          {mismatch && <p className="text-xs text-rose-500">Les mots de passe ne correspondent pas.</p>}
         </div>
 
         {error && (

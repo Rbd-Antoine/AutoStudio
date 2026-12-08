@@ -16,12 +16,14 @@ import { LIGHTS, SCENE_H, SCENE_W, sceneAt, type DecorSlug } from './scene'
 export interface StudioCanvasProps {
   progress: React.RefObject<number>
   decor: React.RefObject<DecorSlug>
-  /** Small textures and a capped pixel ratio (phones). */
+  /** Phones: the canvas is drawn at the screen's real density, within a pixel budget. */
   light: boolean
   onReady?: () => void
 }
 
 const MAX_LIGHTS = 8
+/** Most device pixels the phone canvas may have: a 390x844 screen at 3x (2.96 M) fits whole. */
+const PHONE_MAX_PIXELS = 3_100_000
 
 // Floors: the garage's resin and the car park's wet concrete reflect, the hangar's concrete and
 // the white room's matt floor barely. Exposure brings the bright decors into the page's night.
@@ -255,7 +257,8 @@ export default function StudioCanvas({ progress, decor, light, onReady }: Studio
     gl.uniform2f(u('uScene'), SCENE_W, SCENE_H)
     const param = new Float32Array(MAX_LIGHTS * 4)
 
-    const sm = light ? '-sm' : ''
+    // Full-size textures on phones too: the camera frames the car across the whole width of a
+    // 3x screen (~1170 device pixels), and the 800 px versions came out visibly soft there.
     const units: Record<string, number> = { uBefore: 0, uAfter: 1, uBgA: 2, uBgB: 3, uCar: 4, uShadow: 5 }
     Object.entries(units).forEach(([name, unit]) => gl.uniform1i(u(name), unit))
     const decorTex = new Map<DecorSlug, WebGLTexture>()
@@ -277,7 +280,14 @@ export default function StudioCanvas({ progress, decor, light, onReady }: Studio
     document.addEventListener('visibilitychange', onVisibility)
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, light ? 1.5 : 2)
+      // Phones draw at their real density (a 1.5 cap upscaled the picture 2x on an iPhone, and
+      // it looked blurred), within a pixel budget that a 3x iPhone fits whole; larger Android
+      // screens step down a little. Desktop stays at 2x: its screens are big.
+      let dpr = Math.min(window.devicePixelRatio || 1, light ? 3 : 2)
+      if (light) {
+        const css = canvas.clientWidth * canvas.clientHeight
+        if (css > 0) dpr = Math.min(dpr, Math.sqrt(PHONE_MAX_PIXELS / css))
+      }
       const w = Math.round(canvas.clientWidth * dpr)
       const h = Math.round(canvas.clientHeight * dpr)
       if (canvas.width !== w || canvas.height !== h) {
@@ -353,9 +363,9 @@ export default function StudioCanvas({ progress, decor, light, onReady }: Studio
     ;(async () => {
       try {
         const [before, after, car, shadow] = await Promise.all([
-          loadImage(`/site-3d/plate-before${sm}.webp`),
-          loadImage(`/site-3d/decor-showroom-nuit${sm}.webp`),
-          loadImage(`/site-3d/car${sm}.webp`),
+          loadImage('/site-3d/plate-before.webp'),
+          loadImage('/site-3d/decor-showroom-nuit.webp'),
+          loadImage('/site-3d/car.webp'),
           loadImage('/site-3d/shadow.webp'),
         ])
         if (disposed) return

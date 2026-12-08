@@ -72,8 +72,10 @@ export function BatchSection() {
               <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em]" style={{ color: C.ash }}>{t('dropped')}</p>
               <div className="grid grid-cols-2 gap-1.5">
                 {CARS.map(car => (
+                  // A phone shows each one ~165 px wide at 3x: the 240 px thumb came out blurred there.
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img key={car} src={`/compare/${car}/thumb-before.webp`} alt="" width={240} height={180} loading="lazy" className="block aspect-[4/3] w-full rounded-[2px] object-cover" />
+                  <img key={car} src={`/compare/${car}/before-md.webp`} srcSet={`/compare/${car}/thumb-before.webp 240w, /compare/${car}/before-md.webp 600w`}
+                    sizes="(min-width: 1024px) 140px, (min-width: 640px) 18vw, 45vw" alt="" width={600} height={450} loading="lazy" className="block aspect-[4/3] w-full rounded-[2px] object-cover" />
                 ))}
               </div>
             </div>

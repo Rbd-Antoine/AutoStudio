@@ -10,7 +10,7 @@ export default function BrandKitPage() {
   const [logoUrl, setLogoUrl]           = useState<string | null>(null)
   const [logoFile, setLogoFile]         = useState<File | null>(null)
   const [logoPreview, setLogoPreview]   = useState<string | null>(null)
-  const [primaryColor, setPrimaryColor] = useState('#4B7F52')
+  const [primaryColor, setPrimaryColor] = useState('#1B1E22')
   const [loading, setLoading]           = useState(true)
   const [saving, setSaving]             = useState(false)
   const [saved, setSaved]               = useState(false)
@@ -22,7 +22,7 @@ export default function BrandKitPage() {
       .then(d => {
         setBusinessName(d.businessName ?? '')
         setLogoUrl(d.logoUrl ?? null)
-        setPrimaryColor(d.primaryColor ?? '#4B7F52')
+        setPrimaryColor(d.primaryColor ?? '#1B1E22')
       })
       .catch(() => {})
       .finally(() => setLoading(false))
@@ -72,7 +72,7 @@ export default function BrandKitPage() {
     <div className="pb-24 lg:pb-12 bg-offwhite min-h-screen">
       <section className="border-b border-accent-100 bg-gradient-to-b from-accent-50 to-transparent">
         <div className="px-6 lg:px-10 py-8 max-w-[900px]">
-          <div className="text-[11px] font-semibold tracking-[0.16em] uppercase text-accent-600/80 mb-2">Brand kit</div>
+          <div className="text-[11px] font-semibold tracking-[0.16em] uppercase text-accent-600/80 mb-2">Kit de marque</div>
           <h1 className="font-display font-bold text-[clamp(1.9rem,4vw,2.6rem)] leading-[1.1] text-charcoal">Votre marque.</h1>
           <p className="text-charcoal/45 mt-2 text-[15px]">
             Votre nom et votre logo apparaissent automatiquement sur l&apos;écran de fin de vos vidéos marketing.

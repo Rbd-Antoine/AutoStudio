@@ -30,7 +30,7 @@ export default function TipCarousel() {
           <Lightbulb className="w-4 h-4" />
         </div>
         <div>
-          <div className="text-[10px] font-semibold tracking-widest uppercase text-charcoal/40">Tip of the day</div>
+          <div className="text-[10px] font-semibold tracking-widest uppercase text-charcoal/60">Conseil du jour</div>
           <div className="text-[13px] font-medium">{tip.title}</div>
         </div>
       </div>

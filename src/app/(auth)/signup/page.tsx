@@ -1,30 +1,34 @@
 'use client'
 
-import { useState, useEffect, type FormEvent } from 'react'
+import { Suspense, useState, useEffect, type FormEvent, type ReactNode } from 'react'
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
-import { Mail, User, Building2, KeyRound, ArrowRight, Check, Loader2 } from 'lucide-react'
+import { useRouter, useSearchParams } from 'next/navigation'
+import { Mail, User, Building2, KeyRound, Check, Loader2 } from 'lucide-react'
 import { signIn } from 'next-auth/react'
-import { cn } from '@/lib/utils'
 import { trackEvent } from '@/lib/meta'
 import { GoogleSignInSection } from '@/components/auth/GoogleSignIn'
 
 function validatePassword(pwd: string): string | null {
-  if (pwd.length < 8)        return 'Le mot de passe doit contenir au moins 8 caractères.'
-  if (pwd.length > 200)      return 'Le mot de passe est trop long.'
-  if (!/[A-Za-z]/.test(pwd)) return 'Le mot de passe doit contenir au moins une lettre.'
-  if (!/\d/.test(pwd))       return 'Le mot de passe doit contenir au moins un chiffre.'
+  if (pwd.length < 8) return 'Au moins 8 caractères.'
+  if (pwd.length > 200) return 'Le mot de passe est trop long.'
+  if (!/[A-Za-z]/.test(pwd)) return 'Ajoutez au moins une lettre.'
+  if (!/\d/.test(pwd)) return 'Ajoutez au moins un chiffre.'
   return null
 }
 
-export default function SignUpPage() {
+// The pricing cards link here with ?plan=: the account starts on the free plan (paying needs a
+// confirmed email), so the page says where the chosen plan is activated rather than ignoring it.
+const PLAN_NAMES: Record<string, string> = { essential: 'Essentiel', pro: 'Pro', business: 'Business' }
+
+function SignUpForm() {
   const router = useRouter()
-  const [name, setName]         = useState('')
+  const chosenPlan = PLAN_NAMES[useSearchParams().get('plan') ?? '']
+  const [name, setName] = useState('')
   const [companyName, setCompanyName] = useState('')
-  const [email, setEmail]       = useState('')
+  const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
-  const [loading, setLoading]   = useState(false)
-  const [error, setError]       = useState<string | null>(null)
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState<string | null>(null)
   const [freeCredits, setFreeCredits] = useState<number | null>(null)
 
   useEffect(() => {
@@ -35,43 +39,48 @@ export default function SignUpPage() {
   }, [])
 
   const benefits = [
-    freeCredits
-      ? `${freeCredits} crédit${freeCredits === 1 ? '' : 's'} offert${freeCredits === 1 ? '' : 's'} chaque mois, sans carte bancaire`
-      : 'Crédits gratuits chaque mois, sans carte bancaire',
-    'Résiliation à tout moment',
-    'Conforme RGPD · Données hébergées en France',
+    freeCredits ? `${freeCredits} crédit${freeCredits === 1 ? '' : 's'} offert${freeCredits === 1 ? '' : 's'} chaque mois, sans carte bancaire` : 'Des crédits offerts chaque mois, sans carte bancaire',
+    'Votre premier rendu dès l’inscription',
+    'Sans engagement, résiliable à tout moment',
   ]
 
   const pwdError = password.length > 0 ? validatePassword(password) : null
-  const valid    = name.trim().length > 1 && /\S+@\S+\.\S+/.test(email) && !validatePassword(password)
+  const valid = name.trim().length > 1 && /\S+@\S+\.\S+/.test(email) && !validatePassword(password)
 
   const submit = async (e: FormEvent) => {
     e.preventDefault()
-    if (!valid) return
+    // The button stays active: a click on an incomplete form says what is missing.
+    if (!valid) {
+      setError(
+        name.trim().length < 2 ? 'Indiquez votre nom.'
+          : !/\S+@\S+\.\S+/.test(email) ? 'Indiquez une adresse email valide.'
+            : `Mot de passe : ${validatePassword(password)?.toLowerCase()}`,
+      )
+      return
+    }
     setLoading(true)
     setError(null)
 
     try {
       const res = await fetch('/api/auth/register', {
-        method:  'POST',
+        method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password, name: name.trim(), companyName: companyName.trim() || undefined }),
       })
-      const body = await res.json()
+      const body = await res.json().catch(() => ({}))
       if (!res.ok) {
-        setError(body.error ?? 'Impossible de créer le compte.')
+        setError(body.error ?? 'Le compte n’a pas pu être créé. Réessayez dans un instant.')
         setLoading(false)
         return
       }
 
-      // Fires here — after the server has actually created the account — not on the
-      // button click above, so a validation failure or duplicate-email rejection never
-      // counts as a registration.
+      // Fires here, after the server has created the account, not on the button click: a
+      // validation failure or a duplicate email never counts as a registration.
       trackEvent('CompleteRegistration', { email })
 
       const signInResult = await signIn('credentials', { email, password, redirect: false })
       if (signInResult?.error) {
-        setError('Compte créé — veuillez vous connecter.')
+        setError('Votre compte est créé : connectez-vous pour continuer.')
         setLoading(false)
         router.push('/signin')
         return
@@ -80,125 +89,105 @@ export default function SignUpPage() {
       router.push('/check-email')
       router.refresh()
     } catch {
-      setError('Une erreur est survenue. Veuillez réessayer.')
+      setError('Le compte n’a pas pu être créé. Vérifiez votre connexion et réessayez.')
       setLoading(false)
     }
   }
 
   return (
     <div>
-      <div className="mb-7">
-        <div className="text-xs font-semibold tracking-[0.16em] uppercase text-accent-500 mb-2">
-          Essai gratuit
-        </div>
-        <h1 className="font-display font-bold tracking-tight text-3xl xl:text-4xl leading-[1.1] text-charcoal">
-          Créer votre compte.
-        </h1>
-        <p className="text-charcoal/50 mt-2 text-[15px]">
-          Déjà membre ?{' '}
-          <Link href="/signin" className="text-accent-500 hover:text-accent-600 font-medium">Se connecter</Link>
+      <h1 className="auth-title font-display">Créer votre compte</h1>
+      <p className="mt-2 text-[#4A4F57]">
+        Déjà un compte ?{' '}
+        <Link href="/signin" className="font-semibold text-[#7A4505] underline underline-offset-4">Se connecter</Link>
+      </p>
+      {chosenPlan && (
+        <p className="mt-4 rounded-lg bg-atelier px-4 py-3 text-sm leading-relaxed text-[#33373D]">
+          Vous avez choisi l’offre <strong className="text-ink">{chosenPlan}</strong>. Créez votre compte et confirmez votre email :
+          vous l’activerez ensuite depuis la page Facturation de votre espace.
         </p>
+      )}
+
+      <div className="mt-8">
+        <GoogleSignInSection
+          label="S'inscrire avec Google"
+          note={<p className="mt-2 text-center text-sm text-[#5B616B]">Accès immédiat, sans email de confirmation.</p>}
+        />
       </div>
 
-      <GoogleSignInSection
-        label="S'inscrire avec Google"
-        note={
-          <p className="text-[11.5px] text-charcoal/45 text-center mt-2">
-            Accès immédiat à votre espace — aucune vérification d&apos;e-mail nécessaire.
-          </p>
-        }
-      />
-
-      <form onSubmit={submit} className="space-y-4">
-        <Field label="Nom complet" icon={User}>
-          <input type="text" required autoComplete="name" value={name}
-            onChange={e => setName(e.target.value)} placeholder="Thomas Bernard" className="auth-input" />
+      <form onSubmit={submit} className="flex flex-col gap-4">
+        <Field id="signup-name" label="Nom complet" icon={User}>
+          <input id="signup-name" type="text" required autoComplete="name" value={name} onChange={e => setName(e.target.value)} placeholder="Thomas Bernard" className="auth-input" />
         </Field>
-
-        <Field label="Nom de l'entreprise (optionnel)" icon={Building2}>
-          <input type="text" autoComplete="organization" value={companyName}
-            onChange={e => setCompanyName(e.target.value)} placeholder="Concession Bernard" className="auth-input" />
+        <Field id="signup-company" label="Nom du garage ou de la concession" hint="facultatif" icon={Building2}>
+          <input id="signup-company" type="text" autoComplete="organization" value={companyName} onChange={e => setCompanyName(e.target.value)} placeholder="Garage Bernard" className="auth-input" />
         </Field>
-
-        <Field label="Email" icon={Mail}>
-          <input type="email" required autoComplete="email" value={email}
-            onChange={e => setEmail(e.target.value)} placeholder="vous@exemple.fr" className="auth-input" />
+        <Field id="signup-email" label="Email" icon={Mail}>
+          <input id="signup-email" type="email" required autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="vous@garage.fr" className="auth-input" />
         </Field>
-
-        <div className="space-y-1.5">
-          <label className="text-xs font-semibold tracking-widest uppercase text-charcoal/50">Mot de passe</label>
-          <div className="relative">
-            <KeyRound className="w-4 h-4 text-charcoal/35 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" strokeWidth={1.75} />
-            <input type="password" required autoComplete="new-password" value={password}
-              onChange={e => setPassword(e.target.value)} placeholder="8 caractères minimum" className="auth-input" />
-          </div>
-          {pwdError && <p className="text-xs text-rose-500">{pwdError}</p>}
+        <Field id="signup-password" label="Mot de passe" hint="8 caractères, dont une lettre et un chiffre" icon={KeyRound}>
+          <input
+            id="signup-password"
+            type="password"
+            required
+            autoComplete="new-password"
+            value={password}
+            onChange={e => setPassword(e.target.value)}
+            aria-describedby="signup-password-status"
+            className="auth-input"
+          />
+        </Field>
+        <p id="signup-password-status" aria-live="polite" className="-mt-2 min-h-[1.25rem] text-sm">
+          {pwdError && <span className="text-[#8A2A1C]">{pwdError}</span>}
           {!pwdError && password.length >= 8 && (
-            <p className="text-xs text-accent-600 flex items-center gap-1">
-              <Check className="w-3 h-3" strokeWidth={3} /> Parfait
-            </p>
+            <span className="inline-flex items-center gap-1 text-[#2F6B3A]"><Check className="h-3.5 w-3.5" strokeWidth={3} aria-hidden="true" /> Mot de passe valide</span>
           )}
-        </div>
+        </p>
 
-        {error && <p className="text-sm text-rose-500">{error}</p>}
+        {error && <p role="alert" className="rounded-lg border border-[#E9B7B0] bg-[#FDF1EF] px-4 py-3 text-sm text-[#8A2A1C]">{error}</p>}
 
-        <button type="submit" disabled={loading || !valid}
-          className={cn(
-            'w-full rounded-xl border border-charcoal/[0.14] hover:border-charcoal/[0.28] hover:bg-charcoal/[0.02] disabled:opacity-60 disabled:cursor-not-allowed text-charcoal/85 px-4 py-2.5 text-sm font-semibold transition-colors flex items-center justify-center gap-1.5 mt-2',
-          )}>
-          {loading
-            ? <Loader2 className="w-4 h-4 animate-spin" strokeWidth={2} />
-            : <><span>Créer mon compte</span><ArrowRight className="w-4 h-4" strokeWidth={2.5} /></>
-          }
+        <button type="submit" disabled={loading} className="btn btn-primary btn-lg w-full disabled:cursor-not-allowed disabled:opacity-60">
+          {loading ? <><Loader2 className="h-4 w-4 animate-spin" strokeWidth={2} aria-hidden="true" /> Création du compte…</> : 'Créer mon compte gratuit'}
         </button>
 
-        <p className="text-xs text-charcoal/40 text-center leading-relaxed">
-          En créant un compte, vous acceptez nos{' '}
-          <Link href="/legal/terms" className="text-charcoal/60 underline-offset-2 hover:underline">CGU</Link>
-          {' '}et notre{' '}
-          <Link href="/legal/privacy" className="text-charcoal/60 underline-offset-2 hover:underline">Politique de confidentialité</Link>.
+        <p className="text-center text-sm leading-relaxed text-[#5B616B]">
+          En créant un compte, vous acceptez les{' '}
+          <Link href="/legal/terms" className="underline underline-offset-2 hover:text-ink">conditions générales</Link> et la{' '}
+          <Link href="/legal/privacy" className="underline underline-offset-2 hover:text-ink">politique de confidentialité</Link>.
         </p>
       </form>
 
-      <ul className="mt-8 pt-6 border-t border-charcoal/[0.07] space-y-2">
+      <ul className="mt-8 flex flex-col gap-2 border-t border-[#E3E5E8] pt-6 text-sm text-[#4A4F57]">
         {benefits.map(b => (
-          <li key={b} className="flex items-center gap-2 text-xs text-charcoal/55">
-            <Check className="w-3.5 h-3.5 text-accent-500 flex-shrink-0" strokeWidth={2.5} />
+          <li key={b} className="flex items-center gap-2">
+            <Check className="h-4 w-4 shrink-0 text-[#C97F12]" strokeWidth={2.5} aria-hidden="true" />
             {b}
           </li>
         ))}
       </ul>
-
-      <style jsx global>{`
-        .auth-input {
-          width: 100%;
-          background: #F3FAF0;
-          border: 1px solid rgba(13, 31, 17, 0.10);
-          border-radius: 0.75rem;
-          padding: 0.625rem 0.75rem 0.625rem 2.25rem;
-          font-size: 1rem; /* 16px minimum — below this, iOS Safari zooms the viewport on focus */
-          color: #0D1F11;
-          transition: border-color 0.15s, background 0.15s;
-        }
-        .auth-input::placeholder { color: rgba(13, 31, 17, 0.30); }
-        .auth-input:focus {
-          outline: none;
-          border-color: rgba(82, 183, 136, 0.50);
-          background: #FFFFFF;
-        }
-      `}</style>
     </div>
   )
 }
 
-function Field({ label, icon: Icon, children }: { label: string; icon: typeof Mail; children: React.ReactNode }) {
+function Field({ id, label, hint, icon: Icon, children }: { id: string; label: string; hint?: string; icon: typeof Mail; children: ReactNode }) {
   return (
-    <div className="space-y-1.5">
-      <label className="text-xs font-semibold tracking-widest uppercase text-charcoal/50">{label}</label>
-      <div className="relative">
-        <Icon className="w-4 h-4 text-charcoal/35 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" strokeWidth={1.75} />
+    <div>
+      <label htmlFor={id} className="auth-label">
+        {label}
+        {hint && <span className="ml-1.5 font-normal text-[#5B616B]">({hint})</span>}
+      </label>
+      <div className="relative mt-1.5">
+        <Icon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8A9099]" strokeWidth={1.75} aria-hidden="true" />
         {children}
       </div>
     </div>
+  )
+}
+
+export default function SignUpPage() {
+  return (
+    <Suspense fallback={null}>
+      <SignUpForm />
+    </Suspense>
   )
 }

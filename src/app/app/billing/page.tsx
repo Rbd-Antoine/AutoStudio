@@ -7,6 +7,12 @@ import { cn } from '@/lib/utils'
 import { trackEvent } from '@/lib/meta'
 import { announceCredits } from '@/lib/credits-events'
 
+// French price format ("39 €", "0,30 €"). public-pricing's euros() reads the database, so it
+// can't be imported in this client page.
+function eur(n: number): string {
+  return new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: n % 1 === 0 ? 0 : 2 }).format(n)
+}
+
 interface PricingPlan {
   id: 'FREE' | 'ESSENTIAL' | 'PRO' | 'BUSINESS'
   label: string
@@ -39,7 +45,7 @@ interface PricingData {
 // bare credit numbers alone don't sell it. Kept local rather than importing the marketing
 // site's PLAN_META to keep the app section's copy independent of the marketing pages'.
 const PLAN_PITCH: Record<string, string> = {
-  ESSENTIAL: 'Le choix des concessions indépendantes qui publient des annonces chaque semaine.',
+  ESSENTIAL: 'Pour les garages qui publient des annonces chaque semaine.',
   PRO:       'Pour les équipes qui produisent des rendus au quotidien, sans compter.',
   BUSINESS:  'Volume et support dédié pour les groupes multi-sites.',
 }
@@ -322,7 +328,7 @@ export default function BillingPage() {
                     {currentPlanMeta?.label ?? plan}
                   </span>
                   {!!currentPlanMeta?.price && (
-                    <span className="text-charcoal/40 text-sm">€{currentPlanMeta.price}/mois</span>
+                    <span className="text-charcoal/40 text-sm">{eur(currentPlanMeta.price)}/mois</span>
                   )}
                 </div>
               </div>
@@ -400,7 +406,7 @@ export default function BillingPage() {
                 />
               </div>
               <div className="flex justify-between text-xs text-charcoal/45">
-                <span><span className="tabular-nums text-charcoal/70">{Math.round(pct)}%</span> restants</span>
+                <span><span className="tabular-nums text-charcoal/70">{Math.min(100, Math.round(pct))} %</span> restants</span>
                 <span>Expirent en fin de cycle</span>
               </div>
             </div>
@@ -449,20 +455,19 @@ export default function BillingPage() {
                         isPromo ? 'bg-rose-500' : 'bg-accent-500',
                       )}>
                         {isPromo ? <Sparkles className="w-3 h-3" /> : null}
-                        {isPromo ? pricing.promo!.label : 'Recommandé'}
+                        {isPromo ? pricing.promo!.label : 'Notre conseil'}
                       </span>
                     )}
                     <div className="font-display font-bold text-charcoal mb-1">{p.label}</div>
                     <div className="flex items-baseline gap-1.5 mb-1 flex-wrap">
                       {isPromo && (
-                        <span className="text-sm line-through text-charcoal/30">€{pricing.promo!.originalPrice}</span>
+                        <span className="text-sm line-through text-charcoal/30">{eur(pricing.promo!.originalPrice)}</span>
                       )}
                       <span className="text-2xl font-display font-bold text-charcoal">
-                        {isPromo ? `€${pricing.promo!.discountedPrice}` : p.price > 0 ? `€${p.price}` : 'Gratuit'}
+                        {isPromo ? eur(pricing.promo!.discountedPrice) : p.price > 0 ? eur(p.price) : 'Gratuit'}
                       </span>
                       {p.price > 0 && <span className="text-xs text-charcoal/40 font-normal">/mois</span>}
                     </div>
-                    {isPromo && <div className="text-[11px] font-semibold text-rose-500 mb-1">1ère année</div>}
                     <div className="text-xs text-charcoal/50 mb-3">
                       {p.credits.toLocaleString('fr-FR')} crédit{p.credits === 1 ? '' : 's'} / mois
                     </div>
@@ -602,15 +607,15 @@ function TopUpModal({
                   <Zap className="w-4 h-4 text-accent-500" strokeWidth={2} />
                   <span className="font-display font-bold text-lg tabular-nums text-charcoal">{p.credits.toLocaleString('fr-FR')}</span>
                 </div>
-                <span className="tabular-nums font-semibold text-charcoal">€{p.price}</span>
+                <span className="tabular-nums font-semibold text-charcoal">{eur(p.price)}</span>
               </button>
             ))}
           </div>
 
           <div className="mt-5 rounded-xl border border-accent-100 bg-offwhite p-4 space-y-2 text-sm">
             <div className="flex justify-between text-charcoal/60"><span>Crédits</span><span className="tabular-nums text-charcoal">{pack.credits.toLocaleString('fr-FR')}</span></div>
-            <div className="flex justify-between text-charcoal/60"><span>Prix</span><span className="tabular-nums text-charcoal">€{pack.price}</span></div>
-            <div className="flex justify-between text-charcoal/60"><span>Prix / crédit</span><span className="tabular-nums text-charcoal">€{perCredit.toFixed(2)}</span></div>
+            <div className="flex justify-between text-charcoal/60"><span>Prix</span><span className="tabular-nums text-charcoal">{eur(pack.price)}</span></div>
+            <div className="flex justify-between text-charcoal/60"><span>Prix / crédit</span><span className="tabular-nums text-charcoal">{eur(Math.round(perCredit * 100) / 100)}</span></div>
           </div>
 
           {error && (
@@ -634,7 +639,7 @@ function TopUpModal({
                 className="rounded-lg bg-accent-500 hover:bg-accent-600 disabled:opacity-60 text-white px-4 py-2 text-sm font-semibold flex items-center gap-1.5 transition-colors"
               >
                 <Lock className="w-3.5 h-3.5" strokeWidth={2} />
-                {loading === pack.id ? 'Redirection…' : `Payer €${pack.price}`}
+                {loading === pack.id ? 'Redirection…' : `Payer ${eur(pack.price)}`}
               </button>
             </div>
           </div>

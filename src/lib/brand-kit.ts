@@ -6,7 +6,9 @@ export interface DefaultBrandKit {
   businessName: string | null
 }
 
-const FALLBACK_COLOR = '#4B7F52'
+// The video end card prints white text on this colour, so the default is the site's ink rather
+// than a light tint.
+const FALLBACK_COLOR = '#1B1E22'
 
 // BrandKit only stores logo/color — the business name always lives on Workspace.name,
 // regardless of whether a BrandKit row exists (it used to short-circuit to null whenever a

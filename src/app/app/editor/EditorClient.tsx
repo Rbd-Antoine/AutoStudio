@@ -14,6 +14,7 @@ import { CAR_BACKGROUNDS } from '@/lib/carBackgrounds'
 import { downloadUrlAsFile } from '@/lib/download-file'
 import { MarketingKitModal } from '@/components/app/MarketingKitModal'
 import { VerifyEmailModal } from '@/components/app/VerifyEmailModal'
+import { Logo } from '@/components/site/Logo'
 import { announceCredits } from '@/lib/credits-events'
 
 const MAX_PHOTOS = 5
@@ -461,14 +462,14 @@ export default function EditorClient() {
       {/* Topbar */}
       {/* Phone: the header scrolls away (max-lg:static) to leave room for the photo, the
           backgrounds and the sticky Generate button above the tab bar. */}
-      <header className="max-lg:static sticky top-0 z-10 flex items-center justify-between h-16 sm:h-20 px-3 sm:px-5 border-b border-accent-100 bg-white/95 backdrop-blur-xl">
+      <header className="max-lg:static sticky top-0 z-10 flex items-center justify-between h-16 px-3 sm:px-5 border-b border-accent-100 bg-white/95 backdrop-blur-xl">
         <Link href="/app" className="flex items-center gap-2 text-charcoal/45 hover:text-charcoal text-sm transition-colors shrink-0">
           <ArrowLeft className="w-4 h-4" />
           <span className="hidden sm:inline">Tableau de bord</span>
         </Link>
-        <Link href="/" className="shrink-0">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo-autostudio.png" alt="AutoStudio" className="h-8 sm:h-14 w-auto object-contain" />
+        {/* The sidebar carries the logo on a computer; the phone, without sidebar, shows it here. */}
+        <Link href="/" aria-label="AutoStudio, site public" className="shrink-0 lg:hidden">
+          <Logo />
         </Link>
         {/* Turns into a standing "recharge" prompt at 0 rather than a passive "0 crédits" —
             this is a permanent, always-visible reminder regardless of where the zero-credit

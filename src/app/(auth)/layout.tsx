@@ -1,102 +1,81 @@
 import Link from 'next/link'
-import Image from 'next/image'
-import { Quote } from 'lucide-react'
-import { AuthVisualCarousel } from '@/components/AuthVisualCarousel'
-import { TestimonialAvatar } from '@/components/TestimonialAvatar'
+import { Logo } from '@/components/site/Logo'
+import { Check } from '@/components/site/Section'
 import { getPublicTestimonials } from '@/lib/reviews'
 import { GOOGLE_SIGN_IN_ENABLED } from '@/lib/site-config'
 import { GoogleSignInProvider } from '@/components/auth/GoogleSignIn'
 
+// Sign-in, sign-up and password pages: the form on the left, and on the right what the account
+// is for, shown on a real AutoStudio render with its original photo (no invented review: a quote
+// appears only once a real one has been approved).
 export default async function AuthLayout({ children }: { children: React.ReactNode }) {
   const testimonials = await getPublicTestimonials()
-  // Picks the testimonial that isn't the homepage's default first one — a visitor who just
-  // scrolled the homepage and clicks through to sign up would otherwise see the exact same
-  // quote again immediately.
-  const authTestimonial = testimonials[1] ?? testimonials[0]
+  const quote = testimonials[0]
 
   return (
-    <div className="min-h-screen bg-offwhite text-charcoal flex">
-      {/* ── Form column ─────────────────────────────────────────────── */}
-      <div className="flex-1 flex flex-col min-w-0 bg-white">
-        {/* Logo */}
-        <header className="px-6 lg:px-10 py-6 border-b border-charcoal/[0.06]">
-          <Link href="/" className="inline-flex items-center">
-            <Image
-              src="/logo-autostudio.png"
-              alt="AutoStudio"
-              width={500}
-              height={500}
-              className="h-20 w-auto object-contain"
-              priority
-            />
+    <div className="flex min-h-screen bg-white text-ink">
+      <div className="flex min-w-0 flex-1 flex-col">
+        <header className="flex h-16 items-center border-b border-[#E3E5E8] px-6 lg:px-10">
+          <Link href="/" aria-label="AutoStudio, accueil" className="inline-flex">
+            <Logo />
           </Link>
         </header>
 
-        {/* Form area */}
-        <main className="flex-1 flex items-center justify-center px-6 lg:px-10 py-8">
+        <main id="contenu" className="flex flex-1 items-center justify-center px-6 py-10 lg:px-10">
           <div className="w-full max-w-md">
             <GoogleSignInProvider enabled={GOOGLE_SIGN_IN_ENABLED}>{children}</GoogleSignInProvider>
           </div>
         </main>
 
-        {/* Footer */}
-        <footer className="px-6 lg:px-10 py-6 border-t border-charcoal/[0.06] flex flex-wrap items-center justify-between gap-3 text-xs text-charcoal/40">
+        <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E3E5E8] px-6 py-5 text-sm text-[#5B616B] lg:px-10">
           <div>© {new Date().getFullYear()} AutoStudio</div>
-          <div className="flex items-center gap-4">
-            <Link href="/legal/terms"   className="hit-area relative hover:text-charcoal/70">CGU</Link>
-            <Link href="/legal/privacy" className="hit-area relative hover:text-charcoal/70">Confidentialité</Link>
-            <Link href="/contact" className="hit-area relative hover:text-charcoal/70">Support</Link>
-          </div>
+          <nav aria-label="Liens utiles" className="flex items-center gap-5">
+            <Link href="/legal/terms" className="hover:text-ink hover:underline">Conditions</Link>
+            <Link href="/legal/privacy" className="hover:text-ink hover:underline">Confidentialité</Link>
+            <Link href="/contact" className="hover:text-ink hover:underline">Aide</Link>
+          </nav>
         </footer>
       </div>
 
-      {/* ── Visual column ───────────────────────────────────────────── */}
-      <aside className="hidden lg:block lg:w-[44%] xl:w-[48%] relative overflow-hidden">
-        {/* Scrolling background — real AutoStudio renders */}
-        <AuthVisualCarousel />
-        {/* Dark overlay for text readability over the photo */}
-        <div className="absolute inset-0 bg-gradient-to-br from-charcoal/80 via-charcoal/60 to-charcoal/90" />
-        <div className="absolute inset-0 bg-gradient-to-t from-charcoal-900/90 via-transparent to-transparent" />
-
-        {/* Accent glow orbs */}
-        <div className="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-accent-500/20 blur-[90px]" />
-        <div className="absolute bottom-1/3 -left-16 w-64 h-64 rounded-full bg-accent-600/15 blur-[80px]" />
-
-        {/* Content */}
-        <div className="relative h-full flex flex-col justify-between p-10 xl:p-14">
-          <div className="max-w-md">
-            <div className="eyebrow-light mb-3">
-              Photos de véhicules par IA
-            </div>
-            <h2 className="font-display font-bold tracking-tight text-3xl xl:text-4xl leading-[1.1] text-offwhite">
-              Des photos de showroom{' '}
-              <span className="text-gradient-dark">en 60 secondes.</span>
-            </h2>
-            <p className="text-offwhite/60 mt-3 text-[15px] leading-relaxed">
-              Photographiez votre véhicule au smartphone. Notre IA le transforme en rendu photoréaliste
-              prêt à publier — aucune compétence technique requise.
-            </p>
-          </div>
-
-          {/* Testimonial card — only once a real review has been approved */}
-          {authTestimonial && (
-          <div className="glass rounded-2xl border border-offwhite/[0.12] p-5 max-w-md">
-            <Quote className="w-5 h-5 text-accent-400 mb-3" strokeWidth={1.5} />
-            <p className="text-[15px] text-offwhite/85 leading-relaxed">
-              {authTestimonial.quote}
-            </p>
-            <div className="mt-4 flex items-center gap-3">
-              <TestimonialAvatar name={authTestimonial.name} className="w-9 h-9 shrink-0 ring-1 ring-white/15" />
-              <div>
-                <div className="text-sm font-medium text-offwhite">{authTestimonial.name}</div>
-                {(authTestimonial.role || authTestimonial.location) && (
-                  <div className="text-xs text-offwhite/50">{[authTestimonial.role, authTestimonial.location].filter(Boolean).join(' · ')}</div>
-                )}
-              </div>
-            </div>
-          </div>
-          )}
+      <aside className="relative hidden flex-col justify-center gap-10 overflow-hidden bg-showroom p-10 text-white lg:flex lg:w-[46%] xl:w-[50%] xl:p-14">
+        <div className="max-w-lg">
+          <span className="light-bar" aria-hidden="true" />
+          <p className="font-display mt-5 text-[2.5rem] font-extrabold leading-[1.0]">Vos photos de parc, en photos de showroom.</p>
+          <ul className="mt-6 flex flex-col gap-2.5 text-[#C9CDD3]">
+            <li className="flex gap-2.5"><Check />Le décor change, la voiture reste la vôtre</li>
+            <li className="flex gap-2.5"><Check />Un rendu en moins d&apos;une minute</li>
+            <li className="flex gap-2.5"><Check />Rendus offerts chaque mois, sans carte bancaire</li>
+          </ul>
         </div>
+
+        <figure>
+          <div className="relative">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/compare/berline/showroom-nuit-sm.webp"
+            alt="Rendu AutoStudio d'une berline blanche dans le showroom du soir"
+            width={1000}
+            height={750}
+            className="block aspect-[4/3] w-full rounded-lg object-cover ring-1 ring-showroom-line"
+          />
+          <div className="absolute bottom-3 left-3 w-[32%] overflow-hidden rounded-md shadow-[0_8px_24px_-8px_rgba(0,0,0,0.7)] ring-2 ring-white">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/compare/berline/before-md.webp" alt="La photo d'origine, prise sur un parking" width={600} height={450} className="block aspect-[4/3] w-full object-cover" />
+            <span className="absolute left-1.5 top-1.5 rounded bg-black/70 px-1.5 py-0.5 text-[0.6875rem] font-semibold">Avant</span>
+          </div>
+          </div>
+          <figcaption className="mt-3 text-sm text-[#9AA0A8]">Vrai rendu AutoStudio d&apos;une photo d&apos;exemple.</figcaption>
+        </figure>
+
+        {quote && (
+          <blockquote className="max-w-lg border-l-4 border-[#F2A93B] pl-4">
+            <p className="leading-relaxed text-[#E4E6E8]">« {quote.quote} »</p>
+            <footer className="mt-2 text-sm text-[#9AA0A8]">
+              {quote.name}
+              {(quote.role || quote.location) && `, ${[quote.role, quote.location].filter(Boolean).join(', ')}`}
+            </footer>
+          </blockquote>
+        )}
       </aside>
     </div>
   )

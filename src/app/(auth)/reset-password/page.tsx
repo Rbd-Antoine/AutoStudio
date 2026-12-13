@@ -47,8 +47,8 @@ function ResetPasswordForm() {
     return (
       <div className="text-center">
         <AlertCircle className="w-12 h-12 text-rose-400 mx-auto mb-4" strokeWidth={1.5} />
-        <h1 className="font-display font-bold text-2xl text-charcoal mb-2">Lien invalide</h1>
-        <p className="text-charcoal/50 text-[15px] mb-6">Ce lien est invalide ou a expiré.</p>
+        <h1 className="font-display mb-2 text-[2rem] font-extrabold leading-tight text-ink">Lien invalide</h1>
+        <p className="text-[#4A4F57] text-[15px] mb-6">Ce lien est invalide ou a expiré.</p>
         <Link href="/forgot-password" className="text-sm text-accent-600 hover:text-accent-700 font-medium">
           Demander un nouveau lien →
         </Link>
@@ -60,8 +60,8 @@ function ResetPasswordForm() {
     return (
       <div className="text-center">
         <CheckCircle className="w-12 h-12 text-accent-500 mx-auto mb-4" strokeWidth={1.5} />
-        <h1 className="font-display font-bold text-2xl text-charcoal mb-2">Mot de passe mis à jour !</h1>
-        <p className="text-charcoal/50 text-[15px]">Vous allez être redirigé vers la connexion…</p>
+        <h1 className="font-display mb-2 text-[2rem] font-extrabold leading-tight text-ink">Mot de passe mis à jour !</h1>
+        <p className="text-[#4A4F57] text-[15px]">Vous allez être redirigé vers la connexion…</p>
       </div>
     )
   }
@@ -69,24 +69,21 @@ function ResetPasswordForm() {
   return (
     <div>
       <div className="mb-8">
-        <div className="text-xs font-semibold tracking-[0.16em] uppercase text-accent-500 mb-2">
-          Nouveau mot de passe
-        </div>
-        <h1 className="font-display font-bold tracking-tight text-3xl xl:text-4xl leading-[1.1] text-charcoal">
+        <h1 className="auth-title font-display">
           Choisissez un<br />nouveau mot de passe.
         </h1>
-        <p className="text-charcoal/50 mt-2 text-[15px]">
+        <p className="mt-2 text-[#4A4F57]">
           Pour le compte <strong>{email}</strong>.
         </p>
       </div>
 
       <form onSubmit={submit} className="space-y-4">
         <div className="space-y-1.5">
-          <label htmlFor="password" className="text-xs font-semibold tracking-widest uppercase text-charcoal/50">
+          <label htmlFor="password" className="auth-label">
             Nouveau mot de passe
           </label>
           <div className="relative">
-            <KeyRound className="w-4 h-4 text-charcoal/35 absolute left-3 top-1/2 -translate-y-1/2" strokeWidth={1.75} />
+            <KeyRound className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8A9099]" aria-hidden="true" strokeWidth={1.75} />
             <input
               id="password"
               type="password"
@@ -95,18 +92,18 @@ function ResetPasswordForm() {
               value={password}
               onChange={e => setPassword(e.target.value)}
               placeholder="8 caractères minimum"
-              className="w-full bg-offwhite border border-charcoal/[0.10] rounded-xl pl-9 pr-3 py-2.5 text-base text-charcoal placeholder:text-charcoal/30 focus:outline-none focus:border-accent-400 focus:bg-white transition-colors"
+              className="auth-input"
             />
           </div>
           {tooShort && <p className="text-xs text-rose-500">Au moins 8 caractères requis.</p>}
         </div>
 
         <div className="space-y-1.5">
-          <label htmlFor="password2" className="text-xs font-semibold tracking-widest uppercase text-charcoal/50">
+          <label htmlFor="password2" className="auth-label">
             Confirmer le mot de passe
           </label>
           <div className="relative">
-            <KeyRound className="w-4 h-4 text-charcoal/35 absolute left-3 top-1/2 -translate-y-1/2" strokeWidth={1.75} />
+            <KeyRound className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8A9099]" aria-hidden="true" strokeWidth={1.75} />
             <input
               id="password2"
               type="password"
@@ -115,7 +112,7 @@ function ResetPasswordForm() {
               value={password2}
               onChange={e => setPassword2(e.target.value)}
               placeholder="••••••••"
-              className="w-full bg-offwhite border border-charcoal/[0.10] rounded-xl pl-9 pr-3 py-2.5 text-base text-charcoal placeholder:text-charcoal/30 focus:outline-none focus:border-accent-400 focus:bg-white transition-colors"
+              className="auth-input"
             />
           </div>
           {mismatch && <p className="text-xs text-rose-500">Les mots de passe ne correspondent pas.</p>}
@@ -133,7 +130,7 @@ function ResetPasswordForm() {
         <button
           type="submit"
           disabled={loading || !canSubmit}
-          className="w-full rounded-xl bg-accent-500 hover:bg-accent-600 disabled:opacity-60 disabled:cursor-not-allowed text-white px-4 py-2.5 text-sm font-semibold shadow-accent-sm transition-colors flex items-center justify-center gap-1.5 mt-1"
+          className="btn btn-primary btn-lg mt-1 w-full disabled:cursor-not-allowed disabled:opacity-60"
         >
           {loading
             ? <Loader2 className="w-4 h-4 animate-spin" strokeWidth={2} />

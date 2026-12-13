@@ -13,7 +13,7 @@ export function GoogleSignInProvider({ enabled, children }: { enabled: boolean; 
 }
 
 // The Google button and the "ou avec e-mail" divider below it; nothing when Google isn't set up.
-export function GoogleSignInSection({ label, note }: { label: string; note?: ReactNode }) {
+export function GoogleSignInSection({ label, note, callbackUrl = '/app' }: { label: string; note?: ReactNode; callbackUrl?: string }) {
   const enabled = useContext(GoogleSignInContext)
   if (!enabled) return null
 
@@ -21,8 +21,8 @@ export function GoogleSignInSection({ label, note }: { label: string; note?: Rea
     <>
       <button
         type="button"
-        onClick={() => signIn('google', { callbackUrl: '/app' })}
-        className="w-full flex items-center justify-center gap-2.5 rounded-xl border border-charcoal/[0.14] hover:border-charcoal/[0.28] hover:bg-charcoal/[0.02] px-4 py-2.5 text-sm font-semibold text-charcoal/85 transition-colors"
+        onClick={() => signIn('google', { callbackUrl })}
+        className="btn btn-secondary btn-lg w-full gap-2.5"
       >
         <GoogleIcon className="w-4 h-4" />
         {label}
@@ -30,9 +30,9 @@ export function GoogleSignInSection({ label, note }: { label: string; note?: Rea
       {note}
 
       <div className="flex items-center gap-3 my-6">
-        <div className="h-px flex-1 bg-charcoal/[0.08]" />
-        <span className="text-[11px] uppercase tracking-widest text-charcoal/35">ou avec e-mail</span>
-        <div className="h-px flex-1 bg-charcoal/[0.08]" />
+        <div className="h-px flex-1 bg-[#E3E5E8]" />
+        <span className="text-sm text-[#5B616B]">ou avec votre email</span>
+        <div className="h-px flex-1 bg-[#E3E5E8]" />
       </div>
     </>
   )

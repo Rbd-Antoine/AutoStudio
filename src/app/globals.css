@@ -167,6 +167,23 @@
     transition: all 0.2s ease;
   }
 
+  /* Account forms (sign-in, sign-up, passwords): a 16 px field (iOS does not zoom), room for
+     the icon on the left, the amber ring of the focus style. */
+  .auth-input {
+    width: 100%;
+    border-radius: 0.5rem;
+    border: 1px solid #C9CDD3;
+    background: #fff;
+    padding: 0.6875rem 0.75rem 0.6875rem 2.375rem;
+    font-size: 1rem;
+    color: #1B1E22;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .auth-input::placeholder { color: #8A9099; }
+  .auth-input:focus { outline: none; border-color: #1B1E22; box-shadow: 0 0 0 3px rgba(242, 169, 59, 0.35); }
+  .auth-label { display: block; font-size: 0.875rem; font-weight: 600; color: #1B1E22; }
+  .auth-title { font-stretch: 78%; letter-spacing: -0.012em; font-size: 2.5rem; font-weight: 800; line-height: 1.02; color: #1B1E22; }
+
   /* Blog article typography (rendered from markdown, no utility classes on the tags) */
   .article-body {
     font-size: 17px;

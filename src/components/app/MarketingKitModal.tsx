@@ -34,7 +34,7 @@ interface Props {
 
 export function MarketingKitModal({ photoId, onClose, hasVideoAfter = false }: Props) {
   const [format, setFormat]     = useState<Format>('reel')
-  const [accentColor, setAccentColor] = useState('#4B7F52')
+  const [accentColor, setAccentColor] = useState('#1B1E22')
   const [endText, setEndText]   = useState('')
   const [ctaText, setCtaText]   = useState('')
   const [businessName, setBusinessName] = useState('')

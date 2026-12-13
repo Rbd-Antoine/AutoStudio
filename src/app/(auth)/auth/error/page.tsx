@@ -67,7 +67,7 @@ function ErrorContent() {
         <AlertTriangle className="w-7 h-7 text-rose-300" strokeWidth={1.5} />
       </div>
 
-      <h1 className="font-display font-bold tracking-tight text-3xl xl:text-4xl leading-[1.1]">
+      <h1 className="auth-title font-display">
         {meta.title}
       </h1>
       <p
@@ -75,14 +75,14 @@ function ErrorContent() {
         dangerouslySetInnerHTML={{ __html: meta.description }}
       />
 
-      <div className="mt-2 text-xs uppercase tracking-widest text-charcoal/35 font-mono">
+      <div className="mt-2 text-sm text-[#5B616B]">
         Code: {errorKey}
       </div>
 
       <div className="mt-8 flex flex-col gap-2">
         <Link
           href="/signin"
-          className="rounded-lg bg-accent-500 hover:bg-accent-600 text-white px-4 py-2.5 text-sm font-semibold shadow-accent-md inline-flex items-center justify-center gap-1.5"
+          className="btn btn-primary"
         >
           <ArrowLeft className="w-4 h-4" strokeWidth={2.5} />
           Back to sign in

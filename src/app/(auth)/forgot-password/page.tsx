@@ -37,8 +37,8 @@ export default function ForgotPasswordPage() {
     return (
       <div className="text-center">
         <CheckCircle className="w-12 h-12 text-accent-500 mx-auto mb-4" strokeWidth={1.5} />
-        <h1 className="font-display font-bold text-2xl text-charcoal mb-2">Email envoyé !</h1>
-        <p className="text-charcoal/50 text-[15px] leading-relaxed mb-6">
+        <h1 className="font-display mb-2 text-[2rem] font-extrabold leading-tight text-ink">Email envoyé !</h1>
+        <p className="text-[#4A4F57] text-[15px] leading-relaxed mb-6">
           Si un compte existe pour <strong>{email}</strong>, vous recevrez un lien dans quelques minutes.
         </p>
         <p className="text-sm text-charcoal/40">Vérifiez aussi vos spams.</p>
@@ -52,24 +52,21 @@ export default function ForgotPasswordPage() {
   return (
     <div>
       <div className="mb-8">
-        <div className="text-xs font-semibold tracking-[0.16em] uppercase text-accent-500 mb-2">
-          Mot de passe oublié
-        </div>
-        <h1 className="font-display font-bold tracking-tight text-3xl xl:text-4xl leading-[1.1] text-charcoal">
+        <h1 className="auth-title font-display">
           Réinitialiser<br />votre mot de passe.
         </h1>
-        <p className="text-charcoal/50 mt-2 text-[15px]">
+        <p className="mt-2 text-[#4A4F57]">
           Entrez votre email et nous vous enverrons un lien de réinitialisation.
         </p>
       </div>
 
       <form onSubmit={submit} className="space-y-4">
         <div className="space-y-1.5">
-          <label htmlFor="email" className="text-xs font-semibold tracking-widest uppercase text-charcoal/50">
+          <label htmlFor="email" className="auth-label">
             Email
           </label>
           <div className="relative">
-            <Mail className="w-4 h-4 text-charcoal/35 absolute left-3 top-1/2 -translate-y-1/2" strokeWidth={1.75} />
+            <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8A9099]" aria-hidden="true" strokeWidth={1.75} />
             <input
               id="email"
               type="email"
@@ -78,7 +75,7 @@ export default function ForgotPasswordPage() {
               value={email}
               onChange={e => setEmail(e.target.value)}
               placeholder="vous@exemple.fr"
-              className="w-full bg-offwhite border border-charcoal/[0.10] rounded-xl pl-9 pr-3 py-2.5 text-base text-charcoal placeholder:text-charcoal/30 focus:outline-none focus:border-accent-400 focus:bg-white transition-colors"
+              className="auth-input"
             />
           </div>
         </div>
@@ -88,7 +85,7 @@ export default function ForgotPasswordPage() {
         <button
           type="submit"
           disabled={loading || !email}
-          className="w-full rounded-xl bg-accent-500 hover:bg-accent-600 disabled:opacity-60 disabled:cursor-not-allowed text-white px-4 py-2.5 text-sm font-semibold shadow-accent-sm transition-colors flex items-center justify-center gap-1.5 mt-1"
+          className="btn btn-primary btn-lg mt-1 w-full disabled:cursor-not-allowed disabled:opacity-60"
         >
           {loading
             ? <Loader2 className="w-4 h-4 animate-spin" strokeWidth={2} />

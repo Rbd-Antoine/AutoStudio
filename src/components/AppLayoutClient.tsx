@@ -4,7 +4,6 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { useSession, signOut } from 'next-auth/react'
-import Image from 'next/image'
 import {
   LayoutDashboard, Wand2, FolderOpen,
   CreditCard, LogOut, ShieldCheck, Palette, Users, MessageSquare, Gift,
@@ -13,7 +12,11 @@ import {
 import { cn } from '@/lib/utils'
 import { identifyUser, resetAnalyticsIdentity } from '@/lib/analytics/client'
 import { PromoBanner } from './PromoBanner'
+import { Logo } from '@/components/site/Logo'
 import { CREDITS_CHANGED_EVENT } from '@/lib/credits-events'
+
+// The plans' names as the pricing page shows them (the enum values are internal).
+const PLAN_LABELS: Record<string, string> = { FREE: 'Découverte', ESSENTIAL: 'Essentiel', PRO: 'Pro', BUSINESS: 'Business' }
 
 const VERIFY_DISMISS_KEY = 'autostudio-verify-reminder-dismissed'
 
@@ -178,15 +181,15 @@ export default function AppLayoutClient({
   // the server, so the sidebar used to show "You" until the client session had loaded.
   const displayName = initialWorkspace?.name ?? initialWorkspace?.email
     ?? session?.user?.name ?? session?.user?.email ?? 'Vous'
-  const planLabel   = ws?.plan ? ws.plan.charAt(0) + ws.plan.slice(1).toLowerCase() : '—'
+  const planLabel   = ws?.plan ? (PLAN_LABELS[ws.plan] ?? ws.plan) : '—'
   const avatarChar  = displayName.charAt(0).toUpperCase()
 
   return (
     <div className="min-h-screen bg-offwhite text-charcoal flex">
       {/* Sidebar */}
       <aside className="hidden lg:flex w-[210px] shrink-0 flex-col border-r border-accent-100 bg-white">
-        <Link href="/" className="flex items-center h-24 px-5 border-b border-accent-100">
-          <Image src="/logo-autostudio.png" alt="AutoStudio" height={500} width={500} className="h-16 w-auto object-contain" />
+        <Link href="/" aria-label="AutoStudio, site public" className="flex items-center h-16 px-5 border-b border-accent-100">
+          <Logo className="[&>span:last-child]:text-[1.25rem]" />
         </Link>
 
         <nav className="flex-1 px-3 py-4 space-y-0.5">

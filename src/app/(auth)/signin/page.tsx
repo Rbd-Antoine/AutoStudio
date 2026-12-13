@@ -1,19 +1,27 @@
 'use client'
 
-import { useState, type FormEvent } from 'react'
+import { Suspense, useState, type FormEvent } from 'react'
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
-import { Mail, ArrowRight, Loader2, Lock, KeyRound } from 'lucide-react'
+import { useRouter, useSearchParams } from 'next/navigation'
+import { Mail, Loader2, KeyRound } from 'lucide-react'
 import { signIn } from 'next-auth/react'
-import { cn } from '@/lib/utils'
 import { GoogleSignInSection } from '@/components/auth/GoogleSignIn'
 
-export default function SignInPage() {
-  const router                  = useRouter()
-  const [email, setEmail]       = useState('')
+// Where to go after signing in: the page the middleware sent the visitor away from
+// (?callbackUrl=/app/...), only when it is a path of this site, else the dashboard.
+function safeCallback(raw: string | null): string {
+  if (raw && raw.startsWith('/') && !raw.startsWith('//') && !raw.startsWith('/\\')) return raw
+  return '/app'
+}
+
+function SignInForm() {
+  const router = useRouter()
+  const params = useSearchParams()
+  const next = safeCallback(params.get('callbackUrl'))
+  const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
-  const [loading, setLoading]   = useState(false)
-  const [error, setError]       = useState<string | null>(null)
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState<string | null>(null)
 
   const submit = async (e: FormEvent) => {
     e.preventDefault()
@@ -24,103 +32,61 @@ export default function SignInPage() {
     const result = await signIn('credentials', { email, password, redirect: false })
 
     if (result?.error) {
-      setError('Email ou mot de passe incorrect. Veuillez réessayer.')
+      setError('Email ou mot de passe incorrect. Vérifiez-les, ou réinitialisez votre mot de passe.')
       setLoading(false)
       return
     }
 
-    router.push('/app')
+    router.push(next)
     router.refresh()
   }
 
   return (
     <div>
-      <div className="mb-8">
-        <div className="text-xs font-semibold tracking-[0.16em] uppercase text-accent-500 mb-2">
-          Bon retour parmi vous
-        </div>
-        <h1 className="font-display font-bold tracking-tight text-3xl xl:text-4xl leading-[1.1] text-charcoal">
-          Connexion à AutoStudio.
-        </h1>
-        <p className="text-charcoal/50 mt-2 text-[15px]">
-          Pas encore de compte ?{' '}
-          <Link href="/signup" className="text-accent-500 hover:text-accent-600 font-medium">Créer un compte</Link>
-        </p>
+      <h1 className="auth-title font-display">Se connecter</h1>
+      <p className="mt-2 text-[#4A4F57]">
+        Pas encore de compte ?{' '}
+        <Link href="/signup" className="font-semibold text-[#7A4505] underline underline-offset-4">Créer un compte gratuit</Link>
+      </p>
+
+      <div className="mt-8">
+        <GoogleSignInSection label="Continuer avec Google" callbackUrl={next} />
       </div>
 
-      <GoogleSignInSection label="Continuer avec Google" />
-
-      <form onSubmit={submit} className="space-y-4">
-        {/* Email */}
-        <div className="space-y-1.5">
-          <label htmlFor="email" className="text-xs font-semibold tracking-widest uppercase text-charcoal/50">
-            Email
-          </label>
-          <div className="relative">
-            <Mail className="w-4 h-4 text-charcoal/35 absolute left-3 top-1/2 -translate-y-1/2" strokeWidth={1.75} />
-            <input
-              id="email"
-              type="email"
-              required
-              autoComplete="email"
-              value={email}
-              onChange={e => setEmail(e.target.value)}
-              placeholder="vous@exemple.fr"
-              className="w-full bg-offwhite border border-charcoal/[0.10] rounded-xl pl-9 pr-3 py-2.5 text-base text-charcoal placeholder:text-charcoal/30 focus:outline-none focus:border-accent-400 focus:bg-white transition-colors"
-            />
+      <form onSubmit={submit} className="flex flex-col gap-4">
+        <div>
+          <label htmlFor="email" className="auth-label">Email</label>
+          <div className="relative mt-1.5">
+            <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8A9099]" strokeWidth={1.75} aria-hidden="true" />
+            <input id="email" type="email" required autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="vous@garage.fr" className="auth-input" />
           </div>
         </div>
 
-        {/* Password */}
-        <div className="space-y-1.5">
-          <div className="flex items-center justify-between">
-            <label htmlFor="password" className="text-xs font-semibold tracking-widest uppercase text-charcoal/50">
-              Mot de passe
-            </label>
-            <Link href="/forgot-password" className="hit-area relative text-[13px] text-charcoal/50 hover:text-accent-500 transition-colors">
-              Oublié ?
-            </Link>
+        <div>
+          <div className="flex items-baseline justify-between gap-3">
+            <label htmlFor="password" className="auth-label">Mot de passe</label>
+            <Link href="/forgot-password" className="text-sm text-[#5B616B] underline-offset-4 hover:text-ink hover:underline">Mot de passe oublié ?</Link>
           </div>
-          <div className="relative">
-            <KeyRound className="w-4 h-4 text-charcoal/35 absolute left-3 top-1/2 -translate-y-1/2" strokeWidth={1.75} />
-            <input
-              id="password"
-              type="password"
-              autoComplete="current-password"
-              value={password}
-              onChange={e => setPassword(e.target.value)}
-              placeholder="••••••••"
-              className="w-full bg-offwhite border border-charcoal/[0.10] rounded-xl pl-9 pr-3 py-2.5 text-base text-charcoal placeholder:text-charcoal/30 focus:outline-none focus:border-accent-400 focus:bg-white transition-colors"
-            />
+          <div className="relative mt-1.5">
+            <KeyRound className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8A9099]" strokeWidth={1.75} aria-hidden="true" />
+            <input id="password" type="password" required autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)} className="auth-input" />
           </div>
         </div>
 
-        {error && <p className="text-sm text-rose-500">{error}</p>}
+        {error && <p role="alert" className="rounded-lg border border-[#E9B7B0] bg-[#FDF1EF] px-4 py-3 text-sm text-[#8A2A1C]">{error}</p>}
 
-        <button
-          type="submit"
-          disabled={loading || !email}
-          className={cn(
-            'w-full rounded-xl bg-accent-500 hover:bg-accent-600 disabled:opacity-60 disabled:cursor-not-allowed text-white px-4 py-2.5 text-sm font-semibold shadow-accent-sm transition-colors flex items-center justify-center gap-1.5 mt-1',
-          )}
-        >
-          {loading
-            ? <Loader2 className="w-4 h-4 animate-spin" strokeWidth={2} />
-            : <><span>Se connecter</span><ArrowRight className="w-4 h-4" strokeWidth={2.5} /></>
-          }
+        <button type="submit" disabled={loading} className="btn btn-primary btn-lg mt-1 w-full disabled:cursor-not-allowed disabled:opacity-60">
+          {loading ? <><Loader2 className="h-4 w-4 animate-spin" strokeWidth={2} aria-hidden="true" /> Connexion…</> : 'Se connecter'}
         </button>
       </form>
-
-      <div className="mt-8 pt-6 border-t border-charcoal/[0.07] flex items-center justify-center gap-4 text-xs text-charcoal/35">
-        <span className="flex items-center gap-1">
-          <Lock className="w-3 h-3" strokeWidth={1.75} />
-          Chiffrement SSL
-        </span>
-        <span>·</span>
-        <span>Conforme RGPD</span>
-        <span>·</span>
-        <span>Données en France</span>
-      </div>
     </div>
+  )
+}
+
+export default function SignInPage() {
+  return (
+    <Suspense fallback={null}>
+      <SignInForm />
+    </Suspense>
   )
 }

@@ -104,67 +104,11 @@
   .btn-ghost-light { color: #FFFFFF; border: 1px solid rgba(255,255,255,0.28); }
   .btn-ghost-light:hover { border-color: #FFFFFF; }
 
-  /* Text-gradient was decoration (DESIGN.md forbids gradient text): kept as a no-op name for the
-     app pages that still carry it, rendered in the ink colour. */
-  .text-gradient, .text-gradient-green { color: inherit; }
-  .text-gradient-dark { color: #F4F5F7; }
-
-  /* Section spacing (app pages) */
-  .section-pad    { padding: clamp(20px, 3vw, 40px) 0; }
-  .section-pad-sm { padding: clamp(14px, 2vw, 28px) 0; }
-
   /* Container */
   .page-container {
     max-width: 1240px;
     margin: 0 auto;
     padding: 0 clamp(16px, 4vw, 40px);
-  }
-
-  /* Small label above a block (app pages): sentence case, with the studio light before it. */
-  .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 0.8125rem;
-    font-weight: 600;
-    letter-spacing: 0;
-    color: #7A4505;
-  }
-  .eyebrow::before {
-    content: '';
-    width: 1.125rem;
-    height: 0.1875rem;
-    border-radius: 999px;
-    background: #F2A93B;
-  }
-  .eyebrow-light {
-    font-size: 0.8125rem;
-    font-weight: 600;
-    color: rgba(244, 245, 247, 0.8);
-  }
-
-  /* Card styles — white surfaces elevated off the off-white page background via shadow. */
-  .card-light {
-    background: #FFFFFF;
-    border: 1px solid rgba(20, 22, 26, 0.06);
-    box-shadow: 0 1px 3px rgba(20,22,26,0.04), 0 8px 24px -4px rgba(20,22,26,0.07);
-  }
-  .card-light:hover {
-    border-color: rgba(184, 106, 10, 0.30);
-    box-shadow: 0 1px 3px rgba(20,22,26,0.06), 0 12px 32px -4px rgba(20,22,26,0.10);
-    transition: all 0.2s ease;
-  }
-
-  /* Card variant for use over dark/photo sections (kept dark regardless of overall theme). */
-  .card-dark {
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow: 0 1px 0 rgba(255,255,255,0.04) inset;
-  }
-  .card-dark:hover {
-    border-color: rgba(184, 106, 10, 0.25);
-    background: rgba(255, 255, 255, 0.06);
-    transition: all 0.2s ease;
   }
 
   /* Account forms (sign-in, sign-up, passwords): a 16 px field (iOS does not zoom), room for
@@ -245,27 +189,9 @@
   }
 }
 
-@layer utilities {
-  .animation-delay-100 { animation-delay: 100ms; }
-  .animation-delay-200 { animation-delay: 200ms; }
-  .animation-delay-300 { animation-delay: 300ms; }
-  .animation-delay-400 { animation-delay: 400ms; }
-  .animation-delay-500 { animation-delay: 500ms; }
-
-  .fill-accent-300  { fill: #F5C26A; }
-  .fill-accent-400  { fill: #F2A93B; }
-  .fill-accent-500  { fill: #B86A0A; }
-  .fill-offwhite  { fill: #F4F5F7; }
-}
-
-/* Continuous decorative motion (the scrolling gallery marquee, crossfades) has no
-   functional purpose for someone who's asked their OS to reduce motion — mobile users
-   hit this a lot more often than desktop. Loading spinners are left alone: they signal
-   real state, not decoration. */
+/* Decorative motion has no purpose for someone who asked their OS to reduce it. Loading
+   spinners are left alone: they signal real state, not decoration. */
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee, .animate-marquee-rev {
-    animation-play-state: paused;
-  }
   *, *::before, *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;

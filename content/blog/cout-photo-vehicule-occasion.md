@@ -13,7 +13,7 @@ secondaryKeywords: [studio photo concession prix, photographe automobile tarif, 
 readingTime: 7
 featured: false
 image: /blog/images/cout-photo-vehicule-occasion.webp
-imageAlt: Même véhicule photographié sur un parc puis présenté dans un garage éclairé
+imageAlt: "Un SUV : à gauche sur le parc, à droite le même présenté dans un showroom"
 ---
 
 La photo est l'un des postes les plus sous-estimés de la préparation d'un véhicule d'occasion. On compte le lavage, le contrôle, les petites réparations, la publication. La photo, elle, est souvent considérée comme « gratuite » parce qu'elle est faite avec le téléphone du vendeur.

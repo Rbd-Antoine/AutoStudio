@@ -13,7 +13,7 @@ secondaryKeywords: [combien de photos annonce voiture, angle photo voiture, phot
 readingTime: 8
 featured: true
 image: /blog/images/photos-annonce-vo-ordre-des-cliches.webp
-imageAlt: Véhicule d'occasion photographié de trois quarts avant dans un garage éclairé
+imageAlt: "Compacte rouge photographiée de trois quarts avant dans un showroom"
 ---
 
 Un acheteur de véhicule d'occasion ne lit pas une annonce : il la **regarde**. Il fait défiler les photos, dans l'ordre, et décide en quelques secondes s'il continue ou s'il passe à la suivante. Le texte, le prix détaillé, l'historique d'entretien, il ne les lit que si les photos lui ont donné envie.

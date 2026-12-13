@@ -9,10 +9,10 @@ export function Steps() {
       <Step n={1} title="Photographiez la voiture sur le parc" body="Au smartphone, de trois quarts avant, la voiture entière dans le cadre. Inutile de la déplacer ni d'attendre le beau temps.">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/compare/suv/before-sm.webp"
-          srcSet="/compare/suv/before-md.webp 600w, /compare/suv/before-sm.webp 1000w"
+          src="/compare/citadine/before-sm.webp"
+          srcSet="/compare/citadine/before-md.webp 600w, /compare/citadine/before-sm.webp 1000w"
           sizes="(min-width: 768px) 30vw, 100vw"
-          alt="Photo d'un SUV noir prise sur un parc d'occasion, devant un grillage"
+          alt="Photo d'une citadine grise prise sur un parc d'occasion, devant un grillage et un entrepôt"
           width={1000}
           height={750}
           loading="lazy"
@@ -42,10 +42,10 @@ export function Steps() {
       <Step n={3} title="Téléchargez, publiez" body="Le rendu arrive en moins d'une minute, en haute définition. Téléchargez-le seul, ou tout le lot d'un coup, pour vos annonces et vos réseaux.">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/compare/suv/studio-noir-sm.webp"
-          srcSet="/compare/suv/studio-noir-sm.webp 1000w, /compare/suv/studio-noir.webp 2000w"
+          src="/compare/citadine/studio-noir-sm.webp"
+          srcSet="/compare/citadine/studio-noir-sm.webp 1000w, /compare/citadine/studio-noir.webp 2000w"
           sizes="(min-width: 768px) 30vw, 100vw"
-          alt="Rendu AutoStudio du même SUV dans le décor studio noir"
+          alt="Rendu AutoStudio de la même citadine dans le décor studio noir"
           width={1000}
           height={750}
           loading="lazy"

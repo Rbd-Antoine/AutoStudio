@@ -3,7 +3,7 @@ import { CAR_BACKGROUNDS } from './carBackgrounds'
 // The examples the marketing pages show: real AutoStudio renders of sample "before" photos
 // (public/compare/<car>/), made with the product's prompt and model, each checked to keep the car
 // exactly where it was photographed (scripts/marketing/compare_assets.py). The "before" photos
-// were generated for the demonstration, shot the way a dealer would on the lot, without any brand
+// were generated for the demonstration (a city car and premium cars), shot the way a dealer would on the lot, without any brand
 // or readable plate: the pages say so wherever they show them.
 
 export type DecorSlug = (typeof CAR_BACKGROUNDS)[number]['slug']
@@ -15,17 +15,18 @@ export const DECORS: { slug: DecorSlug; name: string; desc: string }[] = CAR_BAC
 }))
 
 export const SHOWCASE_CARS = [
+  { id: 'citadine', name: 'Citadine' },
   { id: 'sportive', name: 'Compacte sportive' },
   { id: 'berline', name: 'Berline électrique' },
   { id: 'suv', name: 'SUV' },
-  { id: 'coupe', name: 'Coupé GT' },
 ] as const
 
 export type CarId = (typeof SHOWCASE_CARS)[number]['id']
 
 // Combinations whose render was refused (the model reframed the car or added a badge): not
-// offered rather than shown wrong.
-const MISSING: Partial<Record<CarId, DecorSlug[]>> = { coupe: ['studio-noir'] }
+// offered rather than shown wrong. None since 2026-12-13: the coupé, whose studio noir render was
+// refused, left the gallery when the city car joined it (its pictures still serve other pages).
+const MISSING: Partial<Record<CarId, DecorSlug[]>> = {}
 
 export function decorsFor(car: CarId): DecorSlug[] {
   return DECORS.map(d => d.slug).filter(d => !MISSING[car]?.includes(d))

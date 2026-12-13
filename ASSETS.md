@@ -1,56 +1,57 @@
-# Assets de la page d'accueil « Le studio »
+# Origine des images du site
 
-Aucun modèle 3D, HDRI ni texture tiers n'est utilisé : la scène est en 2.5D, faite à partir
-d'images déjà présentes dans le dépôt (voir JOURNAL.md, « Décision structurante »).
+Mis à jour le 13/12/2026, lors de la refonte du site public. Chaque image de voiture est soit une
+photo de départ, soit un **vrai rendu AutoStudio** de cette photo. Un rendu est fait avec le prompt
+et le modèle du produit (`scripts/marketing/render.ts`, `gemini-nano-banana-2.1`) et n'est jamais
+un montage présenté comme un rendu. Aucune image n'est achetée ni tirée d'une banque d'images.
 
-| Asset | Source | Licence | Utilisé pour |
-|---|---|---|---|
-| `public/showcase/voitures/voiture-01/before.webp` | Photo client déjà présente dans le dépôt | Celle des exemples du site existant (à confirmer par le propriétaire) | Chapitre 1 (parking), détourage de la voiture |
-| `public/showcase/voitures/voiture-01/after.webp` | Vrai rendu AutoStudio de cette photo | Produit par AutoStudio | Chapitre 2 (studio), décor « Garage néon » |
-| `public/background/*.jpg` (hangar, parking souterrain, pièce vide) | Fonds de l'éditeur déjà présents dans le dépôt. Les noms de fichiers ont le format des identifiants **Freepik** (`…_23-2150528603`, `…_93675-134900`, `…_120871-2683`) | **À vérifier par le propriétaire** : la licence gratuite Freepik exige une attribution, la licence Premium non. Ces images servent déjà à l'éditeur ; la page d'accueil les montre en plus | Chapitre 3 (trois décors en illustration) |
-| `public/site-3d/*` | Dérivés des images ci-dessus par `docs/site-3d/pipeline/prepare_assets.py` (alignement, détourage, logo de calandre effacé, fonds ajustés au cadre, ombre calculée) | Celle des images sources | Toute la scène |
-| Big Shoulders (next/font/google) | Google Fonts, Patric King / Chicago Design Studio | SIL Open Font License 1.1 | Titres |
-| IBM Plex Sans (next/font/google) | Google Fonts, IBM | SIL Open Font License 1.1 | Texte |
+## Outils (`scripts/marketing/`)
 
-Écartés (voir JOURNAL.md) :
+| Fichier | Rôle |
+|---|---|
+| `render.ts` | Appelle Gemini comme le produit : rendu sur un décor (`<voiture> <décor>`), scène générée (`--scene=`), retouche (`--retouch=`). Chaque appel est inscrit dans `gemini-ledger.json`, avec un arrêt net au plafond fixé par le propriétaire. |
+| `compare_assets.py` | Contrôle qu'un rendu n'a pas déplacé la voiture (alignement ORB sur la photo, refus au-delà de 1,5° de rotation). Écrit ensuite `public/compare/<voiture>/` et `public/renders/<voiture>/`. |
+| `site_images.py` | Images de `public/features/generation.webp`, `public/styles/<décor>.jpg` (cartes du guide) et des guides illustrés par des rendus. |
+| `sources/<voiture>.webp` | Photos de départ des voitures d'exemple. |
+| `demo/` | Démonstration « votre fond + votre logo » : showroom généré, logo fictif « Votre garage », pose du logo par le code de l'éditeur, test de bout en bout. |
+| `gemini-ledger.json` | Registre des appels Gemini et de la dépense estimée (0,05 € l'image, estimation prudente). |
 
-- Khronos glTF Sample Assets, `CarConcept` (CC-BY 4.0, Eric Chadwick / Darmstadt Graphics Group,
-  d'après un modèle CC0 de « Unity Fan ») : silhouette reconnaissable d'une marque réelle et logos
-  Khronos sur le modèle. Non téléchargé dans le dépôt.
-- Poly Haven (CC0) : aucune voiture visible dans le catalogue de modèles.
+Les rendus bruts (`scripts/marketing/renders/`) ne sont pas versionnés.
 
-Aucun crédit CC-BY n'est donc nécessaire dans le footer pour l'instant.
+## Images et origine
 
-## Rendus Gemini du 22/11/2026 (accueil et guides)
+| Images | Origine |
+|---|---|
+| `public/background/*.jpg`, `thumb-*.webp` | Les quatre décors de l'éditeur (showroom lumière, studio noir, studio blanc, showroom du soir), générés par Gemini le 24/11/2026 (`render.ts --scene=fond-…`) : vides, sans marque ni texte. Les vignettes en sont des réductions. |
+| `scripts/marketing/sources/{coupe,suv,berline,sportive}.webp` | Photos « avant » générées le 23/11/2026 pour la démonstration : voitures génériques, sans logo ni plaque lisible. Leurs silhouettes rappellent des modèles réels. |
+| `scripts/marketing/sources/citadine.webp` | Photo « avant » d'une citadine grise ordinaire sur un parc de bourg, générée le 13/12/2026 : sans logo ni plaque lisible (seule la bande bleue européenne porte une lettre, illisible à l'écran). |
+| `public/compare/<voiture>/` | La photo « avant » et ses vrais rendus sur les quatre décors, cadrés sur la photo par `compare_assets.py`. Le coupé n'a pas de rendu studio noir : celui qui avait été tiré a été refusé. |
+| `public/renders/<voiture>/` | Les mêmes rendus, entiers et non recadrés (sections « lot »). |
+| `public/compare/custom/*`, `public/features/votre-fond-logo.webp` | Démonstration « votre fond » : showroom généré, photo du coupé, logo fictif posé par `src/lib/logo-overlay.server.ts`. |
+| `public/features/generation.webp` | Moitié photo et moitié rendu du coupé (`site_images.py`). |
+| `public/features/retouche.webp` | Vraie retouche (13/12/2026) du rendu de la citadine en showroom lumière, avec la consigne « Rends la lumière plus chaude et plus douce, comme en fin de journée ». À gauche le rendu, à droite la retouche. |
+| `public/styles/<décor>.jpg` | Rendus entiers réduits, pour les cartes de décor du guide utilisateur. |
+| `public/guides/images/*` | 12 images faites de rendus actuels (`site_images.py`). Depuis le 13/12/2026, 4 photos de départ d'exemple (`meilleur-angle`, `nettoyage`, `photo-interieur`, `smartphone`) remplacent d'anciennes photos clients, dont la licence n'était pas confirmée et où l'on lisait des enseignes. |
+| `public/blog/images/*` | Recomposées le 13/12/2026 (1200 × 630) à partir de `public/compare` et `public/renders` : une photo, un rendu, ou une moitié photo et une moitié rendu de part et d'autre d'un filet ambre. Elles remplacent les images d'octobre faites sur les anciens fonds. |
 
-- `public/site-3d/decor-*`, `still-*`, `thumb-*`, `car` : vrais rendus AutoStudio de la photo
-  voiture-01 sur les 4 fonds de l'éditeur (`render.ts`, `gemini-nano-banana-2.1`), alignés sur la
-  photo par `prepare_v2.py`, logo de calandre effacé.
-- `public/guides/images/*` : photos d'origine de `public/showcase/voitures/` et vrais rendus des
-  voitures 01 à 04 (`guide_images.py`), logo de calandre de la voiture-04 effacé sur ses rendus.
-- Ces rendus contiennent les fonds de `public/background/` redessinés par le modèle : la réserve de
-  licence Freepik notée plus haut s'applique aussi à eux.
+La maquette de téléphone de la section « vidéo » est dessinée en CSS autour d'un vrai rendu
+(`Features.tsx`) : ce n'est pas une capture de l'application.
 
-## Anciens fonds Freepik retirés (05/12/2026)
+## Retirés le 13/12/2026
 
-Les quatre anciens fonds (hangar, parking souterrain, pièce vide, garage néon) ont été supprimés de
-`public/background/` : l'éditeur ne s'en sert plus depuis le 24/11 (`src/lib/carBackgrounds.ts`) et
-aucune page ne les affichait. `prepare_assets.py` ne peut donc plus être relancé tel quel.
+Retirés parce que plus aucune page ne s'en servait :
 
-**Restent en ligne**, dessinés sur ces fonds, donc toujours sous la réserve de licence Freepik :
-11 des 16 images de guides (`public/guides/images/`) : `changer-fond-photo-voiture`,
-`enlever-arriere-plan-photo-voiture`, `logiciel-retouche-photo-voiture`, `studio-photo-voiture`,
-`photo-voiture-fond-blanc`, `eclairage-photo-voiture`, `retouche-photo-voiture-ia`,
-`photo-voiture-fond-noir`, `photo-voiture-concession`, `photo-annonce-voiture`,
-`nombre-photos-annonce-voiture` ; et les `after.webp` de `public/showcase/voitures/`. Avant
-l'ouverture : soit le propriétaire confirme une licence Freepik Premium, soit ces images sont
-refaites sur les fonds générés (rendus Gemini payants, budget à fixer).
+- les images de l'ancienne scène 3D (`public/site-3d/`) ;
+- les anciennes voitures clients (`public/showcase/voitures/`) et les vidéos de démonstration ;
+- les photos détourées des pages de connexion (`scroll-car-*`) ;
+- les anciens fonds de cartes (`styles/garage-neon`, `hangar-industriel`, `parking-souterrain`,
+  `piece-vide`) ;
+- les captures `howitworks-*`, `marketing/*` et `features/kit-marketing.webp` ;
+- l'ancien logo PNG.
 
-## Voitures premium du 23/11/2026
+Le logo est maintenant un SVG (`src/components/site/Logo.tsx`). L'histoire de la scène 3D se
+trouve dans `docs/archive/`.
 
-- `public/showcase/premium/*/before.webp` : photos « avant » générées par Gemini pour la démonstration
-  (voitures génériques, sans logo ni plaque lisible ; leurs silhouettes rappellent des modèles réels).
-- `public/compare/<coupe|suv|berline|sportive>/`, `public/site-3d/*`, `public/compare/custom/*`,
-  `public/features/*` : vrais rendus AutoStudio de ces photos (prompt et modèle du produit), le showroom
-  généré, le logo fictif « Votre garage » posé par le code de l'éditeur.
+## Polices
 
+Archivo (Google Fonts, Omnibus-Type), SIL Open Font License 1.1, chargée par `next/font`.

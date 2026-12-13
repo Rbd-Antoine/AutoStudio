@@ -10,8 +10,8 @@ date: 2026-11-19
 temps_lecture: 7
 auteur: Antoine R.
 image: /guides/images/meilleur-angle-photo-voiture.webp
-image_alt: "Break noir photographié en 3/4 avant sur un parking de supermarché"
-image_legende: "Une photo d'origine en 3/4 avant, prise au téléphone : l'angle de la photo principale, face avant et flanc visibles. Le décor du parking n'est pas encore remplacé."
+image_alt: "Citadine grise photographiée de trois quarts avant sur un parc d'occasion"
+image_legende: "Une photo de départ en 3/4 avant, prise comme au téléphone : l'angle de la photo principale, face avant et flanc visibles. Le décor du parc n'est pas encore remplacé. Photo d'exemple générée pour la démonstration."
 ---
 
 Deux photos de la même voiture, au même endroit, à la même heure. Sur l'une, elle paraît longue, posée, en volume. Sur l'autre, elle paraît trapue, déformée, banale. La différence tient à deux choses : **l'angle** et **la hauteur**.

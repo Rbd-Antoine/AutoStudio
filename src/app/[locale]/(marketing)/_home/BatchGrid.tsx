@@ -1,6 +1,6 @@
-// Several photos at once: four "before" photos and their whole real renders in one background
-// (public/renders). Up to 5 photos per batch, rendered in parallel, 30 to 90 s for the batch.
-const CARS = ['coupe', 'suv', 'berline', 'sportive'] as const
+// Several photos at once: four "before" photos of a mixed stock and their whole real renders in one
+// background (public/renders). Up to 5 photos per batch, rendered in parallel, 30 to 90 s for the batch.
+const CARS = ['citadine', 'suv', 'berline', 'sportive'] as const
 const BATCH_DECOR = 'showroom-lumiere'
 
 export function BatchGrid() {

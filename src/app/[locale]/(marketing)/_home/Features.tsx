@@ -50,12 +50,12 @@ export function Features({ retouchCost, videoCost, level = 'h3', flip = false }:
           '« Atténue les reflets sur le pare-brise »',
           `${retouchCost} crédit${retouchCost > 1 ? 's' : ''} par retouche ; une demande qui modifierait la voiture n'est pas appliquée`,
         ]}
-        caption="Retouche réelle, sur un rendu fait dans un ancien décor. À gauche le rendu, à droite le même après la consigne « Rends la lumière plus chaude et plus douce, comme en fin de journée »."
+        caption="Retouche réelle d'un rendu dans le décor showroom lumière. À gauche le rendu, à droite le même après la consigne « Rends la lumière plus chaude et plus douce, comme en fin de journée »."
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/features/retouche.webp"
-          alt="Un SUV noir : à gauche le rendu, à droite le même après une retouche de la lumière, plus chaude"
+          alt="Une citadine grise en showroom : à gauche le rendu, à droite le même après une retouche de la lumière, plus chaude"
           width={1600}
           height={1200}
           loading="lazy"

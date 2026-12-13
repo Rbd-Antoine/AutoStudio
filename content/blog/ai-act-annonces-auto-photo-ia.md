@@ -13,7 +13,7 @@ secondaryKeywords: [mention ia annonce auto, photo retouchée ia obligation, rè
 readingTime: 7
 featured: false
 image: /blog/images/ai-act-annonces-auto-photo-ia.webp
-imageAlt: Photo d'un véhicule avant et après remplacement du décor par IA
+imageAlt: "Une citadine : à gauche la photo prise sur le parc, à droite la même après remplacement du décor par IA"
 ---
 
 Remplacer le fond d'une photo de voiture par un décor propre est devenu banal. La question qui suit l'est moins : **faut-il le dire à l'acheteur ?**

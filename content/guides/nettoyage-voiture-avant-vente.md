@@ -10,8 +10,8 @@ date: 2026-11-21
 temps_lecture: 7
 auteur: Antoine R.
 image: /guides/images/nettoyage-voiture-avant-vente.webp
-image_alt: "SUV vert garé sur un parc détrempé, carrosserie et jantes marquées par la pluie"
-image_legende: "Une photo d'origine prise sur un parc après la pluie : un remplacement de décor change le sol et l'arrière-plan, pas la saleté de la voiture. La préparation reste indispensable."
+image_alt: "Compacte rouge garée sur un parc au sol mouillé, sous un ciel gris"
+image_legende: "Une photo de départ prise sur un parc après la pluie : un remplacement de décor change le sol et l'arrière-plan, pas l'état de la voiture. La préparation reste indispensable. Photo d'exemple générée pour la démonstration."
 ---
 
 Il y a une limite à ce que peut faire une photo, et à ce que peut faire un outil de rendu : **la voiture elle-même**. Un décor de studio ne nettoie pas une jante, n'efface pas une trace de boue sur un bas de caisse, et ne doit surtout pas le faire. Une voiture propre est la base de toute bonne photo d'annonce.

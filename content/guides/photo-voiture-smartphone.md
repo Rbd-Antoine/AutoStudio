@@ -10,8 +10,8 @@ date: 2026-11-20
 temps_lecture: 6
 auteur: Antoine R.
 image: /guides/images/photo-voiture-smartphone.webp
-image_alt: "SUV blanc photographié au téléphone sur un parking, en 3/4 avant"
-image_legende: "Une photo prise au smartphone sur le parking où la voiture se trouvait (seul le logo de calandre a été effacé) : c'est le point de départ de tous les rendus AutoStudio."
+image_alt: "SUV noir photographié sur un parc d'occasion, en trois quarts avant"
+image_legende: "Le point de départ de tous les rendus AutoStudio : une photo prise sur le parc où la voiture se trouve. Celle-ci est un exemple généré pour la démonstration."
 ---
 
 La plupart des photos d'annonces de voitures d'occasion sont prises au téléphone, et c'est très bien ainsi. Les smartphones récents ont des capteurs largement suffisants pour une annonce. Ce qui fait la différence, ce sont quelques réglages et quelques réflexes.

@@ -13,7 +13,7 @@ secondaryKeywords: [annonce auto peu d'appels, améliorer annonce vo, taux de co
 readingTime: 8
 featured: true
 image: /blog/images/annonces-vo-pas-assez-d-appels.webp
-imageAlt: Voiture d'occasion photographiée sur un parc encombré
+imageAlt: "Citadine d'occasion photographiée sur un parc encombré"
 ---
 
 Les statistiques de votre plateforme d'annonces disent que votre véhicule est vu. Des centaines de fois, parfois. Et pourtant le téléphone ne sonne pas, la messagerie reste vide, et la voiture prend la poussière sur le parc.

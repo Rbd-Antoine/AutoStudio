@@ -10,8 +10,8 @@ date: 2026-12-04
 temps_lecture: 6
 auteur: Antoine R.
 image: /guides/images/photo-interieur-voiture.webp
-image_alt: "Citadine rouge garée sur un parc de véhicules d'occasion"
-image_legende: "Une photo d'extérieur d'origine, prise sur un parc. L'intérieur se photographie toujours tel qu'il est : un remplacement de décor ne concerne que les vues extérieures."
+image_alt: "Berline blanche garée sur un parc de véhicules d'occasion"
+image_legende: "Une photo d'extérieur prise sur un parc (exemple généré pour la démonstration). L'intérieur se photographie toujours tel qu'il est : un remplacement de décor ne concerne que les vues extérieures."
 ---
 
 L'acheteur qui a cliqué sur une annonce grâce à la photo extérieure va ensuite passer de longues secondes sur les photos de l'intérieur. C'est là qu'il conduira, qu'il installera sa famille, qu'il passera ses heures. Des photos d'intérieur claires et complètes rassurent ; des photos sombres ou absentes font douter.

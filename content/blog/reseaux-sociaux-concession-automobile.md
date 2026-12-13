@@ -13,7 +13,7 @@ secondaryKeywords: [instagram garage automobile, contenu concession auto, vidéo
 readingTime: 8
 featured: false
 image: /blog/images/reseaux-sociaux-concession-automobile.webp
-imageAlt: SUV gris présenté sous un éclairage néon façon publication Instagram
+imageAlt: "SUV noir présenté dans un showroom du soir, sous un éclairage chaud"
 ---
 
 Pour un garage ou une concession, les réseaux sociaux ont longtemps été une vitrine qu'on alimente « quand on a le temps ». Résultat : des comptes qui publient trois fois en un mois puis plus rien pendant un trimestre.

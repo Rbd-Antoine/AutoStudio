@@ -13,7 +13,7 @@ secondaryKeywords: [vendre voiture occasion plus vite, délai de vente vo, coût
 readingTime: 8
 featured: false
 image: /blog/images/rotation-stock-vo-vendre-plus-vite.webp
-imageAlt: Parc de véhicules d'occasion par temps de pluie
+imageAlt: "Compacte rouge sur un parc d'occasion, sol mouillé et ciel gris"
 ---
 
 Un véhicule d'occasion en stock n'est pas un actif qui dort : c'est un actif qui **se déprécie**. Chaque jour de stationnement ajoute des coûts (immobilisation de trésorerie, surface, assurance, préparation à refaire) et rapproche le moment où il faudra baisser le prix.

@@ -19,11 +19,11 @@ const PAIRS: { car: CarId; decor: DecorSlug; title: string; body: string; before
     beforeAlt: "Photo d'origine : compacte rouge sur un parc, ciel gris et sol mouillé",
   },
   {
-    car: 'coupe',
+    car: 'citadine',
     decor: 'showroom-nuit',
     title: 'Le grillage et les entrepôts',
     body: "L'arrière-plan dit « parc d'occasion ». Le rendu dit « concession ».",
-    beforeAlt: "Photo d'origine : coupé gris devant un grillage et des entrepôts",
+    beforeAlt: "Photo d'origine : citadine grise devant un grillage et un entrepôt",
   },
 ]
 

@@ -13,7 +13,7 @@ secondaryKeywords: [cacher plaque photo voiture, plaque immatriculation données
 readingTime: 6
 featured: false
 image: /blog/images/plaque-immatriculation-annonce-masquer.webp
-imageAlt: Avant d'un véhicule d'occasion avec une plaque vierge dans un parking couvert
+imageAlt: "Citadine grise avec une plaque vierge, dans un studio blanc"
 ---
 
 Sur les plateformes d'annonces, une part croissante des véhicules apparaît avec une plaque floutée, cachée ou remplacée par une plaque aux couleurs du vendeur. Ce n'est pas une coquetterie : c'est une précaution devenue courante, pour de bonnes raisons.

@@ -13,7 +13,7 @@ secondaryKeywords: [modèle annonce voiture, description annonce auto, titre ann
 readingTime: 8
 featured: false
 image: /blog/images/rediger-annonce-voiture-occasion.webp
-imageAlt: Citadine rouge photographiée dans une pièce claire et vide
+imageAlt: "Compacte rouge photographiée dans un studio blanc"
 ---
 
 Une bonne annonce de véhicule d'occasion ne cherche pas à être originale. Elle cherche à être **complète, lisible et vérifiable**. L'acheteur compare des dizaines d'annonces ; celle qui gagne est celle qui lui permet de décider sans avoir à poser de question.

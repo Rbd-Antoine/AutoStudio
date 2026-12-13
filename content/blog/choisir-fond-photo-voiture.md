@@ -1,9 +1,9 @@
 ---
-title: "Fond studio, garage ou parking : quel décor pour quelle voiture d'occasion ?"
+title: "Showroom ou studio : quel décor pour quelle voiture d'occasion ?"
 description: "Le décor d'une photo d'annonce n'est pas neutre : il positionne le véhicule, rassure ou inquiète l'acheteur. Comment choisir le bon fond selon le modèle, la gamme et le canal de diffusion."
 slug: choisir-fond-photo-voiture
 date: 2026-10-06
-updated: 2026-10-06
+updated: 2026-12-13
 author: Antoine R.
 authorRole: Fondateur d'AutoStudio
 category: Photo et annonces
@@ -13,7 +13,7 @@ secondaryKeywords: [décor photo annonce auto, fond studio voiture, photo voitur
 readingTime: 7
 featured: true
 image: /blog/images/choisir-fond-photo-voiture.webp
-imageAlt: Quatre rendus du même type de véhicule dans quatre décors différents
+imageAlt: "La même citadine rendue dans quatre décors : showroom lumière, studio noir, studio blanc et showroom du soir"
 ---
 
 Sur une annonce de véhicule d'occasion, l'acheteur regarde d'abord la voiture. Puis, une demi-seconde plus tard, il regarde **ce qu'il y a autour**. Et ce qu'il voit autour lui raconte quelque chose sur le vendeur : sérieux, soigneux, pressé, ou bricoleur.
@@ -28,33 +28,33 @@ Le second rôle, c'est de **positionner le véhicule**. Le même SUV ne raconte 
 
 ## Les quatre grandes familles de décors
 
-### Le garage ou l'atelier éclairé (néons, structure métallique)
+### Le showroom lumineux (baie vitrée, sol clair, lumière du jour)
 
-C'est le décor le plus « mise en scène ». Les lignes lumineuses et les surfaces sombres font ressortir les volumes de la carrosserie et les reflets.
+Le décor de concession par excellence : une grande baie vitrée, un sol de pierre clair, des murs blancs et du bois. Il dit « ce véhicule est exposé chez un professionnel », sans effet de mise en scène.
 
-- **Pour quoi :** sportives, compactes premium, véhicules à forte personnalité, publications sur les réseaux sociaux.
-- **À éviter pour :** utilitaires et véhicules d'entrée de gamme, où l'effet peut paraître décalé.
-
-### Le hangar industriel (béton poli, charpente apparente)
-
-Un décor brut, sérieux, qui évoque l'atelier de préparation. Il valorise les véhicules robustes sans les rendre clinquants.
-
-- **Pour quoi :** SUV, 4x4, utilitaires, pick-up, breaks familiaux.
-- **Atout :** le sol réfléchissant donne de la profondeur sans détourner l'attention.
-
-### Le parking couvert (éclairage artificiel, marquages au sol)
-
-Le décor le plus « réaliste » : il ressemble à un lieu où la voiture pourrait vraiment se trouver. C'est ce qui le rend efficace pour les citadines et les berlines du quotidien, où l'acheteur cherche avant tout une voiture crédible et bien entretenue.
-
-- **Pour quoi :** citadines, berlines, véhicules de flotte, stock à forte rotation.
+- **Pour quoi :** citadines, berlines, SUV familiaux, tout le stock du quotidien.
 - **Atout :** cohérence facile à tenir sur un grand nombre d'annonces.
 
-### La pièce vide et claire (murs blancs, lumière douce)
+### Le studio noir (fond sombre, grande lumière au plafond)
 
-L'esprit « catalogue » : un fond clair, sans aucun élément parasite. C'est le décor qui se rapproche le plus d'un studio photo.
+C'est le décor le plus « mise en scène ». Le fond noir et le sol brillant font ressortir les volumes de la carrosserie et les reflets.
+
+- **Pour quoi :** sportives, compactes premium, véhicules à forte personnalité, publications sur les réseaux sociaux.
+- **À surveiller :** les véhicules noirs ou très foncés, qui se fondent dans le décor.
+
+### Le studio blanc (fond continu, lumière douce)
+
+L'esprit « catalogue » : un fond clair, sans aucun élément parasite. C'est le décor qui se rapproche le plus d'une prise de vue de constructeur.
 
 - **Pour quoi :** annonces sur les grandes plateformes, véhicules récents, couleurs vives qui ressortent sur le blanc.
 - **À surveiller :** les véhicules blancs ou gris clair, qui peuvent manquer de contraste.
+
+### Le showroom du soir (béton ciré, bois, lumière chaude)
+
+Une ambiance haut de gamme et chaleureuse : béton ciré, lames de bois, éclairages indirects et une baie sur un ciel de fin de journée.
+
+- **Pour quoi :** véhicules premium, SUV haut de gamme, annonces « coup de cœur ».
+- **À éviter pour :** utilitaires et véhicules d'entrée de gamme, où l'effet peut paraître décalé.
 
 ## Un décor par type de stock, pas un décor par voiture
 
@@ -62,9 +62,9 @@ L'erreur la plus fréquente consiste à changer de décor à chaque véhicule «
 
 La bonne pratique est inverse : **un décor par famille de véhicules**, tenu dans la durée. Par exemple :
 
-1. Pièce vide claire pour toutes les citadines et compactes ;
-2. Hangar industriel pour les SUV, 4x4 et utilitaires ;
-3. Garage néon réservé aux véhicules premium et aux publications « coup de cœur » sur les réseaux.
+1. Showroom lumineux pour les citadines, les compactes et les SUV du quotidien ;
+2. Studio blanc pour les annonces de type catalogue sur les grandes plateformes ;
+3. Studio noir ou showroom du soir réservés aux véhicules premium et aux publications « coup de cœur » sur les réseaux.
 
 L'acheteur qui visite votre site reconnaît immédiatement votre identité visuelle. C'est un détail qui, mis bout à bout, fait la différence entre un vendeur et une marque.
 
@@ -95,4 +95,4 @@ Il influence surtout la confiance. Un véhicule présenté proprement, dans un d
 
 ---
 
-*Avec AutoStudio, vous importez la photo prise sur votre parc et vous choisissez l'un des quatre décors : le véhicule est conservé tel quel, seul l'arrière-plan change. Votre premier rendu est offert.*
+*Avec AutoStudio, vous importez la photo prise sur votre parc et vous choisissez l'un des quatre décors, ou une photo de votre propre showroom : le véhicule est conservé tel quel, seul l'arrière-plan change. Votre premier rendu est offert.*

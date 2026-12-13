@@ -13,7 +13,7 @@ secondaryKeywords: [supprimer fond photo voiture, remove background voiture, fon
 readingTime: 7
 featured: false
 image: /blog/images/detourage-ia-gratuit-voiture-limites.webp
-imageAlt: Break noir photographié sur un parking puis présenté dans un hangar
+imageAlt: "Une berline blanche : à gauche sur le parc, à droite la même dans un studio blanc"
 ---
 
 Les outils gratuits de suppression d'arrière-plan ont fait des progrès spectaculaires. Sur un portrait ou un produit posé sur une table, le résultat est souvent bluffant. Alors pourquoi ne pas les utiliser pour les photos de voitures ?

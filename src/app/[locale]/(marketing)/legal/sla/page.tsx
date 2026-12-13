@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function SlaPage() {
   return (
-    <LegalPageLayout eyebrow="Engagement de service" title="Engagement de disponibilité et de support" updated="28 juillet 2026">
+    <LegalPageLayout title="Engagement de disponibilité et de support" updated="28 juillet 2026">
       <LegalSection n="1" title="Disponibilité">
         <p>AutoStudio s&apos;efforce de maintenir une disponibilité élevée de la plateforme, sans garantie contractuelle de taux de disponibilité.</p>
         <p>Des interruptions peuvent survenir pour cause de maintenance planifiée, de mise à jour, d&apos;incident technique ou de force majeure. AutoStudio s&apos;efforce de limiter la durée de ces interruptions et, lorsque cela est possible, de les annoncer à l&apos;avance.</p>

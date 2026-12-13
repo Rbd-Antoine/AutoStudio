@@ -1,7 +1,6 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import Image from 'next/image'
-import { Car } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 function imageExists(relativePath: string): boolean {
@@ -13,8 +12,8 @@ function imageExists(relativePath: string): boolean {
 }
 
 /**
- * Renders the blog's static hero/card image, or a branded gradient placeholder
- * when the real asset hasn't been uploaded to /public yet (see integration TODO).
+ * Renders the blog's static hero/card image, or a plain placeholder with the title
+ * when the asset is not in /public.
  * Must be used inside a `relative` positioned parent — behaves like `fill`.
  */
 export function BlogImage({
@@ -22,15 +21,8 @@ export function BlogImage({
 }: { src: string; alt: string; title: string; priority?: boolean; className?: string }) {
   if (!imageExists(src)) {
     return (
-      <div className={cn('absolute inset-0 flex items-center justify-center overflow-hidden bg-gradient-to-br from-accent-600 to-charcoal', className)}>
-        <div
-          className="absolute inset-0 opacity-25"
-          style={{ backgroundImage: 'radial-gradient(circle at 30% 20%, white, transparent 60%)' }}
-        />
-        <div className="relative text-center px-6">
-          <Car className="w-6 h-6 text-charcoal/70 mx-auto mb-3" strokeWidth={1.5} />
-          <p className="text-charcoal/85 font-display font-semibold text-sm leading-snug line-clamp-3">{title}</p>
-        </div>
+      <div className={cn('absolute inset-0 flex items-center justify-center bg-atelier px-6', className)}>
+        <p className="line-clamp-3 text-center font-semibold leading-snug text-[#4A4F57]">{title}</p>
       </div>
     )
   }

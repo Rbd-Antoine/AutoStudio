@@ -1,19 +1,18 @@
-import { ChevronDown } from 'lucide-react'
 import { GuideSignupButton } from './GuideSignupButton'
 
 interface TocEntry { id: string; label: string }
 
 export function GuideTocSidebar({ toc }: { toc: TocEntry[] }) {
   return (
-    <aside className="hidden lg:block w-64 shrink-0">
-      <div className="sticky top-28">
-        <p className="text-[11px] font-semibold uppercase tracking-wide text-charcoal/35 mb-3">Sommaire</p>
-        <nav className="flex flex-col gap-0.5 mb-6">
+    <aside className="hidden w-64 shrink-0 lg:block">
+      <div className="sticky top-[calc(var(--header-h)+1.5rem)]">
+        <p className="mb-3 text-sm font-bold text-ink">Sommaire</p>
+        <nav aria-label="Sommaire" className="mb-6 flex flex-col gap-0.5 border-l border-[#E3E5E8]">
           {toc.map((item, i) => (
             <a
               key={item.id}
               href={`#${item.id}`}
-              className="text-sm text-charcoal/55 hover:text-accent-700 hover:bg-accent-50 rounded-lg px-3 py-1.5 transition-colors"
+              className="-ml-px border-l-2 border-transparent px-3 py-1.5 text-sm text-[#4A4F57] transition-colors hover:border-[#F2A93B] hover:text-ink"
             >
               {i + 1}. {item.label}
             </a>
@@ -27,18 +26,16 @@ export function GuideTocSidebar({ toc }: { toc: TocEntry[] }) {
 
 export function GuideTocMobile({ toc }: { toc: TocEntry[] }) {
   return (
-    <details className="lg:hidden not-prose rounded-2xl border border-charcoal/[0.08] bg-offwhite mb-10 group">
-      <summary className="flex items-center justify-between px-5 py-4 cursor-pointer font-display font-semibold text-charcoal text-sm list-none">
+    <details className="group not-prose mb-10 rounded-xl border border-[#E3E5E8] lg:hidden">
+      <summary className="flex cursor-pointer list-none items-center justify-between px-5 py-4 text-sm font-bold text-ink [&::-webkit-details-marker]:hidden">
         Sommaire
-        <ChevronDown className="w-4 h-4 text-charcoal/40 transition-transform group-open:rotate-180" />
+        <svg viewBox="0 0 20 20" aria-hidden="true" className="h-4 w-4 transition-transform group-open:rotate-180" fill="none">
+          <path d="m5 7.5 5 5 5-5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
       </summary>
-      <nav className="flex flex-col gap-0.5 px-3 pb-4">
+      <nav aria-label="Sommaire" className="flex flex-col gap-0.5 px-3 pb-4">
         {toc.map((item, i) => (
-          <a
-            key={item.id}
-            href={`#${item.id}`}
-            className="text-sm text-charcoal/60 hover:text-accent-700 hover:bg-white rounded-lg px-3 py-2 transition-colors"
-          >
+          <a key={item.id} href={`#${item.id}`} className="rounded-md px-3 py-2 text-sm text-[#4A4F57] hover:bg-atelier hover:text-ink">
             {i + 1}. {item.label}
           </a>
         ))}

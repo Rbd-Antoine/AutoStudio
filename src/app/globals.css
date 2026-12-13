@@ -4,147 +4,143 @@
 
 @layer base {
   :root {
-    /* Fallback used until Nav measures its own real height on mount (see Nav.tsx) —
-       sized to the largest expected header (desktop, unscrolled), so if anything content
-       starts slightly over-cleared for one frame rather than ever overlapping the header. */
-    --nav-height: 132px;
+    /* Height of the sticky site header (SiteHeader): anchors land below it. */
+    --header-h: 64px;
 
-    /* Unified light theme tokens (off-white "blanc cassé" + electric blue), depth via
-       shadows rather than dark surfaces — same theme across marketing and app. */
-    --background:            220 20% 97%;
-    --foreground:            220 13% 9%;
+    /* Light theme tokens shared by the site and the app (shadcn names). */
+    --background:            0 0% 100%;
+    --foreground:            214 12% 12%;
     --card:                  0 0% 100%;
-    --card-foreground:       220 13% 9%;
+    --card-foreground:       214 12% 12%;
     --primary:               33 90% 38%;
     --primary-foreground:    0 0% 100%;
-    --secondary:             220 15% 93%;
-    --secondary-foreground:  220 13% 15%;
-    --muted:                 220 15% 93%;
-    --muted-foreground:      220 10% 45%;
+    --secondary:             220 12% 95%;
+    --secondary-foreground:  214 12% 15%;
+    --muted:                 220 12% 95%;
+    --muted-foreground:      218 7% 40%;
     --accent:                33 90% 38%;
     --accent-foreground:     0 0% 100%;
-    --border:                220 15% 88%;
-    --input:                 220 15% 90%;
-    --ring:                  33 90% 38%;
-    --radius:                0.75rem;
+    --border:                220 10% 89%;
+    --input:                 220 10% 86%;
+    --ring:                  36 88% 59%;
+    --radius:                0.5rem;
   }
 
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+
+  /* Native scroll everywhere. Smooth scrolling only for in-page anchors (focus-within keeps it
+     off for route changes), never for someone who asked for reduced motion. */
+  @media (prefers-reduced-motion: no-preference) {
+    html:focus-within { scroll-behavior: smooth; }
+  }
+  [id] { scroll-margin-top: calc(var(--header-h) + 16px); }
 
   body {
-    background-color: #F7F8FA;
-    color: #14161A;
-    font-family: var(--font-inter), system-ui, sans-serif;
+    background-color: #FFFFFF;
+    color: #1B1E22;
+    font-family: var(--font-sans), system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-display), var(--font-inter), system-ui, sans-serif;
+    font-family: var(--font-sans), system-ui, sans-serif;
+    text-wrap: balance;
   }
+  p { text-wrap: pretty; }
 
   ::selection {
-    background-color: rgba(184, 106, 10, 0.20);
-    color: #14161A;
+    background-color: rgba(242, 169, 59, 0.30);
+    color: #1B1E22;
   }
 
-  ::-webkit-scrollbar       { width: 6px; }
-  ::-webkit-scrollbar-track { background: #F7F8FA; }
-  ::-webkit-scrollbar-thumb { background: #C7CBD0; border-radius: 3px; }
-  ::-webkit-scrollbar-thumb:hover { background: #B86A0A; }
+  :focus-visible {
+    outline: 2px solid #F2A93B;
+    outline-offset: 2px;
+  }
 }
 
 @layer components {
-  /* Grain overlay */
-  .grain { position: relative; }
-  .grain::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 1;
-    opacity: 0.025;
-    mix-blend-mode: multiply;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    background-repeat: repeat;
-    background-size: 200px 200px;
+  /* Headings in the condensed width of Archivo: the logo's narrow wordmark, in sentence case. */
+  .font-display {
+    font-family: var(--font-sans), system-ui, sans-serif;
+    font-stretch: 78%;
+    letter-spacing: -0.012em;
   }
 
-  /* Glow borders */
-  .glow-border {
-    border: 1px solid rgba(184, 106, 10, 0.30);
-    box-shadow: 0 0 20px -5px rgba(184, 106, 10, 0.14);
-  }
-  .sage-border {
-    border: 1px solid rgba(184, 106, 10, 0.30);
-    box-shadow: 0 0 20px -5px rgba(184, 106, 10, 0.12);
-  }
-
-  /* Glass card (used over photos/dark hero sections) */
-  .glass {
-    background: rgba(20, 22, 26, 0.35);
-    backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.14);
+  /* The studio light of the logo: a short amber bar that marks a section, used instead of
+     all-caps labels. */
+  .light-bar {
+    display: block;
+    width: 2.25rem;
+    height: 0.25rem;
+    border-radius: 999px;
+    background: #F2A93B;
   }
 
-  /* Elevated glass card (frosted white panel, for light surfaces) */
-  .glass-light {
-    background: rgba(255, 255, 255, 0.75);
-    backdrop-filter: blur(12px);
-    border: 1px solid rgba(20, 22, 26, 0.08);
-    box-shadow: 0 2px 16px rgba(20, 22, 26, 0.08);
+  /* Buttons. Amber with graphite text (contrast 8.9:1); white text never sits on #F2A93B. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.625rem 1.25rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    line-height: 1.2;
+    white-space: nowrap;
+    transition: background-color 160ms cubic-bezier(.2,.7,.2,1), border-color 160ms, color 160ms, box-shadow 160ms;
   }
+  .btn-lg { min-height: 3.25rem; padding: 0.875rem 1.75rem; font-size: 1rem; }
+  .btn-primary { background: #F2A93B; color: #1B1E22; }
+  .btn-primary:hover { background: #F5B85A; }
+  .btn-secondary { background: #FFFFFF; color: #1B1E22; border: 1px solid #D5D8DD; }
+  .btn-secondary:hover { border-color: #1B1E22; }
+  .btn-dark { background: #1B1E22; color: #FFFFFF; }
+  .btn-dark:hover { background: #33373D; }
+  .btn-ghost-light { color: #FFFFFF; border: 1px solid rgba(255,255,255,0.28); }
+  .btn-ghost-light:hover { border-color: #FFFFFF; }
 
-  /* Text gradients */
-  .text-gradient {
-    background: linear-gradient(135deg, #F2A93B 0%, #B86A0A 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
+  /* Text-gradient was decoration (DESIGN.md forbids gradient text): kept as a no-op name for the
+     app pages that still carry it, rendered in the ink colour. */
+  .text-gradient, .text-gradient-green { color: inherit; }
+  .text-gradient-dark { color: #F4F5F7; }
 
-  .text-gradient-green {
-    background: linear-gradient(135deg, #F2A93B 0%, #B86A0A 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .text-gradient-dark {
-    background: linear-gradient(135deg, #F4F5F7 0%, rgba(244,245,247,0.7) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  /* Section spacing */
+  /* Section spacing (app pages) */
   .section-pad    { padding: clamp(20px, 3vw, 40px) 0; }
   .section-pad-sm { padding: clamp(14px, 2vw, 28px) 0; }
 
   /* Container */
   .page-container {
-    max-width: 1280px;
+    max-width: 1240px;
     margin: 0 auto;
-    padding: 0 clamp(20px, 4vw, 48px);
+    padding: 0 clamp(16px, 4vw, 40px);
   }
 
-  /* Eyebrow label */
+  /* Small label above a block (app pages): sentence case, with the studio light before it. */
   .eyebrow {
-    font-size: 0.6875rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
     font-weight: 600;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: #F2A93B;
-    font-family: var(--font-inter), monospace;
+    letter-spacing: 0;
+    color: #7A4505;
+  }
+  .eyebrow::before {
+    content: '';
+    width: 1.125rem;
+    height: 0.1875rem;
+    border-radius: 999px;
+    background: #F2A93B;
   }
   .eyebrow-light {
-    font-size: 0.6875rem;
+    font-size: 0.8125rem;
     font-weight: 600;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: rgba(244, 245, 247, 0.75);
-    font-family: var(--font-inter), monospace;
+    color: rgba(244, 245, 247, 0.8);
   }
 
   /* Card styles — white surfaces elevated off the off-white page background via shadow. */
@@ -175,37 +171,41 @@
   .article-body {
     font-size: 17px;
     line-height: 1.75;
-    color: rgba(20, 22, 26, 0.75);
+    color: #33373D;
   }
+  /* Article headings take the display cut of the brand face, like every page title. */
   .article-body h2 {
-    font-family: var(--font-display, var(--font-inter));
-    font-weight: 700;
-    font-size: 1.5rem;
-    color: #14161A;
-    margin: 2.25rem 0 1rem;
-    letter-spacing: -0.01em;
+    font-family: var(--font-sans), system-ui, sans-serif;
+    font-stretch: 78%;
+    font-weight: 800;
+    font-size: 1.875rem;
+    line-height: 1.1;
+    color: #1B1E22;
+    margin: 2.75rem 0 1rem;
+    letter-spacing: -0.012em;
   }
   .article-body h3 {
-    font-family: var(--font-display, var(--font-inter));
-    font-weight: 600;
+    font-family: var(--font-sans), system-ui, sans-serif;
+    font-weight: 700;
     font-size: 1.2rem;
-    color: #14161A;
+    color: #1B1E22;
     margin: 1.75rem 0 0.75rem;
   }
   .article-body p { margin: 1.1rem 0; }
-  .article-body strong { font-weight: 600; color: #14161A; }
+  .article-body strong { font-weight: 600; color: #1B1E22; }
   .article-body em { font-style: italic; }
   .article-body ul, .article-body ol { margin: 1.1rem 0; padding-left: 1.4rem; }
   .article-body ul { list-style: disc; }
   .article-body ol { list-style: decimal; }
   .article-body li { margin: 0.4rem 0; }
-  .article-body a { color: #1E63D6; text-decoration: underline; text-underline-offset: 2px; }
-  .article-body a:hover { color: #B86A0A; }
+  /* Text links only: a button inside an article (the call to action) keeps its own look. */
+  .article-body a:not(.btn) { color: #7A4505; text-decoration: underline; text-underline-offset: 2px; }
+  .article-body a:not(.btn):hover { color: #B86A0A; }
   .article-body blockquote {
-    border-left: 2px solid rgba(184, 106, 10, 0.4);
+    border-left: 3px solid #F2A93B;
     padding-left: 1.1rem;
     margin: 1.5rem 0;
-    color: rgba(20, 22, 26, 0.6);
+    color: #4A4F57;
     font-style: italic;
   }
   .article-body hr { border: none; border-top: 1px solid rgba(20, 22, 26, 0.08); margin: 2rem 0; }
@@ -222,7 +222,7 @@
   }
   .article-body th {
     background: #F7F8FA;
-    font-family: var(--font-display, var(--font-inter));
+    font-family: var(--font-sans), system-ui, sans-serif;
     font-weight: 600;
     color: #14161A;
   }
@@ -235,7 +235,7 @@
   .animation-delay-400 { animation-delay: 400ms; }
   .animation-delay-500 { animation-delay: 500ms; }
 
-  .fill-accent-300  { fill: #78A8FF; }
+  .fill-accent-300  { fill: #F5C26A; }
   .fill-accent-400  { fill: #F2A93B; }
   .fill-accent-500  { fill: #B86A0A; }
   .fill-offwhite  { fill: #F4F5F7; }

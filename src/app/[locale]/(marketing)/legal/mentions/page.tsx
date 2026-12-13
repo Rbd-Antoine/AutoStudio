@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function MentionsLegalesPage() {
   return (
-    <LegalPageLayout eyebrow="Informations légales" title="Mentions légales" updated="10 octobre 2026">
+    <LegalPageLayout title="Mentions légales" updated="10 octobre 2026">
       <LegalSection title="Éditeur">
         <p>
           {LEGAL_ENTITY.tradeName}, entreprise individuelle

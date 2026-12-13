@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function DpaPage() {
   return (
-    <LegalPageLayout eyebrow="Protection des données" title="Accord de traitement des données (DPA)" updated="6 octobre 2026">
+    <LegalPageLayout title="Accord de traitement des données (DPA)" updated="6 octobre 2026">
       <LegalSection n="1" title="Objet">
         <p>
           Le présent accord précise les conditions dans lesquelles AutoStudio traite, pour le compte de ses

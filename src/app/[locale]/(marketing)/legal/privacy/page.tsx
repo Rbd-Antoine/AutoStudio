@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <LegalPageLayout eyebrow="Confidentialité" title="Politique de confidentialité" updated="10 octobre 2026">
+    <LegalPageLayout title="Politique de confidentialité" updated="10 octobre 2026">
       <LegalSection title="Résumé">
         <p>
           En utilisant AutoStudio, l&apos;utilisateur accepte que les données strictement nécessaires au

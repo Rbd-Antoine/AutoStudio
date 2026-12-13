@@ -1,12 +1,12 @@
-import { Nav } from '@/components/Nav'
-import { Footer } from '@/components/Footer'
+import { SiteHeader } from '@/components/site/SiteHeader'
+import { SiteFooter } from '@/components/site/SiteFooter'
 
 export default function MarketingLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <Nav />
-      <main>{children}</main>
-      <Footer />
+      <SiteHeader />
+      <main id="contenu">{children}</main>
+      <SiteFooter />
     </>
   )
 }

@@ -1,0 +1,53 @@
+import { CAR_BACKGROUNDS } from './carBackgrounds'
+
+// The examples the marketing pages show: real AutoStudio renders of sample "before" photos
+// (public/compare/<car>/), made with the product's prompt and model, each checked to keep the car
+// exactly where it was photographed (scripts/marketing/compare_assets.py). The "before" photos
+// were generated for the demonstration, shot the way a dealer would on the lot, without any brand
+// or readable plate: the pages say so wherever they show them.
+
+export type DecorSlug = (typeof CAR_BACKGROUNDS)[number]['slug']
+
+export const DECORS: { slug: DecorSlug; name: string; desc: string }[] = CAR_BACKGROUNDS.map(b => ({
+  slug: b.slug,
+  name: b.name,
+  desc: b.desc,
+}))
+
+export const SHOWCASE_CARS = [
+  { id: 'sportive', name: 'Compacte sportive' },
+  { id: 'berline', name: 'Berline électrique' },
+  { id: 'suv', name: 'SUV' },
+  { id: 'coupe', name: 'Coupé GT' },
+] as const
+
+export type CarId = (typeof SHOWCASE_CARS)[number]['id']
+
+// Combinations whose render was refused (the model reframed the car or added a badge): not
+// offered rather than shown wrong.
+const MISSING: Partial<Record<CarId, DecorSlug[]>> = { coupe: ['studio-noir'] }
+
+export function decorsFor(car: CarId): DecorSlug[] {
+  return DECORS.map(d => d.slug).filter(d => !MISSING[car]?.includes(d))
+}
+
+export function decorName(slug: DecorSlug): string {
+  return DECORS.find(d => d.slug === slug)?.name ?? slug
+}
+
+export function carName(id: CarId): string {
+  return SHOWCASE_CARS.find(c => c.id === id)?.name ?? id
+}
+
+/** A picture of the comparator set: 'before' or a decor, with its 1000 px and 2000 px files. */
+export function comparePicture(car: CarId, name: 'before' | DecorSlug) {
+  const base = `/compare/${car}/${name}`
+  return { src: `${base}.webp`, srcSet: `${base}-sm.webp 1000w, ${base}.webp 2000w` }
+}
+
+export function compareThumb(car: CarId, name: 'before' | DecorSlug) {
+  return `/compare/${car}/thumb-${name}.webp`
+}
+
+export const EXAMPLES_NOTE =
+  "Vrais rendus AutoStudio, montrés entiers et sans retouche. Les photos de départ sont des exemples générés pour la démonstration, prises comme un garagiste le ferait sur son parc ; les voitures ne portent aucune marque."

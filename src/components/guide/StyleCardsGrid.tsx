@@ -10,16 +10,16 @@ const AUDIENCE: Record<string, string> = {
 
 export function StyleCardsGrid() {
   return (
-    <div className="not-prose grid sm:grid-cols-2 gap-3 my-6">
+    <div className="not-prose my-6 grid gap-3 sm:grid-cols-2">
       {CAR_STYLES.map((style) => (
-        <div key={style.slug} className="rounded-2xl border border-charcoal/[0.08] bg-offwhite p-4 flex gap-3">
-          <div className="relative w-16 h-16 rounded-xl overflow-hidden shrink-0 border border-charcoal/[0.06]">
+        <div key={style.slug} className="flex gap-3 rounded-xl border border-[#E3E5E8] p-4">
+          <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-md">
             <Image src={style.image} alt={style.name} fill className="object-cover" sizes="64px" />
           </div>
           <div className="min-w-0">
-            <h3 className="font-display font-semibold text-charcoal text-[15px] mb-1">{style.name}</h3>
-            <p className="text-[13.5px] text-charcoal/60 leading-relaxed mb-2">{style.desc}</p>
-            <p className="text-[12px] text-accent-700 font-medium">{AUDIENCE[style.slug]}</p>
+            <h3 className="mb-1 text-[15px] font-bold text-ink">{style.name}</h3>
+            <p className="mb-2 text-sm leading-relaxed text-[#4A4F57]">{style.desc}</p>
+            <p className="text-[13px] font-medium text-[#7A4505]">{AUDIENCE[style.slug]}</p>
           </div>
         </div>
       ))}

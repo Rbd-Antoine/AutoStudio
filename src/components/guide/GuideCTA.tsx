@@ -2,12 +2,12 @@ import { GuideSignupButton } from './GuideSignupButton'
 
 export function GuideCTA({ html }: { html: string }) {
   return (
-    <div className="not-prose rounded-3xl border border-accent-200 bg-accent-50 px-8 py-10 my-10 text-center">
+    <div className="not-prose my-10 rounded-xl bg-showroom px-6 py-8 text-white sm:px-8">
       <div
-        className="[&_h3]:font-display [&_h3]:font-bold [&_h3]:text-2xl [&_h3]:text-charcoal [&_h3]:mb-2 [&_p]:text-charcoal/60 [&_p]:text-[15px] [&_p]:max-w-md [&_p]:mx-auto [&_p]:mb-6"
+        className="[&_h3]:font-display [&_h3]:text-[1.875rem] [&_h3]:font-extrabold [&_h3]:leading-tight [&_p]:mt-2 [&_p]:max-w-lg [&_p]:text-[#C9CDD3]"
         dangerouslySetInnerHTML={{ __html: html }}
       />
-      <GuideSignupButton className="mx-auto" />
+      <GuideSignupButton className="mt-6" />
     </div>
   )
 }

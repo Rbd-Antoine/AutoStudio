@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function CookiesPage() {
   return (
-    <LegalPageLayout eyebrow="Cookies" title="Politique de cookies" updated="10 octobre 2026">
+    <LegalPageLayout title="Politique de cookies" updated="10 octobre 2026">
       <LegalSection title="Résumé">
         <p>
           Le site utilise des cookies techniques indispensables à son fonctionnement et, uniquement avec votre

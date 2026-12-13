@@ -68,6 +68,11 @@ const config: Config = {
           800: '#5C3404',
           900: '#3F2403',
         },
+        // ── Site palette (DESIGN.md): white pages, a cool workshop grey for alternate bands, a
+        //    graphite ink, an anthracite "showroom" for the bands where the cars are shown. ──
+        ink:      '#1B1E22',
+        atelier:  '#F2F3F5',
+        showroom: { DEFAULT: '#17191D', 2: '#202329', line: '#2E3238' },
         // ── Shadcn/ui tokens ─────────────────────────────────────────────
         border:     'hsl(var(--border))',
         input:      'hsl(var(--input))',
@@ -79,9 +84,10 @@ const config: Config = {
         muted:     { DEFAULT: 'hsl(var(--muted))',     foreground: 'hsl(var(--muted-foreground))'     },
         card:      { DEFAULT: 'hsl(var(--card))',      foreground: 'hsl(var(--card-foreground))'      },
       },
+      // One family (Archivo, src/lib/fonts.ts). `font-display` is not a family here: it is a
+      // utility in globals.css that sets the same family in its condensed width.
       fontFamily: {
-        sans:    ['var(--font-inter)', 'system-ui', 'sans-serif'],
-        display: ['var(--font-display)', 'var(--font-inter)', 'system-ui', 'sans-serif'],
+        sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
       },
       borderRadius: {
         lg:  'var(--radius)',
@@ -92,10 +98,7 @@ const config: Config = {
         '4xl': '2rem',
       },
       backgroundImage: {
-        'glow-radial':        'radial-gradient(ellipse at 50% 0%, rgba(45,127,249,0.14) 0%, transparent 70%)',
-        'glow-card':          'radial-gradient(ellipse at 50% 100%, rgba(45,127,249,0.07) 0%, transparent 60%)',
-        'forest-gradient':    'linear-gradient(180deg, #14161A 0%, #1D2026 100%)',
-        'sage-gradient':      'linear-gradient(135deg, #1D2026 0%, #14161A 100%)',
+        'glow-radial':        'radial-gradient(ellipse at 50% 0%, rgba(242,169,59,0.10) 0%, transparent 70%)',
         'grain':              "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E\")",
       },
       animation: {
@@ -116,13 +119,9 @@ const config: Config = {
         'accordion-up':   { from: { height: 'var(--radix-accordion-content-height)' }, to: { height: '0' } },
       },
       boxShadow: {
-        'glow-sm':  '0 0 20px -5px rgba(45,127,249,0.35)',
-        'glow-md':  '0 0 40px -10px rgba(45,127,249,0.45)',
-        'glow-lg':  '0 0 80px -20px rgba(45,127,249,0.35)',
-        'glow-xl':  '0 0 120px -20px rgba(45,127,249,0.45)',
-        'accent-sm':  '0 0 24px -6px rgba(45,127,249,0.30)',
-        'accent-md':  '0 0 40px -8px rgba(45,127,249,0.35)',
-        'card':     '0 1px 3px rgba(20,22,26,0.05), 0 8px 24px -4px rgba(20,22,26,0.08)',
+        'accent-sm':  '0 1px 2px rgba(20,22,26,0.08), 0 4px 12px -4px rgba(184,106,10,0.35)',
+        'accent-md':  '0 1px 2px rgba(20,22,26,0.08), 0 10px 24px -8px rgba(184,106,10,0.40)',
+                'card':     '0 1px 3px rgba(20,22,26,0.05), 0 8px 24px -4px rgba(20,22,26,0.08)',
         'card-hover': '0 1px 3px rgba(20,22,26,0.06), 0 16px 40px -4px rgba(20,22,26,0.12)',
       },
     },

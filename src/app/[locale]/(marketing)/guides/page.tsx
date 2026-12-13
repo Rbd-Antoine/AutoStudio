@@ -1,13 +1,12 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import { Link } from '@/i18n/routing'
-import { cn } from '@/lib/utils'
 import { getPublishedGuides, GUIDE_CATEGORIES, SITE_URL } from '@/lib/guides'
-import { display, sans } from '../_studio/fonts'
-import { StudioBar } from '../_studio/StudioBar'
+import { PageIntro } from '@/components/site/PageIntro'
+import { ArticleCard, Breadcrumbs } from '@/components/site/Article'
+import { CtaBand } from '@/components/site/CtaBand'
 
-// The guides' index: published guides by category, in the home page's dark studio look.
-// Rebuilt every hour so a guide whose date comes appears without a deploy.
+// The guides' index: published guides by category. Rebuilt every hour so a guide whose date
+// comes appears without a deploy.
 export const revalidate = 3600
 
 const TITLE = 'Guides photo pour vendeurs de voitures'
@@ -20,8 +19,6 @@ export const metadata: Metadata = {
   openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE_URL}/guides`, type: 'website' },
 }
 
-const DISPLAY = 'font-[family-name:var(--font-studio-display)] uppercase'
-
 export default function GuidesIndexPage() {
   const guides = getPublishedGuides()
   const byCategory = GUIDE_CATEGORIES.map(c => ({ category: c, guides: guides.filter(g => g.frontmatter.categorie === c) })).filter(s => s.guides.length > 0)
@@ -33,45 +30,55 @@ export default function GuidesIndexPage() {
   }
 
   return (
-    <div className={cn(display.variable, sans.variable, 'min-h-screen bg-[#0C0D0F] font-[family-name:var(--font-studio-sans)] text-[#ECE8E1] antialiased')}>
+    <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListLd) }} />
-      <StudioBar active="/guides" />
-      <div className="mx-auto max-w-6xl px-4 pb-24 pt-32 sm:px-8 lg:px-12">
-        <nav aria-label="Fil d'Ariane" className="text-xs text-[#9A968E]">
-          <Link href="/" className="hit-area relative hover:text-[#ECE8E1]">Accueil</Link>
-          <span className="mx-2">/</span>
-          <span className="text-[#CFCAC1]">Guides</span>
-        </nav>
-        <p className="mt-8 text-xs font-medium uppercase tracking-[0.22em] text-[#F2A93B]">Guides</p>
-        <h1 className={cn(DISPLAY, 'mt-3 max-w-3xl font-extrabold leading-[0.9]')} style={{ fontSize: 'clamp(2.75rem, 6vw, 5.25rem)' }}>{TITLE}</h1>
-        <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#BDB8AF] sm:text-lg">{DESCRIPTION}</p>
+      <div className="page-container pt-8">
+        <Breadcrumbs items={[{ href: '/', label: 'Accueil' }, { label: 'Guides photo' }]} />
+      </div>
+      <PageIntro title={TITLE} lead={DESCRIPTION}>
+        {byCategory.length > 1 && (
+          <nav aria-label="Catégories" className="mt-8 flex flex-wrap gap-2">
+            {byCategory.map(s => (
+              <a key={s.category} href={`#cat-${slugify(s.category)}`} className="rounded-md border border-[#E3E5E8] px-3.5 py-2 text-sm font-medium text-[#33373D] hover:border-ink hover:text-ink">
+                {s.category}
+              </a>
+            ))}
+          </nav>
+        )}
+      </PageIntro>
 
+      <div className="page-container flex flex-col gap-16 pb-20 sm:pb-24">
         {byCategory.map(section => (
-          <section key={section.category} className="mt-16" aria-labelledby={`cat-${section.category}`}>
-            <h2 id={`cat-${section.category}`} className={cn(DISPLAY, 'border-b border-[#2A2D31] pb-3 text-2xl font-bold')}>{section.category}</h2>
-            <ul className="mt-6 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          <section key={section.category} aria-labelledby={`cat-${slugify(section.category)}`}>
+            <h2 id={`cat-${slugify(section.category)}`} className="font-display border-b border-[#E3E5E8] pb-3 text-[1.875rem] font-extrabold text-ink">
+              {section.category}
+            </h2>
+            <ul className="mt-8 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
               {section.guides.map(g => (
                 <li key={g.frontmatter.slug}>
-                  <Link href={`/guides/${g.frontmatter.slug}`} className="group block">
-                    <div className="relative aspect-[4/3] overflow-hidden rounded-sm bg-[#1A1C1F]">
-                      <Image src={g.frontmatter.image} alt={g.frontmatter.image_alt} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
-                    </div>
-                    <h3 className="mt-4 text-lg font-semibold leading-snug text-[#ECE8E1] transition-colors group-hover:text-[#F2A93B]">{g.frontmatter.title}</h3>
-                    <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-[#9A968E]">{g.frontmatter.description}</p>
-                    <p className="mt-3 text-xs uppercase tracking-[0.14em] text-[#9A968E]">{g.frontmatter.temps_lecture} min de lecture</p>
-                  </Link>
+                  <ArticleCard
+                    href={`/guides/${g.frontmatter.slug}`}
+                    title={g.frontmatter.title}
+                    description={g.frontmatter.description}
+                    meta={`${g.frontmatter.temps_lecture} min de lecture`}
+                    image={<Image src={g.frontmatter.image} alt={g.frontmatter.image_alt} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />}
+                  />
                 </li>
               ))}
             </ul>
           </section>
         ))}
-
-        <div className="mt-24 border-t border-[#2A2D31] pt-12">
-          <p className={cn(DISPLAY, 'text-3xl font-extrabold leading-tight sm:text-5xl')}>Votre voiture ne change pas. Son décor, si.</p>
-          <p className="mt-4 max-w-xl text-[#BDB8AF]">Importez une photo prise au téléphone et recevez un rendu de studio en quelques secondes. Premier rendu offert, sans carte bancaire.</p>
-          <Link href="/signup" className="mt-7 inline-block rounded-sm bg-[#F2A93B] px-7 py-3.5 font-semibold text-[#0C0D0F] transition-transform hover:-translate-y-0.5">Essayer gratuitement</Link>
-        </div>
       </div>
-    </div>
+
+      <CtaBand
+        title="Votre voiture ne change pas. Son décor, si."
+        body="Importez une photo prise au téléphone et recevez un rendu de showroom en moins d'une minute. Premiers rendus offerts, sans carte bancaire."
+        location="guides_index"
+      />
+    </>
   )
+}
+
+function slugify(s: string) {
+  return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
 }

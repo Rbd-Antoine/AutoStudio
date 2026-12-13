@@ -1,0 +1,130 @@
+'use client'
+
+import { useEffect, useState } from 'react'
+import RouteLink from 'next/link'
+import { useSession } from 'next-auth/react'
+import { Menu, X } from 'lucide-react'
+import { Link, usePathname } from '@/i18n/routing'
+import { cn } from '@/lib/utils'
+import { trackEvent, ANALYTICS_EVENTS } from '@/lib/analytics/client'
+import { PromoBanner } from '@/components/PromoBanner'
+import { Logo } from './Logo'
+
+// The one header of every public page: sticky (it takes its own room in the flow, so no page has
+// to guess its height), opaque, with the trial button always in reach.
+export const NAV_LINKS = [
+  { href: '/#exemples', label: 'Exemples' },
+  { href: '/features', label: 'Fonctionnalités' },
+  { href: '/pricing', label: 'Tarifs' },
+  { href: '/guides', label: 'Guides photo' },
+  { href: '/#faq', label: 'FAQ' },
+] as const
+
+export function SiteHeader() {
+  const { data: session, status } = useSession()
+  const signedIn = status === 'authenticated' && !!session?.user
+  const pathname = usePathname()
+  const [open, setOpen] = useState(false)
+
+  // The menu closes on navigation and with Escape.
+  useEffect(() => { setOpen(false) }, [pathname])
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open])
+
+  const isActive = (href: string) => !href.includes('#') && (pathname === href || pathname.startsWith(`${href}/`))
+  const trial = (ctaId: string) => () => trackEvent(ANALYTICS_EVENTS.CTA_CLICKED, { ctaId, label: 'Essai gratuit', location: 'nav' })
+
+  return (
+    <header className="sticky top-0 z-50 border-b border-[#E3E5E8] bg-white">
+      <PromoBanner ctaHref="/pricing" />
+      <div className="page-container flex h-16 items-center justify-between gap-6">
+        <Link href="/" aria-label="AutoStudio, accueil" className="shrink-0">
+          <Logo />
+        </Link>
+
+        <nav aria-label="Navigation principale" className="hidden lg:block">
+          <ul className="flex items-center gap-1">
+            {NAV_LINKS.map(item => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  aria-current={isActive(item.href) ? 'page' : undefined}
+                  className={cn(
+                    'rounded-md px-3 py-2 text-[0.9375rem] font-medium transition-colors hover:bg-atelier hover:text-ink',
+                    isActive(item.href) ? 'text-ink' : 'text-[#4A4F57]',
+                  )}
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="hidden items-center gap-2 lg:flex">
+          {signedIn ? (
+            <RouteLink href="/app" className="btn btn-dark">Mon espace</RouteLink>
+          ) : (
+            <>
+              <RouteLink href="/signin" className="rounded-md px-3 py-2 text-[0.9375rem] font-medium text-[#4A4F57] transition-colors hover:text-ink">
+                Se connecter
+              </RouteLink>
+              <RouteLink href="/signup" onClick={trial('nav_desktop')} className="btn btn-primary">
+                Essai gratuit
+              </RouteLink>
+            </>
+          )}
+        </div>
+
+        <div className="flex items-center gap-1 lg:hidden">
+          {!signedIn && (
+            <RouteLink href="/signup" onClick={trial('nav_mobile_bar')} className="btn btn-primary min-h-10 px-3.5 py-2 text-sm">
+              Essai gratuit
+            </RouteLink>
+          )}
+          <button
+            type="button"
+            className="-mr-2 flex h-11 w-11 items-center justify-center rounded-md text-ink hover:bg-atelier"
+            onClick={() => setOpen(o => !o)}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'}
+          >
+            {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          </button>
+        </div>
+      </div>
+
+      {open && (
+        <div id="mobile-menu" className="border-t border-[#E3E5E8] bg-white lg:hidden">
+          <nav aria-label="Navigation principale" className="page-container flex flex-col py-3">
+            {NAV_LINKS.map(item => (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setOpen(false)}
+                className="rounded-md px-2 py-3 text-base font-medium text-ink hover:bg-atelier"
+              >
+                {item.label}
+              </Link>
+            ))}
+            <div className="mt-3 flex flex-col gap-2 border-t border-[#E3E5E8] pt-4">
+              {signedIn ? (
+                <RouteLink href="/app" className="btn btn-dark w-full">Mon espace</RouteLink>
+              ) : (
+                <>
+                  <RouteLink href="/signup" onClick={trial('nav_mobile')} className="btn btn-primary w-full">Essai gratuit</RouteLink>
+                  <RouteLink href="/signin" className="btn btn-secondary w-full">Se connecter</RouteLink>
+                </>
+              )}
+            </div>
+          </nav>
+        </div>
+      )}
+    </header>
+  )
+}

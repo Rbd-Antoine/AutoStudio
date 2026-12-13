@@ -1,109 +1,96 @@
+import type { Metadata } from 'next'
 import { Link } from '@/i18n/routing'
-import { Sparkles, Wrench, Shield, Plus } from 'lucide-react'
+import { SITE_URL } from '@/lib/site-config'
+import { PageIntro } from '@/components/site/PageIntro'
 
+const TITLE = 'Nouveautés'
+const DESCRIPTION = "Les dernières évolutions d'AutoStudio : nouveaux décors, votre fond et votre logo, lots de photos, téléchargement groupé, kit vidéo."
+
+export const metadata: Metadata = {
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: `${SITE_URL}/changelog` },
+  openGraph: { title: `${TITLE} | AutoStudio`, description: DESCRIPTION, url: `${SITE_URL}/changelog`, type: 'website' },
+}
+
+// What changed for the people who use AutoStudio, newest first (internal work is left out).
 const ENTRIES = [
   {
-    date: '28 juillet 2026',
-    tag: 'Amélioration',
-    title: 'Facturation',
+    date: '2026-12-13',
+    title: 'Un site plus clair',
     items: [
-      { icon: Wrench,   text: 'Interface de facturation retravaillée : plans mis en avant, paiement sécurisé par Stripe plus visible.' },
+      "Nouveau site : des exemples à comparer d'un geste, les tarifs détaillés et les réponses aux questions fréquentes.",
+      'Pages plus rapides et plus lisibles sur téléphone.',
     ],
   },
   {
-    date: '24-25 juillet 2026',
-    tag: 'Nouveauté',
+    date: '2026-12-07',
+    title: 'Confort sur mobile',
+    items: [
+      'Le bouton Générer reste visible dans l’éditeur, les champs ne zooment plus sur iPhone, les boutons sont plus faciles à toucher.',
+      'Bandeau de cookies plus compact.',
+    ],
+  },
+  {
+    date: '2026-11-24',
+    title: 'Décors haut de gamme et rendus en haute définition',
+    items: [
+      'Quatre nouveaux décors : showroom lumière, studio noir, studio blanc et showroom du soir.',
+      'Rendus en haute définition, et jusqu’à cinq photos traitées d’un coup, dans le même décor.',
+    ],
+  },
+  {
+    date: '2026-11-23',
+    title: 'Votre fond et votre logo',
+    items: [
+      'Importez une photo de votre showroom : elle devient votre décor, mémorisé pour les fois suivantes.',
+      'Votre logo, enregistré dans le kit de marque, est posé tel quel sur vos rendus, dans le coin de votre choix.',
+    ],
+  },
+  {
+    date: '2026-11-21',
+    title: 'Fiabilité des rendus',
+    items: [
+      'Une photo sans véhicule est refusée avant tout débit de crédit.',
+      'Le cadrage de votre photo est conservé, les erreurs sont expliquées en clair et le crédit d’un rendu qui échoue est toujours rendu.',
+      'Bibliothèque : plusieurs rendus téléchargés en un seul fichier zip.',
+      'Abonnement : résiliation depuis votre espace.',
+    ],
+  },
+  {
+    date: '2026-07-25',
     title: 'Kit marketing vidéo',
-    items: [
-      { icon: Sparkles, text: 'Transformez un rendu avant/après en courte vidéo prête à publier — format Reel, Story, paysage ou carré.' },
-      { icon: Plus,     text: 'Nouvelle vue admin des inscriptions et de la consommation de crédits.' },
-      { icon: Wrench,   text: 'Correction : la retouche et l\'import de photos HEIC, cassés depuis la migration du stockage.' },
-    ],
+    items: ['Transformez un rendu en courte vidéo prête à publier, au format Reel, Story, paysage ou carré.'],
   },
   {
-    date: '21 juillet 2026',
-    tag: 'Amélioration',
-    title: 'Contenu prêt à publier',
-    items: [
-      { icon: Sparkles, text: 'Nouvelle section sur la page d\'accueil dédiée au contenu pour les réseaux sociaux.' },
-      { icon: Plus,     text: 'Nouveau favicon et icône AutoStudio.' },
-    ],
-  },
-  {
-    date: '18-20 juillet 2026',
-    tag: 'Amélioration',
-    title: 'Confidentialité et performance',
-    items: [
-      { icon: Shield, text: 'Bannière de consentement aux cookies conforme RGPD/CNIL, activant Meta Pixel uniquement après accord.' },
-      { icon: Plus,   text: 'Connexion possible avec Google, en plus de l\'e-mail.' },
-      { icon: Wrench, text: 'Optimisations de vitesse de chargement sur mobile.' },
-    ],
-  },
-  {
-    date: '17 juillet 2026',
-    tag: 'Nouveauté',
+    date: '2026-07-17',
     title: 'Sécurité du compte',
-    items: [
-      { icon: Shield, text: 'Vérification de l\'adresse e-mail obligatoire à l\'inscription.' },
-      { icon: Plus,   text: 'Ajout de la réinitialisation de mot de passe en cas d\'oubli.' },
-    ],
+    items: ["Confirmation de l'adresse email et réinitialisation du mot de passe en cas d'oubli."],
   },
 ]
 
-const TAG_STYLES: Record<string, string> = {
-  Nouveauté: 'bg-accent-500/15 text-accent-300 border-accent-500/30',
-  Amélioration: 'bg-sky-500/15 text-sky-300 border-sky-500/30',
+function formatDate(iso: string) {
+  return new Date(`${iso}T12:00:00Z`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
 }
 
 export default function ChangelogPage() {
   return (
-    <div className="pt-32 pb-20 page-container">
-      <div className="max-w-3xl mx-auto">
-        <p className="eyebrow mb-4">Journal des mises à jour</p>
-        <h1 className="text-[clamp(2rem,4vw,3.5rem)] font-display font-bold text-charcoal mb-4 leading-[1.1]">
-          Quoi de neuf chez <span className="text-gradient">AutoStudio.</span>
-        </h1>
-        <p className="text-charcoal/55 mb-14 text-[15px]">
-          Les dernières améliorations apportées à la plateforme.
-        </p>
-
-        <div className="space-y-12 relative">
-          {/* Vertical timeline */}
-          <div className="absolute left-3 top-2 bottom-2 w-px bg-gradient-to-b from-accent-500/30 via-white/[0.06] to-transparent" />
-
-          {ENTRIES.map((e) => (
-            <article key={e.title} className="relative pl-12">
-              {/* Dot */}
-              <div className="absolute left-2 top-2 w-3 h-3 rounded-full bg-accent-500 ring-4 ring-charcoal shadow-accent-sm" />
-
-              <div className="flex items-baseline gap-3 flex-wrap">
-                <span className={`text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded border ${TAG_STYLES[e.tag]}`}>
-                  {e.tag}
-                </span>
-                <span className="text-xs text-charcoal/35 tabular-nums">{e.date}</span>
-              </div>
-
-              <h2 className="font-display font-bold text-2xl text-charcoal mt-2 mb-4">{e.title}</h2>
-
-              <ul className="space-y-2.5">
-                {e.items.map((item, i) => {
-                  const Icon = item.icon
-                  return (
-                    <li key={i} className="flex items-start gap-2.5 text-[15px] text-charcoal/75">
-                      <Icon className="w-4 h-4 text-accent-400 mt-1 flex-shrink-0" strokeWidth={1.75} />
-                      <span>{item.text}</span>
-                    </li>
-                  )
-                })}
-              </ul>
-            </article>
-          ))}
-        </div>
-
-        <div className="mt-16 text-center text-sm text-charcoal/45">
-          Une idée à nous soumettre ? <Link href="/contact" className="text-accent-400 hover:text-accent-300">Dites-le-nous</Link>.
-        </div>
-      </div>
-    </div>
+    <PageIntro title="Les nouveautés d'AutoStudio." lead="Ce qui a changé dans l'outil, des plus récentes aux plus anciennes.">
+      <ol className="mt-12 flex max-w-3xl flex-col gap-10 border-l border-[#E3E5E8] pb-8 pl-6 sm:pl-8">
+        {ENTRIES.map(e => (
+          <li key={e.date} className="relative">
+            <span aria-hidden="true" className="absolute -left-[1.84rem] top-1.5 h-3 w-3 rounded-full bg-[#F2A93B] ring-4 ring-white sm:-left-[2.34rem]" />
+            <time dateTime={e.date} className="text-sm text-[#5B616B]">{formatDate(e.date)}</time>
+            <h2 className="font-display mt-1 text-2xl font-extrabold text-ink">{e.title}</h2>
+            <ul className="mt-3 flex list-disc flex-col gap-2 pl-5 leading-relaxed text-[#33373D] marker:text-[#C97F12]">
+              {e.items.map(item => <li key={item}>{item}</li>)}
+            </ul>
+          </li>
+        ))}
+      </ol>
+      <p className="pb-8 text-[#4A4F57]">
+        Une idée pour l&apos;outil ? <Link href="/contact" className="font-semibold text-[#7A4505] underline underline-offset-4">Dites-le-nous</Link>.
+      </p>
+    </PageIntro>
   )
 }

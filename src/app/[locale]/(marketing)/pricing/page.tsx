@@ -1,247 +1,197 @@
+import type { Metadata } from 'next'
 import { Link } from '@/i18n/routing'
-import { Check, Minus, ArrowRight } from 'lucide-react'
-import { cn } from '@/lib/utils'
-import { getPricingConfig, listAiFeatures, activePromo } from '@/lib/pricing'
+import { SITE_URL } from '@/lib/site-config'
+import { getPublicPricing, euros, pricePerRender, type PublicPlan } from '@/lib/public-pricing'
+import { PageIntro } from '@/components/site/PageIntro'
+import { Band, SectionHeading, Check } from '@/components/site/Section'
+import { PricingPlans } from '@/components/site/PricingPlans'
+import { Faq, type FaqItem } from '@/components/site/Faq'
+import { CtaBand } from '@/components/site/CtaBand'
 import { TrackedLink } from '../_components/TrackedLink'
 import { PricingViewedTracker } from '../_components/PricingViewedTracker'
-import { PricingFaqAccordion } from './_components/PricingFaqAccordion'
 
-// Reads pricing directly via Prisma instead of a client-side fetch to /api/pricing — the
-// previous version populated `plans`/`features` from an empty initial state, so the plan
-// grid rendered blank for a moment on every load. This is the exact same fix already
-// applied to the homepage's pricing section.
+// Plans, packs and costs are read from PricingConfig and AiFeature (never hardcoded), on the
+// server: the page is static and refreshed within this window when an admin changes them.
 export const revalidate = 60
 
-interface Plan {
-  id: 'FREE' | 'ESSENTIAL' | 'PRO' | 'BUSINESS'
-  label: string
-  price: number
-  credits: number
+const TITLE = 'Tarifs'
+const DESCRIPTION =
+  "Les prix d'AutoStudio : une offre gratuite chaque mois, trois abonnements sans engagement et des packs de crédits sans abonnement. Chaque photo rendue coûte un crédit."
+
+export const metadata: Metadata = {
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: `${SITE_URL}/pricing` },
+  openGraph: { title: `${TITLE} | AutoStudio`, description: DESCRIPTION, url: `${SITE_URL}/pricing`, type: 'website' },
 }
 
-const PLAN_META: Record<string, { desc: string; cta: string; href: string; badge?: string; highlight: boolean }> = {
-  FREE:      { desc: 'Pour tester AutoStudio sur un premier véhicule, sans engagement.', cta: 'Commencer gratuitement', href: '/signup', highlight: false },
-  ESSENTIAL: { desc: 'Pour les concessions indépendantes qui publient régulièrement des annonces.', cta: 'Créer mon compte', href: '/signup?plan=essential', badge: 'Le plus populaire', highlight: true },
-  PRO:       { desc: 'Pour les équipes qui traitent des annonces au quotidien.', cta: 'Créer mon compte', href: '/signup?plan=pro', highlight: false },
-  BUSINESS:  { desc: 'Pour les groupes multi-sites avec des besoins de volume plus élevés.', cta: 'Créer mon compte', href: '/signup?plan=business', highlight: false },
+const SUPPORT: Record<PublicPlan['id'], string> = {
+  FREE: 'Par email',
+  ESSENTIAL: 'Prioritaire',
+  PRO: 'Dédié',
+  BUSINESS: 'Dédié prioritaire',
 }
 
-type CellValue = boolean | string
-
-function CellIcon({ value, highlight }: { value: CellValue; highlight: boolean }) {
-  if (value === true)  return <Check className="w-5 h-5 text-accent-500 mx-auto" />
-  if (value === false) return <Minus className="w-4 h-4 text-charcoal/20 mx-auto" />
-  return (
-    <span className={cn('text-sm font-semibold', highlight ? 'text-accent-600' : 'text-charcoal/70')}>
-      {value}
-    </span>
-  )
-}
-
-async function getPlansAndFeatures() {
-  const config = await getPricingConfig()
-  const features = await listAiFeatures()
-  const plans: Plan[] = [
-    { id: 'FREE', label: 'Découverte', price: 0, credits: config.freeCredits },
-    { id: 'ESSENTIAL', label: 'Essentiel', price: config.essentialPrice, credits: config.essentialCredits },
-    { id: 'PRO', label: 'Pro', price: config.proPrice, credits: config.proCredits },
-    { id: 'BUSINESS', label: 'Business', price: config.businessPrice, credits: config.businessCredits },
-  ]
-  return {
-    plans,
-    promo: activePromo(config),
-    costFor: (key: string) => features.find(f => f.key === key)?.creditCost,
-  }
+function credits(n: number) {
+  return `${n} crédit${n > 1 ? 's' : ''}`
 }
 
 export default async function PricingPage() {
-  const { plans, promo, costFor } = await getPlansAndFeatures()
-  const creditsLabel = (n: number | undefined) => n == null ? '—' : `${n} crédit${n > 1 ? 's' : ''}`
+  const { plans, packs, freeCredits, renderCost, retouchCost, videoCost } = await getPublicPricing()
+  const freeRenders = Math.floor(freeCredits / renderCost)
+
+  const faq: FaqItem[] = [
+    {
+      q: "Qu'est-ce qu'un crédit ?",
+      a: `L'unité de compte d'AutoStudio. Un rendu coûte ${credits(renderCost)}, une retouche ${credits(retouchCost)}, une vidéo ${credits(videoCost)} par format. Si un rendu échoue, son crédit vous est rendu automatiquement.`,
+    },
+    {
+      q: 'Les crédits non utilisés sont-ils reportés ?',
+      a: "Les crédits de votre forfait, non : à chaque renouvellement, ils repartent au montant du forfait. Les crédits achetés en pack, eux, restent acquis d'un mois sur l'autre et sont utilisés après ceux du forfait.",
+    },
+    {
+      q: "Que contient l'offre Découverte ?",
+      a: `${credits(freeCredits)} chaque mois, sans carte bancaire, avec les quatre décors, votre propre fond et votre logo. Le premier rendu se fait dès l'inscription ; les suivants après la confirmation de votre adresse email.`,
+    },
+    {
+      q: 'Puis-je changer de forfait ou résilier ?',
+      a: "Oui, depuis la page Facturation de votre espace. Les abonnements sont sans engagement : une résiliation prend effet à la fin de la période déjà payée.",
+    },
+    {
+      q: 'Puis-je acheter des crédits sans abonnement ?',
+      a: 'Oui. Les packs de crédits s’achètent depuis votre espace, avec ou sans abonnement, en un paiement unique.',
+    },
+    {
+      q: 'Comment se fait le paiement ?',
+      a: "Par carte bancaire, sur la page de paiement sécurisée de Stripe. AutoStudio ne voit ni ne conserve vos numéros de carte. Les factures de votre abonnement sont accessibles depuis la page Facturation de votre espace.",
+    },
+    {
+      q: 'Vous avez plus de volume ou plusieurs sites ?',
+      a: 'Écrivez-nous ou réservez une démonstration : nous établissons un tarif sur mesure au-delà du forfait Business.',
+    },
+  ]
 
   return (
-    <div className="pt-32 pb-20 bg-offwhite">
+    <>
       <PricingViewedTracker source="pricing_page" />
 
-      {/* Header */}
-      <div className="page-container text-center max-w-3xl mx-auto mb-16">
-        <p className="eyebrow mb-3">Tarifs</p>
-        <h1 className="text-[clamp(2.5rem,5vw,4rem)] font-display font-bold text-charcoal mb-5">
-          Commencez gratuitement,<br /><span className="text-gradient">évoluez à votre rythme.</span>
-        </h1>
-        <p className="text-lg text-charcoal/50 mb-8">
-          Pas de frais cachés. Chaque action IA consomme des crédits, au tarif affiché ci-dessous.
-        </p>
-      </div>
+      <PageIntro
+        title="Des prix affichés, sans engagement."
+        lead={`Commencez avec ${freeRenders} rendus offerts chaque mois, sans carte bancaire. Chaque forfait donne accès à tout : ils ne diffèrent que par le nombre de rendus et le niveau de support.`}
+      />
 
-      {/* Plan cards */}
-      <div className="page-container mb-20">
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5 max-w-6xl mx-auto mb-10">
-          {plans.map((plan) => {
-            const meta = PLAN_META[plan.id]
-            if (!meta) return null
-            const isPromo = promo && promo.plan === plan.id
-            return (
-              <div key={plan.id} className={cn(
-                'relative rounded-3xl p-8 flex flex-col border transition-all',
-                meta.highlight ? 'bg-offwhite border-accent-500/30 shadow-accent-md' : 'bg-white border-charcoal/[0.07] shadow-card',
-              )}>
-                {(isPromo || meta.badge) && (
-                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-accent-500 text-white text-xs font-bold whitespace-nowrap">
-                    {isPromo ? promo.label : meta.badge}
-                  </span>
-                )}
-                <div className="mb-6">
-                  <h2 className={cn('font-display font-bold text-xl mb-1', meta.highlight ? 'text-charcoal' : 'text-charcoal')}>{plan.label}</h2>
-                  <p className={cn('text-xs mb-4', meta.highlight ? 'text-charcoal/40' : 'text-charcoal/40')}>{meta.desc}</p>
-                  <div className="flex items-baseline gap-1.5 mb-1 flex-wrap">
-                    {isPromo && (
-                      <span className={cn('text-lg line-through', meta.highlight ? 'text-charcoal/35' : 'text-charcoal/30')}>€{promo.originalPrice}</span>
-                    )}
-                    <span className={cn('text-[2.75rem] font-display font-bold leading-none', meta.highlight ? 'text-charcoal' : 'text-charcoal')}>
-                      {isPromo ? `€${promo.discountedPrice}` : plan.price > 0 ? `€${plan.price}` : 'Gratuit'}
-                    </span>
-                    {plan.price > 0 && <span className={cn('text-sm', meta.highlight ? 'text-charcoal/40' : 'text-charcoal/40')}>/mois</span>}
-                    {isPromo && <span className="text-[11px] font-semibold text-accent-400 w-full">1ère année</span>}
-                  </div>
-                  <p className={cn('text-xs mt-1', meta.highlight ? 'text-charcoal/40' : 'text-charcoal/40')}>
-                    {plan.credits.toLocaleString('fr-FR')} crédit{plan.credits === 1 ? '' : 's'} / mois
+      <section aria-label="Forfaits" className="pb-16 sm:pb-24">
+        <div className="page-container">
+          <PricingPlans plans={plans} renderCost={renderCost} location="pricing_page" ctaPrefix="pricing" />
+          <p className="mt-6 text-sm text-[#5B616B]">Paiement mensuel par carte, sécurisé par Stripe. Résiliable à tout moment depuis votre espace.</p>
+        </div>
+      </section>
+
+      <Band tone="atelier" labelledBy="packs-title">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-14">
+          <SectionHeading
+            id="packs-title"
+            title="Un besoin ponctuel ? Les packs."
+            lead="Un paiement unique, sans abonnement. Les crédits d'un pack restent acquis d'un mois sur l'autre et s'ajoutent à ceux de votre forfait."
+          />
+          <ul className="grid gap-4 sm:grid-cols-3">
+            {packs.map(pack => {
+              const renders = Math.floor(pack.credits / renderCost)
+              const perRender = pricePerRender(pack, renderCost)
+              return (
+                <li key={pack.id} className="flex flex-col rounded-xl border border-[#E3E5E8] bg-white p-6">
+                  <p className="font-display text-[2.25rem] font-extrabold leading-none tabular-nums text-ink">{euros(pack.price)}</p>
+                  <p className="mt-3 font-semibold text-ink">{credits(pack.credits)}</p>
+                  <p className="mt-1 text-sm text-[#5B616B]">
+                    {renders} rendus, soit {euros(Math.round(perRender * 100) / 100)} la photo
                   </p>
-                </div>
-
-                <TrackedLink href={meta.href} ctaId={`pricing_${plan.id.toLowerCase()}`} label={meta.cta} location="pricing_page"
-                  className={cn(
-                    'mb-8 text-center py-3 rounded-2xl text-sm font-semibold transition-all',
-                    meta.highlight
-                      ? 'bg-accent-500 hover:bg-accent-600 text-white shadow-accent-sm'
-                      : 'border border-charcoal/[0.12] hover:border-accent-400 text-charcoal/70 hover:text-accent-600'
-                  )}>
-                  {meta.cta}
-                </TrackedLink>
-              </div>
-            )
-          })}
+                </li>
+              )
+            })}
+          </ul>
         </div>
-
-        {/* Sur-mesure */}
-        <div className="max-w-5xl mx-auto card-light rounded-3xl p-8 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div>
-            <p className="text-xs text-accent-600 uppercase tracking-widest font-semibold mb-1">Sur-mesure</p>
-            <h3 className="text-xl font-display font-semibold text-charcoal mb-1">Volume personnalisé · Multi-sites · Accompagnement dédié</h3>
-            <p className="text-sm text-charcoal/50">Pour les groupes de concessions multi-sites. Tarif sur mesure et accompagnement dédié.</p>
-          </div>
-          <div className="flex items-center gap-3 shrink-0">
-            <Link href="/contact?type=enterprise" className="px-6 py-3 rounded-2xl border border-charcoal/[0.12] text-sm font-medium text-charcoal/70 hover:text-charcoal hover:border-charcoal/[0.25] transition-all">
-              Contacter l&apos;équipe
-            </Link>
-            <Link href="/book-a-demo" className="px-6 py-3 rounded-2xl bg-accent-500 hover:bg-accent-600 text-white text-sm font-semibold shadow-accent-sm transition-all">
-              Réserver une démo <ArrowRight className="w-4 h-4 inline ml-1" />
-            </Link>
-          </div>
+        <div className="mt-8">
+          <TrackedLink href="/signup" ctaId="pricing_packs_signup" label="Créer un compte" location="pricing_page" className="btn btn-secondary">
+            Créer un compte pour acheter un pack
+          </TrackedLink>
         </div>
-      </div>
+      </Band>
 
-      {/* Credit cost table */}
-      <div className="page-container mb-20">
-        <h2 className="text-2xl font-display font-bold text-charcoal text-center mb-10">
-          Coût en crédits par action
-        </h2>
-        <div className="max-w-2xl mx-auto rounded-3xl border border-charcoal/[0.08] bg-white overflow-hidden">
-          <table className="w-full">
-            <tbody>
-              <tr className="border-b border-charcoal/[0.06]">
-                <td className="px-6 py-4 text-sm text-charcoal/70">Génération d&apos;image</td>
-                <td className="px-6 py-4 text-right font-semibold text-charcoal tabular-nums">{creditsLabel(costFor('imageGeneration'))}</td>
-              </tr>
-              <tr className="border-b border-charcoal/[0.06]">
-                <td className="px-6 py-4 text-sm text-charcoal/70">Retouche d&apos;image</td>
-                <td className="px-6 py-4 text-right font-semibold text-charcoal tabular-nums">{creditsLabel(costFor('imageRetouch'))}</td>
-              </tr>
-              <tr>
-                <td className="px-6 py-4 text-sm text-charcoal/70">Vidéo marketing (par format)</td>
-                <td className="px-6 py-4 text-right font-semibold text-charcoal tabular-nums">{creditsLabel(costFor('marketingVideo'))}</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      {/* Comparison table */}
-      <div className="page-container mb-20">
-        <h2 className="text-2xl font-display font-bold text-charcoal text-center mb-10">
-          Comparatif complet des forfaits
-        </h2>
-        <div className="overflow-x-auto rounded-3xl border border-charcoal/[0.08] bg-white">
-          <table className="w-full min-w-[640px]">
+      <Band labelledBy="compare-title">
+        <SectionHeading id="compare-title" title="Ce que contient chaque forfait." />
+        {/* relative: the cells' sr-only labels are absolutely positioned and would otherwise escape
+            this scroller and widen the whole page on a phone. */}
+        <div className="relative mt-10 overflow-x-auto rounded-xl border border-[#E3E5E8]">
+          <table className="w-full min-w-[720px] border-collapse text-left text-sm">
+            <caption className="sr-only">Comparatif des forfaits AutoStudio</caption>
             <thead>
-              <tr className="border-b border-charcoal/[0.07]">
-                <th className="text-left px-6 py-5 text-xs text-charcoal/30 uppercase tracking-widest font-semibold w-[40%]">Fonctionnalité</th>
-                {plans.map((p) => (
-                  <th key={p.id} className={cn('px-4 py-5 text-center', PLAN_META[p.id]?.highlight && 'bg-accent-50')}>
-                    <span className={cn('text-sm font-bold', PLAN_META[p.id]?.highlight ? 'text-accent-600' : 'text-charcoal/70')}>
-                      {p.label}
-                    </span>
-                  </th>
+              <tr className="border-b border-[#E3E5E8] bg-atelier">
+                <th scope="col" className="w-[30%] px-5 py-4 font-semibold text-[#5B616B]">Forfait</th>
+                {plans.map(p => (
+                  <th key={p.id} scope="col" className="px-5 py-4 font-display text-lg font-extrabold text-ink">{p.name}</th>
                 ))}
               </tr>
             </thead>
-            <tbody>
-              <tr className="border-t border-charcoal/[0.06]">
-                <td colSpan={plans.length + 1} className="px-6 py-3 text-xs font-bold uppercase tracking-widest text-accent-600/80 bg-accent-50/50">
-                  Génération de rendus
-                </td>
-              </tr>
-              <tr className="border-t border-charcoal/[0.04] hover:bg-charcoal/[0.015] transition-colors">
-                <td className="px-6 py-3.5 text-sm text-charcoal/60">Crédits inclus / mois</td>
-                {plans.map(p => (
-                  <td key={p.id} className={cn('px-4 py-3.5 text-center', PLAN_META[p.id]?.highlight && 'bg-accent-50/30')}>
-                    <CellIcon value={p.credits.toLocaleString('fr-FR')} highlight={!!PLAN_META[p.id]?.highlight} />
-                  </td>
-                ))}
-              </tr>
-              <tr className="border-t border-charcoal/[0.04] hover:bg-charcoal/[0.015] transition-colors">
-                <td className="px-6 py-3.5 text-sm text-charcoal/60">Génération d&apos;images IA</td>
-                {plans.map(p => (
-                  <td key={p.id} className={cn('px-4 py-3.5 text-center', PLAN_META[p.id]?.highlight && 'bg-accent-50/30')}>
-                    <CellIcon value={true} highlight={!!PLAN_META[p.id]?.highlight} />
-                  </td>
-                ))}
-              </tr>
-              <tr className="border-t border-charcoal/[0.04] hover:bg-charcoal/[0.015] transition-colors">
-                <td className="px-6 py-3.5 text-sm text-charcoal/60">Génération de vidéos</td>
-                {plans.map(p => (
-                  <td key={p.id} className={cn('px-4 py-3.5 text-center', PLAN_META[p.id]?.highlight && 'bg-accent-50/30')}>
-                    <CellIcon value={p.id !== 'FREE'} highlight={!!PLAN_META[p.id]?.highlight} />
-                  </td>
-                ))}
-              </tr>
-              <tr className="border-t border-charcoal/[0.06]">
-                <td colSpan={plans.length + 1} className="px-6 py-3 text-xs font-bold uppercase tracking-widest text-accent-600/80 bg-accent-50/50">
-                  Compte &amp; support
-                </td>
-              </tr>
-              <tr className="border-t border-charcoal/[0.04] hover:bg-charcoal/[0.015] transition-colors">
-                <td className="px-6 py-3.5 text-sm text-charcoal/60">Support prioritaire</td>
-                {plans.map(p => (
-                  <td key={p.id} className={cn('px-4 py-3.5 text-center', PLAN_META[p.id]?.highlight && 'bg-accent-50/30')}>
-                    <CellIcon value={p.id !== 'FREE'} highlight={!!PLAN_META[p.id]?.highlight} />
-                  </td>
-                ))}
-              </tr>
+            <tbody className="text-[#33373D]">
+              <Row label="Prix par mois">{plans.map(p => <Cell key={p.id}>{euros(p.promoPrice ?? p.price)}</Cell>)}</Row>
+              <Row label="Rendus par mois">{plans.map(p => <Cell key={p.id}>{Math.floor(p.credits / renderCost)}</Cell>)}</Row>
+              <Row label="Prix par photo">
+                {plans.map(p => {
+                  const per = pricePerRender({ price: p.promoPrice ?? p.price, credits: p.credits }, renderCost)
+                  return <Cell key={p.id}>{per > 0 ? euros(Math.round(per * 100) / 100) : 'Offert'}</Cell>
+                })}
+              </Row>
+              <Row label="Les 4 décors, votre fond, votre logo">{plans.map(p => <Cell key={p.id}><Yes /></Cell>)}</Row>
+              <Row label="Lots de 5 photos, téléchargement groupé">{plans.map(p => <Cell key={p.id}><Yes /></Cell>)}</Row>
+              <Row label={`Retouche en une phrase (${credits(retouchCost)})`}>{plans.map(p => <Cell key={p.id}><Yes /></Cell>)}</Row>
+              <Row label={`Vidéos pour les réseaux (${credits(videoCost)} par format)`}>{plans.map(p => <Cell key={p.id}><Yes /></Cell>)}</Row>
+              <Row label="Support">{plans.map(p => <Cell key={p.id}>{SUPPORT[p.id]}</Cell>)}</Row>
             </tbody>
           </table>
         </div>
-      </div>
 
-      {/* Pricing FAQ */}
-      <div className="page-container max-w-2xl">
-        <h2 className="text-2xl font-display font-bold text-charcoal text-center mb-10">Questions fréquentes sur les tarifs</h2>
-        <PricingFaqAccordion
-          imageGenerationCost={costFor('imageGeneration') ?? 1}
-          imageRetouchCost={costFor('imageRetouch') ?? 1}
-          marketingVideoCost={costFor('marketingVideo') ?? 1}
-          freeCredits={plans[0].credits}
-        />
-      </div>
-    </div>
+        <div className="mt-10 flex flex-col gap-5 rounded-xl bg-showroom p-6 text-white sm:p-8 lg:flex-row lg:items-center lg:justify-between">
+          <div>
+            <h3 className="font-display text-2xl font-extrabold">Un groupe, plusieurs sites, beaucoup de volume ?</h3>
+            <p className="mt-2 text-[#C9CDD3]">Un tarif sur mesure au-delà du forfait Business, et un accompagnement pour vos équipes.</p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <Link href="/book-a-demo" className="btn btn-primary">Réserver une démo</Link>
+            <Link href="/contact?type=enterprise" className="btn btn-ghost-light">Nous écrire</Link>
+          </div>
+        </div>
+      </Band>
+
+      <Band id="faq" tone="atelier" labelledBy="faq-title">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:gap-14">
+          <SectionHeading id="faq-title" title="Questions sur les tarifs" />
+          <Faq items={faq} />
+        </div>
+      </Band>
+
+      <CtaBand body={`${freeRenders} rendus offerts chaque mois, sans carte bancaire. Passez à un forfait quand vous voulez.`} location="pricing_final" />
+    </>
+  )
+}
+
+function Row({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <tr className="border-b border-[#E3E5E8] last:border-0">
+      <th scope="row" className="px-5 py-3.5 font-medium text-[#4A4F57]">{label}</th>
+      {children}
+    </tr>
+  )
+}
+
+function Cell({ children }: { children: React.ReactNode }) {
+  return <td className="px-5 py-3.5 tabular-nums">{children}</td>
+}
+
+function Yes() {
+  return (
+    <>
+      <Check className="mt-0" />
+      <span className="sr-only">Inclus</span>
+    </>
   )
 }

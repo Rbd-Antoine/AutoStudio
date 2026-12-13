@@ -1,40 +1,48 @@
+import type { Metadata } from 'next'
 import { Link } from '@/i18n/routing'
-import { ArrowRight, CalendarClock, Users, Sparkles } from 'lucide-react'
+import { SITE_URL, CALENDLY_URL } from '@/lib/site-config'
+import { PageIntro } from '@/components/site/PageIntro'
+import { Check } from '@/components/site/Section'
+
+const TITLE = 'Réserver une démo'
+const DESCRIPTION =
+  'Plusieurs sites, un groupe, de gros volumes ? Montrez-nous quelques-unes de vos photos : nous les passons dans AutoStudio avec vous et étudions un tarif adapté.'
+
+export const metadata: Metadata = {
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: `${SITE_URL}/book-a-demo` },
+  openGraph: { title: `${TITLE} | AutoStudio`, description: DESCRIPTION, url: `${SITE_URL}/book-a-demo`, type: 'website' },
+}
+
+const POINTS = [
+  'Une démonstration sur vos propres photos, en direct',
+  'Un tarif sur mesure au-delà du forfait Business',
+  "Une prise en main pour vos équipes, sur un ou plusieurs sites",
+]
 
 export default function BookADemoPage() {
   return (
-    <div className="pt-32 pb-20 page-container">
-      <div className="max-w-2xl mx-auto text-center">
-        <p className="eyebrow mb-4">Réserver une démo</p>
-        <h1 className="text-[clamp(2rem,4vw,3.5rem)] font-display font-bold text-charcoal mb-4 leading-[1.1]">
-          Voyez AutoStudio en action.<br /><span className="text-gradient">30 minutes, sans engagement.</span>
-        </h1>
-        <p className="text-charcoal/50 mb-12 max-w-xl mx-auto">
-          Vous gérez plusieurs sites, une agence, ou souhaitez un accompagnement dédié ? Décrivez-nous
-          votre besoin et notre équipe vous recontacte sous 24h pour organiser un appel et traiter
-          quelques-unes de vos propres photos en direct.
-        </p>
-
-        <div className="grid sm:grid-cols-3 gap-4 mb-12 text-left">
-          {[
-            { icon: CalendarClock, text: '24h pour être recontacté' },
-            { icon: Users,         text: 'Accompagnement dédié multi-sites' },
-            { icon: Sparkles,      text: 'Démo sur vos propres photos' },
-          ].map((item) => (
-            <div key={item.text} className="card-noise rounded-2xl border border-white/[0.06] p-5 flex flex-col items-start gap-3">
-              <item.icon className="w-5 h-5 text-accent-400" strokeWidth={1.75} />
-              <p className="text-sm text-charcoal/70">{item.text}</p>
-            </div>
-          ))}
-        </div>
-
-        <Link
-          href="/contact?type=enterprise"
-          className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-accent-500 hover:bg-accent-600 text-white text-sm font-semibold shadow-accent-sm transition-all"
-        >
-          Décrire mon besoin <ArrowRight className="w-4 h-4" />
-        </Link>
+    <PageIntro
+      title="Voyez AutoStudio sur vos propres voitures."
+      lead="Vous gérez plusieurs sites, un groupe ou de gros volumes ? Décrivez votre besoin : nous vous recontactons pour organiser un appel et traiter quelques-unes de vos photos ensemble."
+    >
+      <ul className="mt-8 flex max-w-2xl flex-col gap-3 text-[#33373D]">
+        {POINTS.map(p => (
+          <li key={p} className="flex gap-3"><Check />{p}</li>
+        ))}
+      </ul>
+      <div className="mt-10 flex flex-wrap gap-3 pb-8">
+        {CALENDLY_URL ? (
+          <>
+            <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-lg">Choisir un créneau<span className="sr-only"> (nouvel onglet)</span></a>
+            <Link href="/contact?type=enterprise" className="btn btn-secondary btn-lg">Décrire mon besoin</Link>
+          </>
+        ) : (
+          <Link href="/contact?type=enterprise" className="btn btn-primary btn-lg">Décrire mon besoin</Link>
+        )}
+        <Link href="/signup" className="btn btn-secondary btn-lg">Essayer seul, gratuitement</Link>
       </div>
-    </div>
+    </PageIntro>
   )
 }

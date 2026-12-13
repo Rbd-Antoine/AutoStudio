@@ -15,7 +15,7 @@ function escapeHtml(text: string): string {
   return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 }
 
-// Same pill look as the web app's own before/after slider (GallerySection.tsx) — dark
+// Same pill look as the site's before/after labels (components/site/BeforeAfter.tsx) — dark
 // semi-transparent rounded pill, bold white label — rendered as a transparent full-frame
 // html5 overlay so only the small pill itself is visible over the image track beneath it.
 function buildCaptionAsset(label: string, side: 'left' | 'right', width: number, height: number): { html: string; css: string } {

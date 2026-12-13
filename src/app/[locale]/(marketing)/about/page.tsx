@@ -1,56 +1,77 @@
+import type { Metadata } from 'next'
 import { Link } from '@/i18n/routing'
-import { Sparkles } from 'lucide-react'
+import { SITE_URL } from '@/lib/site-config'
+import { PageIntro } from '@/components/site/PageIntro'
+import { Band, SectionHeading, Check } from '@/components/site/Section'
+import { CtaBand } from '@/components/site/CtaBand'
+
+const TITLE = 'À propos'
+const DESCRIPTION =
+  "Pourquoi AutoStudio existe : de bonnes voitures perdent des clics à cause de photos prises sur un parking. Notre parti pris : changer le décor, jamais la voiture."
+
+export const metadata: Metadata = {
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: `${SITE_URL}/about` },
+  openGraph: { title: `${TITLE} | AutoStudio`, description: DESCRIPTION, url: `${SITE_URL}/about`, type: 'website' },
+}
+
+const PRINCIPLES = [
+  {
+    title: 'La voiture reste la vôtre',
+    body: "Seul le décor change. L'IA a pour consigne de garder la carrosserie, la peinture, les jantes, les vitres et la plaque, et le cadrage de votre photo est conservé.",
+  },
+  {
+    title: 'Des prix affichés',
+    body: "Les tarifs sont publics, sans engagement, et un rendu qui échoue est recrédité automatiquement. Vous savez ce que coûte chaque photo avant de commencer.",
+  },
+  {
+    title: 'Vos photos restent les vôtres',
+    body: "Elles servent uniquement à produire vos rendus. AutoStudio ne revendique aucun droit sur elles et ne les utilise jamais pour entraîner une IA.",
+  },
+]
 
 export default function AboutPage() {
   return (
-    <div className="pt-32 pb-20 bg-offwhite">
-      <div className="page-container max-w-4xl">
-        <p className="eyebrow mb-4">À propos</p>
-        <h1 className="text-[clamp(2.5rem,5vw,4rem)] font-display font-bold text-charcoal mb-6 leading-tight">
-          Nous croyons que chaque véhicule<br />
-          <span className="text-gradient">mérite une photo digne d&apos;un showroom.</span>
-        </h1>
-        <p className="text-lg text-charcoal/55 leading-relaxed mb-6 max-w-2xl">
-          AutoStudio est né d&apos;un constat simple : les concessions perdent des clics non pas à cause
-          de la qualité de leurs véhicules, mais parce que leurs photos sont prises à la va-vite sur
-          un parking, avec un arrière-plan qui n&apos;inspire pas confiance. Le véhicule était le bon,
-          la photo ne le montrait pas.
-        </p>
-        <p className="text-lg text-charcoal/55 leading-relaxed mb-12 max-w-2xl">
-          Nous avons construit AutoStudio pour combler ce fossé. Aujourd&apos;hui, des concessions
-          utilisent AutoStudio pour transformer une simple photo de véhicule prise au smartphone
-          en rendu photoréaliste en 60 secondes — et vendre plus vite.
-        </p>
+    <>
+      <PageIntro
+        title="Chaque voiture mérite une photo de showroom."
+        lead="AutoStudio part d'un constat simple : des voitures en bon état perdent des clics parce que leurs photos sont prises sur un parking, entre deux autres véhicules, sous un ciel gris. La voiture est la bonne ; la photo ne la montre pas."
+      />
 
-        <div className="card-light rounded-3xl p-8 mb-16 flex flex-col sm:flex-row items-start sm:items-center gap-5">
-          <div className="w-16 h-16 rounded-full shrink-0 bg-accent-100 text-accent-700 font-display font-bold text-xl flex items-center justify-center" aria-hidden>
-            AR
-          </div>
-          <div>
-            <p className="font-display font-semibold text-charcoal text-lg">Antoine R.</p>
-            <p className="text-sm text-accent-600 font-medium mb-2">Fondateur d&apos;AutoStudio</p>
-            <p className="text-sm text-charcoal/50 leading-relaxed max-w-lg">
-              &ldquo;Je réponds personnellement à chaque demande. AutoStudio est encore une petite équipe —
-              c&apos;est ce qui nous permet d&apos;aller vite et de rester à l&apos;écoute des concessions
-              qui l&apos;utilisent tous les jours.&rdquo;
+      <Band tone="atelier" labelledBy="principes-title">
+        <SectionHeading
+          id="principes-title"
+          title="Notre parti pris"
+          lead="Donner à un garage indépendant les photos d'une concession, sans studio, sans logiciel de retouche et sans déplacer la voiture."
+        />
+        <ul className="mt-10 grid gap-5 md:grid-cols-3">
+          {PRINCIPLES.map(p => (
+            <li key={p.title} className="rounded-xl border border-[#E3E5E8] bg-white p-6">
+              <h3 className="flex gap-2.5 text-lg font-bold text-ink"><Check />{p.title}</h3>
+              <p className="mt-2 leading-relaxed text-[#4A4F57]">{p.body}</p>
+            </li>
+          ))}
+        </ul>
+      </Band>
+
+      <Band labelledBy="equipe-title">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-14">
+          <SectionHeading id="equipe-title" title="Une petite équipe, joignable." />
+          <div className="flex flex-col gap-5 text-lg leading-relaxed text-[#4A4F57]">
+            <p>
+              AutoStudio est édité par une petite équipe qui répond elle-même aux messages. Une question, un rendu qui ne vous
+              convient pas, une idée pour l&apos;outil : écrivez-nous, c&apos;est ainsi que le produit avance.
             </p>
+            <div className="flex flex-wrap gap-3">
+              <Link href="/contact" className="btn btn-primary">Nous écrire</Link>
+              <Link href="/pricing" className="btn btn-secondary">Voir les tarifs</Link>
+            </div>
           </div>
         </div>
+      </Band>
 
-        <div className="flex items-center gap-2 text-sm text-charcoal/40 mb-10">
-          <Sparkles className="w-4 h-4 text-accent-500" fill="currentColor" />
-          Conçu en France · Conforme RGPD
-        </div>
-
-        <div className="flex gap-4">
-          <Link href="/contact" className="px-5 py-2.5 rounded-xl bg-accent-500 hover:bg-accent-600 text-white font-semibold text-sm transition-all">
-            Nous contacter
-          </Link>
-          <Link href="/pricing" className="px-5 py-2.5 rounded-xl border border-charcoal/[0.12] text-charcoal/70 hover:text-charcoal hover:border-charcoal/[0.25] text-sm transition-all">
-            Voir les tarifs
-          </Link>
-        </div>
-      </div>
-    </div>
+      <CtaBand body="Essayez sur vos propres voitures : les premiers rendus sont offerts, sans carte bancaire." location="about_final" />
+    </>
   )
 }

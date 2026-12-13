@@ -11,11 +11,9 @@ export const routing = defineRouting({
   defaultLocale: 'fr',
   // 'as-needed' keeps FR at root (`/pricing`) and prefixes others (`/en/pricing`)
   localePrefix: 'as-needed',
-  // Site content (Nav, Hero, About, Pricing, etc.) is hardcoded French, not yet
-  // driven by translation keys — only Footer uses next-intl's t(). Until the rest
-  // of the site is translated, browser-language auto-redirect (e.g. an English
-  // browser silently landing on /en) produces a broken mixed-language page.
-  // Always serve French at "/" regardless of browser language.
+  // Site content is written in French in the code (messages/fr.json is empty: no page reads
+  // translation keys). Browser-language detection would only send visitors to retired editions:
+  // always serve French at "/" regardless of browser language.
   localeDetection: false,
 })
 

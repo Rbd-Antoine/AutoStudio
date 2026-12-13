@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
 import { getLocale } from 'next-intl/server'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import { Providers } from '@/components/Providers'
@@ -7,19 +6,13 @@ import { ChunkReloadGuard } from '@/components/ChunkReloadGuard'
 import { TranslationGuard } from '@/components/TranslationGuard'
 import { ConsentEarlyMark } from '@/components/consent/ConsentEarlyMark'
 import { SITE_URL, CALENDLY_URL } from '@/lib/site-config'
+import { archivo } from '@/lib/fonts'
 import './globals.css'
-
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter',
-  display: 'swap',
-  weight: ['400', '500', '600', '700', '800'],
-})
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'AutoStudio — Des photos de voitures dignes d\'un showroom, en secondes',
+    default: 'AutoStudio : vos photos de voitures en photos de showroom',
     template: '%s | AutoStudio',
   },
   description:
@@ -37,14 +30,13 @@ export const metadata: Metadata = {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const locale = await getLocale()
   return (
-    <html lang={locale} className={inter.variable} suppressHydrationWarning>
+    <html lang={locale} className={archivo.variable} suppressHydrationWarning>
       <head>
         {/* Both before anything hydrates: a stale-deploy chunk error reloads the page once, and
             a browser translator no longer crashes React (see each component). */}
         <ChunkReloadGuard />
         <TranslationGuard />
         <ConsentEarlyMark />
-        <style>{`:root { --font-display: var(--font-inter); }`}</style>
         {/* Warms up the TCP+TLS handshake ahead of time for third-party origins the site
             actually loads (PostHog, Meta Pixel, Calendly) — each is still deferred/lazy on
             its own terms, this just means the connection is already half-open by the time
@@ -55,7 +47,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         {process.env.NEXT_PUBLIC_META_PIXEL_ID && <link rel="preconnect" href="https://connect.facebook.net" />}
         {CALENDLY_URL && <link rel="preconnect" href="https://calendly.com" />}
       </head>
-      <body className="bg-offwhite text-charcoal antialiased">
+      <body className="bg-white text-ink antialiased">
         <Providers>{children}</Providers>
         <SpeedInsights />
       </body>

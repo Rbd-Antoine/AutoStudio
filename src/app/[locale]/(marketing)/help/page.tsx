@@ -1,119 +1,95 @@
+import type { Metadata } from 'next'
 import { Link } from '@/i18n/routing'
-import {
-  Sparkles, CreditCard, Image as ImageIcon, Settings,
-  MessageCircle,
-} from 'lucide-react'
+import { SITE_URL } from '@/lib/site-config'
+import { getPublicPricing } from '@/lib/public-pricing'
+import { PageIntro } from '@/components/site/PageIntro'
+import { Band, SectionHeading } from '@/components/site/Section'
+import { Faq, type FaqItem } from '@/components/site/Faq'
 
-const CATEGORIES = [
-  {
-    icon: Sparkles, title: 'Bien démarrer',
-    desc: 'Créer son compte, générer son premier rendu, personnaliser son Brand Kit',
-  },
-  {
-    icon: ImageIcon, title: 'Rendus & éditeur',
-    desc: 'Décors disponibles, retouche, kit marketing, bibliothèque de rendus',
-  },
-  {
-    icon: CreditCard, title: 'Abonnement & facturation',
-    desc: 'Crédits, changement de plan, factures, moyens de paiement',
-  },
-  {
-    icon: Settings, title: 'Paramètres & sécurité',
-    desc: 'RGPD, accès à vos données et suppression du compte sur simple demande par e-mail',
-  },
+export const revalidate = 60
+
+const TITLE = 'Aide'
+const DESCRIPTION = "Réponses aux questions fréquentes sur AutoStudio : crédits, rendus, retouche, facturation, données. Et comment nous écrire."
+
+export const metadata: Metadata = {
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: `${SITE_URL}/help` },
+  openGraph: { title: `${TITLE} | AutoStudio`, description: DESCRIPTION, url: `${SITE_URL}/help`, type: 'website' },
+}
+
+// Each topic leads to the matching section of the user guide (content/guide), rather than to a
+// card that goes nowhere.
+const TOPICS = [
+  { href: '/guide#premiers-pas', title: 'Bien démarrer', body: 'Créer son compte, confirmer son email, découvrir son espace.' },
+  { href: '/guide#photographier', title: 'Bien photographier', body: 'Cadrage, lumière et angles pour un rendu réussi.' },
+  { href: '/guide#generation', title: 'Rendus et retouche', body: 'Choisir un décor, vérifier le rendu, le corriger en une phrase.' },
+  { href: '/guide#brand-kit', title: 'Votre marque', body: 'Votre fond, votre logo, le kit marketing.' },
+  { href: '/guide#credits', title: 'Crédits et abonnement', body: 'Ce que coûte chaque action, changer de forfait, résilier.' },
+  { href: '/guide#donnees', title: 'Vos données', body: 'Conservation des photos, suppression du compte.' },
 ]
 
-const FAQ = [
-  {
-    q: 'Comment fonctionnent les crédits ?',
-    a: "Chaque génération, retouche ou vidéo consomme un nombre fixe de crédits selon l'action. Le détail du coût par action est visible sur la page Tarifs.",
-  },
-  {
-    q: 'Pourquoi mon rendu a-t-il échoué ?',
-    a: 'C\'est généralement lié au format ou au poids de la photo importée. Réessayez avec une photo JPG, PNG ou HEIC de moins de 20 Mo — vos crédits ne sont jamais décomptés en cas d\'échec.',
-  },
-  {
-    q: 'Puis-je résilier à tout moment ?',
-    a: 'Oui, depuis votre espace Facturation, sans engagement. La résiliation prend effet à la fin de la période déjà payée.',
-  },
-  {
-    q: 'Quelle est la différence entre génération, retouche et vidéo ?',
-    a: "La génération remplace l'arrière-plan de votre photo par l'un de nos décors, la retouche modifie un rendu existant par instruction, et la vidéo transforme un avant/après en clip prêt à publier sur les réseaux.",
-  },
-]
+export default async function HelpPage() {
+  const { renderCost, retouchCost, videoCost } = await getPublicPricing()
+  const credits = (n: number) => `${n} crédit${n > 1 ? 's' : ''}`
 
-export default function HelpPage() {
+  const faq: FaqItem[] = [
+    {
+      q: 'Comment fonctionnent les crédits ?',
+      a: `Chaque action consomme un nombre fixe de crédits : ${credits(renderCost)} par rendu, ${credits(retouchCost)} par retouche, ${credits(videoCost)} par format de vidéo. Les crédits de votre forfait sont utilisés en premier, puis ceux de vos packs.`,
+    },
+    {
+      q: 'Pourquoi mon rendu a-t-il échoué ?',
+      a: "Le message affiché dit pourquoi : photo sans véhicule visible (refusée avant tout débit), service momentanément surchargé, ou délai dépassé. Dans tous les cas, le crédit d'un rendu qui échoue vous est rendu automatiquement. Réessayez avec une photo JPG, PNG ou HEIC de moins de 20 Mo, la voiture entière dans le cadre.",
+    },
+    {
+      q: 'La voiture a changé sur le rendu : que faire ?',
+      a: "Relancez le rendu ou corrigez le détail avec la retouche, en décrivant ce qui doit revenir comme sur la photo. Comme pour toute photo d'annonce, relisez le rendu avant de le publier.",
+    },
+    {
+      q: 'Combien de temps mes rendus restent-ils disponibles ?',
+      a: 'Un rendu jamais téléchargé est effacé au bout de 30 jours ; la photo d’origine reste dans votre bibliothèque. Téléchargez les rendus que vous gardez, un par un ou en un fichier zip.',
+    },
+    {
+      q: 'Puis-je résilier à tout moment ?',
+      a: 'Oui, depuis la page Facturation de votre espace, sans engagement. La résiliation prend effet à la fin de la période déjà payée.',
+    },
+    {
+      q: 'Comment supprimer mon compte et mes données ?',
+      a: "Écrivez-nous depuis la page Contact avec l'adresse de votre compte. La suppression du compte et de ses données est effectuée sous 30 jours, sauf ce que la loi impose de conserver (les factures).",
+    },
+  ]
+
   return (
-    <div className="pt-32 pb-20 page-container">
-      <div className="max-w-4xl mx-auto">
-        {/* Hero */}
-        <div className="text-center mb-14">
-          <p className="eyebrow mb-4">Centre d&apos;aide</p>
-          <h1 className="text-[clamp(2rem,4vw,3.5rem)] font-display font-bold text-charcoal mb-4 leading-[1.1]">
-            Comment pouvons-nous <span className="text-gradient">vous aider ?</span>
-          </h1>
-          <p className="text-charcoal/55 text-[15px]">
-            Réponses et guides pour tirer le meilleur d&apos;AutoStudio.
-          </p>
-        </div>
+    <>
+      <PageIntro title="Comment pouvons-nous vous aider ?" lead="Les réponses aux questions fréquentes, et le guide d'utilisation pour aller plus loin." />
 
-        {/* Categories */}
-        <section className="mb-14">
-          <h2 className="text-[11px] font-semibold tracking-[0.16em] uppercase text-accent-400/90 mb-5">
-            Par thème
-          </h2>
-          <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-3">
-            {CATEGORIES.map((c) => {
-              const Icon = c.icon
-              return (
-                <div
-                  key={c.title}
-                  className="rounded-2xl border border-white/[0.06] bg-white/[0.015] p-5"
-                >
-                  <div className="w-10 h-10 rounded-lg bg-white/[0.04] border border-white/[0.08] flex items-center justify-center mb-3">
-                    <Icon className="w-4 h-4 text-accent-400" strokeWidth={1.75} />
-                  </div>
-                  <h3 className="font-display font-semibold">{c.title}</h3>
-                  <p className="text-sm text-charcoal/55 mt-1">{c.desc}</p>
-                </div>
-              )
-            })}
-          </div>
-        </section>
-
-        {/* FAQ */}
-        <section className="mb-14">
-          <h2 className="text-[11px] font-semibold tracking-[0.16em] uppercase text-accent-400/90 mb-5">
-            Questions fréquentes
-          </h2>
-          <div className="rounded-2xl border border-white/[0.06] bg-white/[0.012] overflow-hidden">
-            {FAQ.map((item, i) => (
-              <div
-                key={item.q}
-                className={`px-5 py-4 ${i > 0 ? 'border-t border-white/[0.04]' : ''}`}
-              >
-                <div className="text-sm font-medium text-charcoal/90 mb-1">{item.q}</div>
-                <p className="text-sm text-charcoal/55 leading-relaxed">{item.a}</p>
-              </div>
+      <section aria-labelledby="themes-title" className="pb-16 sm:pb-24">
+        <div className="page-container">
+          <h2 id="themes-title" className="text-lg font-bold text-ink">Par thème, dans le guide d&apos;utilisation</h2>
+          <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {TOPICS.map(t => (
+              <li key={t.href}>
+                <Link href={t.href} className="group block h-full rounded-xl border border-[#E3E5E8] p-5 transition-colors hover:border-ink">
+                  <span className="font-semibold text-ink underline-offset-4 group-hover:underline">{t.title}</span>
+                  <span className="mt-1 block text-sm leading-relaxed text-[#5B616B]">{t.body}</span>
+                </Link>
+              </li>
             ))}
-          </div>
-        </section>
+          </ul>
+        </div>
+      </section>
 
-        {/* Contact */}
-        <section className="rounded-2xl border border-accent-500/20 bg-accent-500/[0.04] p-6 text-center">
-          <MessageCircle className="w-7 h-7 text-accent-400 mx-auto mb-3" strokeWidth={1.5} />
-          <h3 className="font-display font-semibold text-lg">Vous ne trouvez pas votre réponse ?</h3>
-          <p className="text-sm text-charcoal/65 mt-1 mb-5 max-w-md mx-auto">
-            Notre équipe répond généralement sous 24h.
-          </p>
-          <Link
-            href="/contact"
-            className="inline-flex rounded-lg bg-accent-500 hover:bg-accent-600 text-white px-5 py-2 text-sm font-semibold"
-          >
-            Contacter le support
-          </Link>
-        </section>
-      </div>
-    </div>
+      <Band tone="atelier" labelledBy="faq-title">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:gap-14">
+          <SectionHeading
+            id="faq-title"
+            title="Questions fréquentes"
+            lead={<>Vous ne trouvez pas votre réponse ? <Link href="/contact" className="font-semibold text-[#7A4505] underline underline-offset-4">Écrivez-nous</Link>.</>}
+          />
+          <Faq items={faq} />
+        </div>
+      </Band>
+    </>
   )
 }

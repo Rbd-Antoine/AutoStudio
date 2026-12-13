@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <LegalPageLayout eyebrow="Conditions générales" title="Conditions générales d'utilisation et de vente" updated="10 octobre 2026">
+    <LegalPageLayout title="Conditions générales d'utilisation et de vente" updated="10 octobre 2026">
       <LegalSection n="1" title="Éditeur">
         <p>
           AutoStudio est exploité par une entreprise individuelle

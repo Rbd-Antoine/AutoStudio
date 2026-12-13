@@ -28,13 +28,13 @@ export function GuideBody({ guide }: { guide: Guide }) {
       {guide.intro.map((segment, i) => <Segment key={`intro-${i}`} segment={segment} i={i} />)}
 
       {guide.sections.map((section, si) => (
-        <section key={section.id} id={section.id} className="scroll-mt-28">
+        <section key={section.id} id={section.id}>
           <h2>{si + 1}. {section.label}</h2>
           {section.segments.map((segment, i) => <Segment key={i} segment={segment} i={i} />)}
 
           {section.id === 'regles-metier' && (
-            <div className="not-prose rounded-2xl border border-accent-200 bg-accent-50/60 px-6 py-5 my-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-              <p className="text-[15px] text-charcoal/70 font-medium text-center sm:text-left">
+            <div className="not-prose my-8 flex flex-col items-start justify-between gap-4 rounded-xl bg-atelier px-6 py-5 sm:flex-row sm:items-center">
+              <p className="text-[15px] font-medium text-[#33373D]">
                 Ces règles s&apos;appliquent automatiquement à chaque rendu AutoStudio.
               </p>
               <GuideSignupButton className="shrink-0" />

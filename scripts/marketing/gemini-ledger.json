@@ -2630,5 +2630,16 @@
     "ok": true,
     "estEur": 0.05,
     "note": "rendu du test de parcours (npm run test:e2e avec E2E_RENDER=1), par l'éditeur ; plus deux lectures de photo par le modèle texte, négligeables"
+  },
+  {
+    "at": "2026-12-14T00:33:00.000Z",
+    "model": "gemini-nano-banana-2.1",
+    "size": "editor",
+    "car": "e2e/fixtures/voiture.jpg",
+    "decor": "showroom-lumiere",
+    "tag": "e2e-parcours",
+    "ok": true,
+    "estEur": 0.05,
+    "note": "vérification finale après la revue (npm run test:e2e avec E2E_RENDER=1, 24 tests réussis) ; plus deux lectures de photo par le modèle texte, négligeables"
   }
 ]

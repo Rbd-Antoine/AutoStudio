@@ -38,6 +38,7 @@ jardins), dont les correctifs génériques ont été repris le 21/11/2026 (branc
 | `npm run build`, `npm run lint`, `npx tsc --noEmit` | build, lint, types |
 | `npm run check:watchdog`, `npm run check:vehicle-protection`, `npm run check:photo-check` | tests hors ligne (`node:assert`, sans réseau ni base) |
 | `npm run check:fulfillment` | attribution des plans et crédits sur la base locale (refuse toute autre), idempotence |
+| `npm run check:safe-callback` | retour après connexion (`callbackUrl`) limité au site : tabulations, antislash, segments « . » refusés |
 | `npm run test:e2e` | Playwright sur Chrome installé, contre `npm run dev` : chaque page publique à 1440 et 390 px, puis le parcours client complet sur la base locale. `E2E_RENDER=1` ajoute un vrai rendu et un refus (~0,06 €) |
 | `python -m pytest services/vehicle-protection/tests -q` | composition du service GPU, sans GPU |
 | `npx tsx scripts/check-production.ts https://<domaine>` | état de la production vu de l'extérieur (lecture seule) |

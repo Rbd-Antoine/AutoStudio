@@ -39,5 +39,5 @@
 
 ## Revue et livraison
 
-- [ ] T050 Revue de code et revue de sécurité, corrections, nouvelle passe de tests
-- [ ] T051 Avance rapide de `main` et `git push origin main`
+- [x] T050 Revue de code (10 points) et revue de sécurité (1 redirection ouverte), tous corrigés ; nouvelle passe de tests
+- [x] T051 Avance rapide de `main` et `git push origin main`

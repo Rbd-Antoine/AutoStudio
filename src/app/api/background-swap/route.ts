@@ -1,10 +1,9 @@
 import { NextRequest, NextResponse, after } from 'next/server'
-import path from 'node:path'
-import { readFile } from 'node:fs/promises'
 import sharp from 'sharp'
 import { getSessionOrDevBypass } from '@/lib/dev-auth'
 import { db } from '@/lib/db'
 import { CAR_BACKGROUNDS } from '@/lib/carBackgrounds'
+import { loadBackgroundReference } from '@/lib/background-reference.server'
 import { swapBackground, describeRenderFailure, nearestAspectRatio, IMAGE_MODEL, type AspectRatio } from '@/lib/gemini'
 import { endWithin, type WatchedRun } from '@/lib/watchdog'
 import { protectVehicle, warmVehicleProtection } from '@/lib/vehicle-protection.server'
@@ -71,29 +70,6 @@ interface SwapResult {
   status?: number
   available?: number
   required?: number
-}
-
-// The four background reference photos live in /public — read once per cold start and cached
-// in memory rather than re-reading + re-encoding disk on every request, since they never change
-// at runtime. Normalized to JPEG regardless of source format (a couple are .avif) so Gemini
-// always receives a format it's known to accept.
-const backgroundCache = new Map<string, Promise<{ base64: string; mimeType: string }>>()
-
-async function loadBackgroundReference(slug: string): Promise<{ base64: string; mimeType: string }> {
-  const cached = backgroundCache.get(slug)
-  if (cached) return cached
-
-  const promise = (async () => {
-    const bg = CAR_BACKGROUNDS.find(b => b.slug === slug)
-    if (!bg) throw new Error(`Fond inconnu : ${slug}`)
-    const filePath = path.join(process.cwd(), 'public', bg.image)
-    const buffer = await readFile(filePath)
-    const jpeg = await sharp(buffer).jpeg({ quality: 90 }).toBuffer()
-    return { base64: jpeg.toString('base64'), mimeType: 'image/jpeg' }
-  })()
-
-  backgroundCache.set(slug, promise)
-  return promise
 }
 
 // The editor sends one request per photo (several photos in one body exceed Vercel's 4.5 Mo
@@ -185,7 +161,6 @@ export async function POST(req: NextRequest) {
     }
   }
 
-  const background = ownBackground ?? await loadBackgroundReference(backgroundSlug)
   const styleLabel = isCustom ? CUSTOM_BACKGROUND_LABEL : backgroundSlug
   // The GPU container wakes while Gemini draws, so its cold start is mostly hidden.
   warmVehicleProtection()
@@ -198,6 +173,10 @@ export async function POST(req: NextRequest) {
     if (!photoCheck.ok) {
       return { index, error: photoCheck.message, code: 'unsuitable_photo', status: 422 }
     }
+    // A preset showroom goes at the angle the car is seen at, so the car ends up square to its
+    // walls (background-reference.server.ts); the dealer's own background goes as uploaded.
+    const reference = ownBackground ? null : await loadBackgroundReference(backgroundSlug, photoCheck.recede)
+    const background = ownBackground ?? reference!
 
     let deduction: DeductResult | null = null
     if (!isSuperuser) {
@@ -288,6 +267,8 @@ export async function POST(req: NextRequest) {
             imageModel: IMAGE_MODEL,
             backgroundSlug,
             customBackground: isCustom,
+            // The room as sent: head-on, or at the car's angle (a preset showroom).
+            roomView: reference?.view ?? null,
             logoCorner: logoUrl ? logoCorner : null,
             photoChecked: photoCheck.checked,
             aspectRatio: aspectRatio ?? null,

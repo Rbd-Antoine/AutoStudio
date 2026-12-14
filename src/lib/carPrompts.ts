@@ -44,9 +44,57 @@ export const CAR_STYLES: Record<string, CarStyle> = {
   },
 }
 
-export function buildBackgroundSwapPrompt(characteristics?: string) {
-  const userText = characteristics?.trim() || 'Aucune demande particulière.'
+// The car's placement in the room. Trials of 2026-12-14: on its own the model kept a head-on room
+// head-on behind a car seen in three-quarter view; with a room already seen at the car's angle it
+// parks the car square, as asked here.
+const PARKING = `PARKING: The car is parked square in the room: its length runs parallel or perpendicular
+to a main wall or to the glass front, never at a random angle to them. When the car is seen in
+three-quarter view (its front or back and one side both visible), the room is therefore seen
+at the same angle, in two-point perspective: the wall along the car's side and the floor joints
+parallel to it run to the same vanishing point as the car's sills and roof line, and the walls
+and joints at right angles to them run to the same vanishing point as its bumpers and
+headlights; no line of the room runs straight to the centre of the picture. In the picture,
+this means: the base of the wall behind the car, its top edge and the floor joints along it
+slope exactly like the car's sill line (the line under its doors) — they are not horizontal —
+and the corner where that wall meets the next one stands behind the car, on the side its
+bumper faces. Only a car seen exactly from the front, the side or the back gets a head-on
+room, with horizontal wall lines. Same horizon as the photo.
+The floor is level under the car: all four wheels rest flat on it, with a soft contact shadow
+under each wheel and, on a glossy floor, a reflection of the car that follows the same
+perspective.`
 
+function vehicleRules(photo: string) {
+  return `CONSTRAINTS (always apply):
+- Never alter the vehicle itself: body panels, paint color and finish, wheels, glass,
+  badges, lights, and the license plate must be pixel-identical to ${photo} in shape and
+  detail — only relighting/color-grading them to match the new scene's ambient light and
+  reflections is allowed, never structural changes.
+- Do not add, remove, or move any part of the vehicle, and never invent or alter text on
+  badges, plates, or dealership markings.
+- Never add a badge, emblem, logo, lettering or model name to the vehicle that is not clearly
+  visible in ${photo}, even if you recognise the model; a smooth bonnet or grille stays smooth.
+- Never place the vehicle in a physically implausible position (floating, wrong scale
+  relative to the room, tilted ground plane that doesn't match its wheels).`
+}
+
+const MOOD = `MOOD: Photorealistic, professional automotive photography — not illustrative, not
+stylized, not cartoon-like. Light the car as the room lights it, keeping the result fully
+believable as an unedited photo.`
+
+function dealerRequest(characteristics?: string) {
+  const userText = characteristics?.trim() || 'Aucune demande particulière.'
+  return `USER CHARACTERISTICS (optional, provided by the dealer):
+"${userText}"
+→ Incorporate these requests as closely as possible without conflicting with the
+constraints below.`
+}
+
+/**
+ * The render's prompt: the car photo (IMAGE 1) and the room (IMAGE 2). The model keeps IMAGE 2's
+ * viewpoint, so a showroom is sent at the angle the car is seen at (background-reference.server.ts);
+ * the wording below keeps it from pasting the room flat and asks for the car parked square in it.
+ */
+export function buildBackgroundSwapPrompt(characteristics?: string) {
   return `You will receive two images. IMAGE 1 is a vehicle photo. IMAGE 2 is a reference
 background/scene photo.
 
@@ -61,35 +109,13 @@ vehicle's position, size and pose in frame identical. Rebuild the place of IMAGE
 would look photographed from that same camera position as IMAGE 1: same eye height, same
 horizon line, same tilt.
 
-PARKING: Lay the room out around the car so that the car is parked square in it: its length
-runs parallel or perpendicular to a main wall or to the glass front, never at a random angle
-to them. The floor joints, the base of the walls, the window frames and the ceiling lines
-must run to the same vanishing points as the car's own lines (sills and roof line for its
-length; bumpers, headlights and grille for its width). The floor is level under the car:
-all four wheels rest flat on it, with a soft contact shadow under each wheel and, on a glossy
-floor, a reflection of the car that follows the same perspective.
+${PARKING}
 
-MOOD: Photorealistic, professional automotive photography — not illustrative, not
-stylized, not cartoon-like. Light the car as the room lights it, keeping the result fully
-believable as an unedited photo.
+${MOOD}
 
-USER CHARACTERISTICS (optional, provided by the dealer):
-"${userText}"
-→ Incorporate these requests as closely as possible without conflicting with the
-constraints below.
+${dealerRequest(characteristics)}
 
-CONSTRAINTS (always apply):
-- Never alter the vehicle itself: body panels, paint color and finish, wheels, glass,
-  badges, lights, and the license plate must be pixel-identical to IMAGE 1 in shape and
-  detail — only relighting/color-grading them to match the new scene's ambient light and
-  reflections is allowed, never structural changes.
-- Do not add, remove, or move any part of the vehicle, and never invent or alter text on
-  badges, plates, or dealership markings.
-- Generate realistic contact shadows and, where the scene calls for it, plausible
-  reflections of the vehicle on the new ground surface — mismatched or missing shadows
-  break the illusion immediately.
-- Never place the vehicle in a physically implausible position (floating, wrong scale
-  relative to the new background, tilted ground plane that doesn't match its wheels).
+${vehicleRules('IMAGE 1')}
 - No hallucinated people, other vehicles, or logos in the new background unless already
   present in IMAGE 1 or IMAGE 2.
 

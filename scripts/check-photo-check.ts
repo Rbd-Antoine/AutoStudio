@@ -33,7 +33,31 @@ async function main() {
 
   await check('a vehicle present lets the render go ahead, checked', async () => {
     globalThis.fetch = answer({ vehicle_present: true, is_photograph: true }) as typeof fetch
-    assert.deepEqual(await checkVehiclePhoto('key', photo), { ok: true, checked: true })
+    assert.deepEqual(await checkVehiclePhoto('key', photo), { ok: true, checked: true, recede: null })
+  })
+
+  // The same reading says on which side of the picture the car's nearer end is (2026-12-14): its
+  // length then runs off the other way, and the render gets the showroom seen at that angle
+  // (background-reference.server.ts). Asked as what is seen, the reading of a sedan facing right
+  // came back wrong when the question was the direction itself.
+  for (const [near, recede] of [['left', 'right'], ['right', 'left'], ['none', 'none']] as const) {
+    await check(`a nearer end on the "${near}" means a length running off "${recede}"`, async () => {
+      globalThis.fetch = answer({ vehicle_present: true, is_photograph: true, near_end_side: near }) as typeof fetch
+      assert.deepEqual(await checkVehiclePhoto('key', photo), { ok: true, checked: true, recede })
+    })
+  }
+  await check('an odd side is ignored, the render goes ahead head-on', async () => {
+    globalThis.fetch = answer({ vehicle_present: true, is_photograph: true, near_end_side: 'up' }) as typeof fetch
+    assert.deepEqual(await checkVehiclePhoto('key', photo), { ok: true, checked: true, recede: null })
+  })
+  await check('the question about the nearer end is asked, in the schema', async () => {
+    let schema: { properties?: Record<string, { enum?: string[] }> } = {}
+    globalThis.fetch = (async (_url: string, init: RequestInit) => {
+      schema = JSON.parse(String(init.body)).generationConfig?.responseSchema ?? {}
+      return answer({ vehicle_present: true, is_photograph: true, near_end_side: 'left' })()
+    }) as typeof fetch
+    await checkVehiclePhoto('key', photo)
+    assert.deepEqual(schema.properties?.near_end_side?.enum, ['left', 'right', 'none'])
   })
 
   for (const [label, fake] of [
@@ -44,13 +68,13 @@ async function main() {
   ] as const) {
     await check(`${label} lets the render go ahead, unchecked`, async () => {
       globalThis.fetch = fake as typeof fetch
-      assert.deepEqual(await checkVehiclePhoto('key', photo), { ok: true, checked: false })
+      assert.deepEqual(await checkVehiclePhoto('key', photo), { ok: true, checked: false, recede: null })
     })
   }
 
   await check('an image this server cannot read is let through', async () => {
     globalThis.fetch = (async () => { throw new Error('must not be called') }) as typeof fetch
-    assert.deepEqual(await checkVehiclePhoto('key', Buffer.from('not an image').toString('base64')), { ok: true, checked: false })
+    assert.deepEqual(await checkVehiclePhoto('key', Buffer.from('not an image').toString('base64')), { ok: true, checked: false, recede: null })
   })
 
   globalThis.fetch = realFetch

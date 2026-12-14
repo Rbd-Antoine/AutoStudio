@@ -48,7 +48,9 @@ Never set it on Vercel.
 | `npm run check:watchdog`, `check:vehicle-protection`, `check:photo-check` | offline checks, no network or database |
 | `npm run check:fulfillment` | plan and credit grants on the local database (refuses any other), idempotence included |
 | `npm run check:safe-callback` | the sign-in return address stays on this site (tabs, backslashes, dot segments refused) |
-| `npm run test:e2e` | Playwright on the installed Chrome: every public page at 1440 and 390 px, then the customer journey (sign-up, email link, dashboard, editor, library, billing, brand kit, sign-out, password reset) on the local database, against `npm run dev` (it starts it if needed): without `BLOB_READ_WRITE_TOKEN`, only development keeps uploads as data URLs |
+| `npm run check:prompts`, `check:backgrounds` | the render instruction (car square in the room, frame kept) and the room picked for the car's angle (head-on, angled, or angled and mirrored) |
+| `npm run check:photo-file` | the photo accepted by the home page and the editor (HEIC by its extension, 20 MB at most); a dropped photo kept 24 h and read once |
+| `npm run test:e2e` | Playwright on the installed Chrome: every public page at 1440 and 390 px, then the customer journey (sign-up, email link, dashboard, editor, library, billing, brand kit, sign-out, password reset) and a photo dropped on the home page carried through sign-up or sign-in into the editor, on the local database, against `npm run dev` (it starts it if needed): without `BLOB_READ_WRITE_TOKEN`, only development keeps uploads as data URLs |
 | `E2E_RENDER=1 npm run test:e2e -- --project=parcours` | the same journey with one real render and one refused photo (about 0.05 €) |
 | `python -m pytest services/vehicle-protection/tests -q` | the GPU service's composition, without a GPU |
 

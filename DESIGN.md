@@ -1,95 +1,125 @@
-# Direction artistique : « Clair, photos en vedette »
+# Direction artistique : « Croquis », aux couleurs d'AutoStudio
 
-Refonte du 13/12/2026. Elle remplace la scène WebGL « Le studio », dont le défilement piloté
-par le scroll donnait l'impression d'un site cassé. Le décor et l'histoire de cette scène sont
-consignés dans `docs/archive/`.
+Refonte du 14/12/2026, reprise de la mise en forme du site de Florelis (`HomeCroquis`). Elle
+remplace « Clair, photos en vedette » (13/12), jugée trop générique. Le site garde son contenu ;
+seules la forme et les images changent.
 
 ## Principe
 
-Le site vend une image : la photo de parc d'un garagiste devenue photo de showroom. Les photos
-avant/après sont donc le sujet de chaque section. Tout le reste reste discret : un fond blanc,
-une seule famille de caractères, un seul accent. Les galeries de voitures sont posées sur des
-bandes sombres, comme dans un showroom de nuit.
+Le site vend une image : la photo de parc d'un garagiste devenue photo de showroom. Il se lit
+comme un carnet d'atelier :
 
-Références lues le 13/12 (Spyne, Automora, Autobackgrounding) :
+- un papier crème ;
+- des titres étroits et serrés ;
+- de vrais rendus, posés à plat ;
+- des notes manuscrites et des flèches au stylo, qui montrent ce qu'il faut regarder.
 
-- avant/après dès le haut de page ;
-- « essai gratuit, sans carte bancaire » répété ;
-- prix visibles ;
-- FAQ d'objections.
+L'ambre du logo ne sert qu'à l'action. Les galeries de voitures, l'appel final et le pied de
+page sont sur l'encre.
 
-Leurs chiffres non sourcés et leurs logos clients ne sont pas repris.
+## Palette (`as-*`, `tailwind.config.ts`)
 
-## Palette
+| Rôle | Jeton | Valeur | Usage |
+|---|---|---|---|
+| Encre | `as-ink` | `#15171A` | texte, bandes sombres, pied de page |
+| Papier | `as-cream` | `#F2EFE6` | fond des pages |
+| Surface | `as-surface` | `#FFFFFF` | cartes, formulaires, bandes claires |
+| Filet | `as-line` | `#DEDAD0` | bordures, séparations entre sections |
+| Gris texte | `as-muted` | `#4A4F57` | textes secondaires |
+| Action | `as-action` (survol `as-action-hover` `#E0952A`) | `#F2A93B` | boutons principaux, pastilles des notes |
+| Sable | `as-sand` | `#EBCB94` | accent clair sur l'encre (notes, focus) |
+| Ambre texte | `as-amber` | `#7A4505` | liens sur fond clair |
 
-| Rôle | Valeur | Usage |
-|---|---|---|
-| Encre | `#1B1E22` | texte, boutons sombres, carte de fin des vidéos par défaut |
-| Blanc | `#FFFFFF` | fond des pages |
-| Atelier | `#F2F3F5` | bandes claires alternées (problèmes, lot, FAQ) |
-| Showroom | `#17191D` (`#202329`, filets `#2E3238`) | bandes sombres des galeries, appel final |
-| **Ambre** (accent unique) | `#F2A93B` | boutons principaux (texte encre, contraste 8,9:1), barre de section, focus |
-| Liens ambre | `#7A4505`, survol `#9A5806` | liens sur fond blanc (contraste AA) |
-| Gris texte | `#4A4F57`, `#5B616B` | textes secondaires |
-| Filets | `#E3E5E8` | bordures |
+Contrastes mesurés (WCAG, texte) :
 
-Jamais de texte blanc sur `#F2A93B`. L'application garde l'ambre foncé `#B86A0A`
-(`accent-500`) pour ses boutons à texte blanc.
+- encre sur crème : 15,6 ;
+- gris sur crème : 7,2 ;
+- encre sur action : 9,0 ;
+- ambre sur crème : 6,8 ;
+- sable sur encre : 11,5 ;
+- crème à 70 % sur encre : 8,1.
 
-## Typographie
+L'action et le sable ne sont jamais du texte sur fond clair, et l'action ne porte jamais de
+texte blanc. Les erreurs sont en `#8A2A1C` sur `#FDF1EF`. L'application suit la même palette, et
+les variables shadcn (`--primary`, `--border`…) y renvoient.
 
-- **Une seule famille : Archivo** (variable, `src/lib/fonts.ts`). Elle est utilisée en deux
-  largeurs.
-  - **Titres** : classe `.font-display`, largeur 78 %, graisse 800, interlignage 0,98. Ils sont en
-    casse phrase et finissent par un point.
-  - **Texte courant** : largeur normale, graisses 400 à 600.
-- Le `SectionHeading` place la taille avant l'interlignage. Dans l'autre ordre, tailwind-merge
-  supprime l'interlignage.
-- Typographie française : `fr()` (`src/lib/typo.ts`) insère l'espace insécable avant
-  `? ! : ; »` et après `«`. Elle s'applique aux titres, aux paragraphes des sections, à la FAQ
-  et aux articles.
-- Pas d'étiquette en capitales au-dessus des titres : la barre ambre `.light-bar` marque les
-  sections.
+## Typographie (`src/lib/fonts.ts`)
+
+- **Titres** : Archivo à 75 % de largeur, graisse 800, interlignage 1. Le fichier
+  `archivo-75-latin.woff2` (licence OFL) est hébergé avec le site. Les classes de titre sont dans
+  `src/components/croquis/styles.ts` (`H2`, `H3`) : 40 px sur téléphone, 56 px au-delà.
+  Pendant le chargement, `Archivo Condensed Fallback` (Arial réduite) occupe la même largeur, pour
+  que la page ne saute pas.
+- **Texte** : Inter, partout (site et application).
+- **Notes** : Architects Daughter, classe `NOTE`, seulement pour une légende ou une note courte à
+  côté d'une image. Jamais pour un paragraphe ni un bouton. Elle n'est chargée que par les pages
+  publiques et les pages de connexion.
+- Typographie française : `fr()` (`src/lib/typo.ts`) met l'espace insécable avant `? ! : ; »` et
+  après `«`.
+- Pas d'étiquette en capitales au-dessus des titres, pas de barre décorative.
+
+## Composants croquis (`src/components/croquis/`)
+
+- `HandArrow` : flèche au stylo, dans quatre directions, décorative (`aria-hidden`).
+- `Annotated` : un rendu avec des notes numérotées.
+  - Sur grand écran, chaque note est un libellé relié à un point par un trait.
+  - Ailleurs, les notes forment une liste numérotée.
+  - Un bouton montre la photo d'origine.
+- `HeroPhotoDrop` : la zone de dépôt du haut de l'accueil.
+  - La photo est vérifiée (`validatePhotoFile`, 20 Mo au plus) puis gardée dans le navigateur
+    (`pending-upload.ts`, IndexedDB, 24 h, lue une fois).
+  - L'éditeur l'ouvre après l'inscription ou la connexion.
+- `styles.ts` : les classes communes (`NOTE`, `H2`, `H3`, `SOFT`, `RULE`, `TEXT_LINK`).
 
 ## Mise en page
 
-- Conteneur `.page-container` : 1240 px au plus, marges `clamp(16px, 4vw, 40px)`.
-- Texte aligné à gauche, colonnes de moins de 80 caractères.
-- En-tête unique collant (`SiteHeader`), haut de 64 px (`--header-h`). Les ancres tombent sous
-  l'en-tête grâce à `scroll-margin-top`. Le bouton « Essai gratuit » est toujours visible.
-- Scroll natif. Le défilement doux sert seulement aux ancres, et il est coupé en
+- Conteneur `.page-container` : 1280 px au plus, marges `clamp(20px, 4vw, 48px)`. Rythme des
+  sections : `.section-y`.
+- Bandes (`Band`) :
+  - `white` : le papier, avec un filet au-dessus ;
+  - `atelier` : la surface blanche ;
+  - `showroom` : l'encre, avec la classe `on-ink`, qui passe le focus en sable.
+- Coins : 2 px pour les images (`rounded-img`), 4 px pour les cartes et les boutons
+  (`rounded-card`).
+- En-tête collant sur le papier, 64 px (`--header-h`). Le bouton « Essai gratuit » est toujours
+  visible. Les ancres tombent sous l'en-tête (`scroll-margin-top`).
+- Le bandeau d'appel des pages (`CtaBand`) est en encre, collé au pied de page par un filet.
+- Pages de connexion : formulaire sur le papier, à droite un vrai rendu avec sa photo d'origine
+  et une légende manuscrite.
+- Boutons `.btn` hauts d'au moins 44 px ; focus visible partout (encre sur le papier, sable sur
+  l'encre).
+- Scroll natif. Le défilement doux ne sert qu'aux ancres et il est coupé en
   `prefers-reduced-motion`.
-- Boutons `.btn` hauts d'au moins 44 px. Sur mobile, `.hit-area` agrandit les petits liens.
 
 ## Animation
 
-Il n'y a pas d'animation d'entrée sur les sections. Un seul mouvement automatique : le curseur
-avant/après de l'accueil fait un aller-retour de 1,8 s, une fois, une demi-seconde après être
-devenu visible (`sweep` de `BeforeAfter`), pour montrer qu'il se tire. Il s'arrête dès que le
-visiteur y touche et il est coupé en `prefers-reduced-motion`. Le reste du mouvement répond à
-une action du visiteur : le curseur, le changement de décor ou l'ouverture d'une question de la
-FAQ. Les transitions d'interface durent 160 ms (`cubic-bezier(.2,.7,.2,1)`).
+Un seul mouvement automatique : le curseur avant/après du haut de l'accueil fait un aller-retour
+de 1,8 s, une fois (`sweep` de `BeforeAfter`). Il s'arrête dès que le visiteur y touche et il est
+coupé en `prefers-reduced-motion`. Le reste répond à une action du visiteur.
 
 ## Images
 
 - Chaque image de voiture est un vrai rendu AutoStudio, fait avec le prompt et le modèle du
   produit (`scripts/marketing/render.ts`). Un rendu n'est retenu que si la voiture n'a pas bougé
   (`compare_assets.py`). Origine de chaque fichier : ASSETS.md.
-- Les photos « avant » sont des exemples générés : des voitures sans marque ni plaque lisible.
-  Les pages le disent (`EXAMPLES_NOTE`).
-- Formats : `webp` en 1000 et 2000 px, avec `srcSet`. Vignettes en 240 px.
+- La voiture est posée droite dans la pièce : ses flancs sont parallèles ou perpendiculaires aux
+  murs, et ses roues sont posées sur le sol. Pour cela, une voiture vue de trois quarts reçoit le
+  showroom vu sous le même angle (`background-reference.server.ts`).
+- Les photos « avant » sont des exemples générés, sans marque ni plaque lisible. Les pages le
+  disent (`EXAMPLES_NOTE`).
+- Formats : `webp` en 720, 1000 et 2000 px avec `srcSet`, vignettes en 240 px.
 
 ## Interdits
 
-- Chiffres non sourcés, logos clients, compteurs et avis inventés. Les avis viennent seulement
-  de `getPublicTestimonials` (avis réels approuvés).
+- Chiffres non sourcés, logos clients, compteurs, avis ou paroles de fondateur inventés. Les avis
+  viennent seulement de `getPublicTestimonials` (avis réels approuvés).
 - Promesses invérifiables :
-  - « hébergé en France » ;
+  - « hébergé en France » ou « en Europe » ;
   - « Conçu en France » (l'éditeur est au Portugal) ;
   - délais de réponse ;
-  - « le plus choisi » ;
+  - « le plus choisi », « Recommandé » (on écrit « Notre conseil ») ;
   - « HT » ;
   - durée de promotion inventée.
-- Textes et dégradés violets, glassmorphism, halos, grain, emojis, étincelles « IA ».
+- Dégradés, halos, glassmorphism, grain, emojis, étincelles « IA ».
 - Animations d'apparition à chaque section, sections collantes géantes.
-- Plus d'un accent de couleur à l'écran.
+- L'écriture manuscrite pour un paragraphe, un bouton ou un prix.

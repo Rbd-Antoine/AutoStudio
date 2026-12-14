@@ -39,7 +39,9 @@ jardins), dont les correctifs génériques ont été repris le 21/11/2026 (branc
 | `npm run check:watchdog`, `npm run check:vehicle-protection`, `npm run check:photo-check` | tests hors ligne (`node:assert`, sans réseau ni base) |
 | `npm run check:fulfillment` | attribution des plans et crédits sur la base locale (refuse toute autre), idempotence |
 | `npm run check:safe-callback` | retour après connexion (`callbackUrl`) limité au site : tabulations, antislash, segments « . » refusés |
-| `npm run test:e2e` | Playwright sur Chrome installé, contre `npm run dev` : chaque page publique à 1440 et 390 px, puis le parcours client complet sur la base locale. `E2E_RENDER=1` ajoute un vrai rendu et un refus (~0,06 €) |
+| `npm run check:prompts`, `npm run check:backgrounds` | consigne de rendu (voiture droite dans la pièce, cadre imposé) ; choix de la pièce de face, de biais ou de biais en miroir selon le sens de la voiture |
+| `npm run check:photo-file` | photo acceptée par l'accueil et l'éditeur (HEIC reconnu à l'extension, 20 Mo au plus) ; photo déposée gardée 24 h et lue une fois |
+| `npm run test:e2e` | Playwright sur Chrome installé, contre `npm run dev` : chaque page publique à 1440 et 390 px, puis le parcours client complet et la photo déposée sur l'accueil jusqu'à l'éditeur, sur la base locale. `E2E_RENDER=1` ajoute un vrai rendu et un refus (~0,06 €) |
 | `python -m pytest services/vehicle-protection/tests -q` | composition du service GPU, sans GPU |
 | `npx tsx scripts/check-production.ts https://<domaine>` | état de la production vu de l'extérieur (lecture seule) |
 
@@ -48,7 +50,9 @@ jardins), dont les correctifs génériques ont été repris le 21/11/2026 (branc
 - `src/app/[locale]/(marketing)/` : site public, blog, guides, guide, tarifs, pages légales,
   `/unsubscribe`. `/en`, `/de`, `/es`, `/pt` redirigent vers le français (`middleware.ts`).
   Accueil en sections dans `_home/` ; en-tête, pied de page, comparateur avant/après, tarifs,
-  FAQ partagés dans `src/components/site/`. Règles visuelles : DESIGN.md ; origine des images :
+  FAQ partagés dans `src/components/site/` ; notes manuscrites, flèches, rendu annoté et zone de
+  dépôt de photo dans `src/components/croquis/` (charte « Croquis » reprise de Florelis le
+  14/12/2026). Règles visuelles : DESIGN.md ; origine des images :
   ASSETS.md (jamais d'avis, de logo client ni de chiffre inventé).
 - `scripts/marketing/` : images du site (`render.ts` avec registre et plafond de dépense Gemini,
   `compare_assets.py` pour les comparateurs, `site_images.py` ; Python avec Pillow, NumPy, OpenCV).
@@ -62,6 +66,8 @@ jardins), dont les correctifs génériques ont été repris le 21/11/2026 (branc
   - `gemini.ts` : `IMAGE_MODEL` (`gemini-nano-banana-2.1`), limites de temps, erreurs
     (`GeminiBlockedError`, `GeminiUnavailableError`), une relance, cadre de la photo imposé.
   - `carPrompts.ts`, `carBackgrounds.ts`, `carStyles.ts` : prompts et décors.
+  - `photo-file.ts` (photo acceptée, partagé par l'accueil et l'éditeur), `pending-upload.ts`
+    (photo déposée sur l'accueil, gardée dans IndexedDB jusqu'à l'éditeur).
   - `watchdog.ts`, `stale-generations.ts` : un rendu finit toujours (285 s) et rend son crédit.
   - `vehicle-protection.server.ts` : remet la voiture photographiée dans le rendu (inactif sans
     `VEHICLE_PROTECTION_URL`), docs/vehicle-protection.md.
@@ -76,11 +82,15 @@ jardins), dont les correctifs génériques ont été repris le 21/11/2026 (branc
 1. L'éditeur envoie une photo (base64, réduite dans le navigateur) avec le décor et la consigne.
 2. Vérifications avant débit : session, membre du workspace, format réel de l'image, email
    vérifié (un seul rendu gratuit sans vérification), présence d'un véhicule
-   (`photo-check.server.ts`, refus seulement sur un « aucun véhicule » net).
+   (`photo-check.server.ts`, refus seulement sur un « aucun véhicule » net). Le même appel dit
+   de quel côté la voiture s'éloigne (`recede` : gauche, droite, aucun).
 3. `deductCredits` (UPDATE atomique, 402 si le solde manque ; superutilisateurs non débités),
    `Photo` en `PROCESSING`, débit lié à la photo aussitôt.
 4. `swapBackground` (photo + image du décor, format de la photo imposé), envoi de l'original sur
-   Blob en parallèle ; puis `protectVehicle` si le service est configuré.
+   Blob en parallèle ; puis `protectVehicle` si le service est configuré. Le modèle garde le
+   point de vue de la pièce reçue : une voiture de trois quarts reçoit donc le showroom vu de
+   biais, ou son miroir (`background-reference.server.ts`, `angled` dans `carBackgrounds.ts`).
+   Les studios n'ont pas de murs et restent de face.
 5. Rendu sur Blob, `Photo` en `ENHANCED` avec `generationInput` (modèle, décor, cadre, consigne,
    issue de la protection).
 6. En cas d'échec ou à 285 s : remboursement, `Photo` en `FAILED`, `Render Failed`, message en

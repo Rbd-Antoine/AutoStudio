@@ -99,11 +99,11 @@ const config: Config = {
         card:      { DEFAULT: 'hsl(var(--card))',      foreground: 'hsl(var(--card-foreground))'      },
       },
       // src/lib/fonts.ts: Inter for text, Archivo at 75 % for headings (`font-display`, and every
-      // h1–h6 in globals.css), Permanent Marker for notes written with a felt marker (`font-hand`).
+      // h1–h6 in globals.css), Inter's italic for notes and captions (`font-note`).
       fontFamily: {
         sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
         display: ['var(--font-archivo)', 'var(--font-sans)', 'system-ui', 'sans-serif'],
-        hand: ['var(--font-hand)', 'cursive'],
+        note: ['var(--font-note)', 'var(--font-sans)', 'system-ui', 'sans-serif'],
       },
       borderRadius: {
         // The near-square corners of a sketch's labels (Florelis' chart B).

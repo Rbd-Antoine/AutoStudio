@@ -1,6 +1,8 @@
 'use client'
 
 import { useId, useState } from 'react'
+import { cn } from '@/lib/utils'
+import { NOTE } from '@/components/croquis/styles'
 
 // The time AutoStudio gives back, on the visitor's own numbers: the calculator only multiplies
 // them, its assumption shown under the result.
@@ -62,7 +64,7 @@ export function TimeCalculator() {
           <div className="flex justify-between gap-4"><dt>Avec AutoStudio</dt><dd className="tabular-nums">{hours(withUs)} h par mois</dd></div>
         </dl>
         <div className="mt-8 border-t border-as-cream/15 pt-6">
-          <p className="font-hand text-[18px] text-as-sand">Temps gagné chaque mois</p>
+          <p className={cn(NOTE, 'text-as-sand')}>Temps gagné chaque mois</p>
           <p aria-live="polite" className="font-display mt-1 text-[clamp(3rem,6vw,4.5rem)] font-extrabold leading-none tabular-nums">{hours(saved)} h</p>
           <p className="mt-3 text-xs leading-relaxed text-as-cream/70">
             Hypothèse&nbsp;: {AUTOSTUDIO_MIN_PER_VEHICLE} minutes de votre temps par véhicule avec AutoStudio (importer le lot, relire les

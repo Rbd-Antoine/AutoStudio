@@ -12,7 +12,7 @@ comme un carnet d'atelier :
 - un papier crème ;
 - des titres étroits et serrés ;
 - de vrais rendus, posés à plat ;
-- des notes au marqueur et des flèches au stylo, qui montrent ce qu'il faut regarder.
+- des notes en italique et des flèches au stylo, qui montrent ce qu'il faut regarder.
 
 L'ambre du logo ne sert qu'à l'action. Les galeries de voitures, l'appel final et le pied de
 page sont sur l'encre.
@@ -51,12 +51,12 @@ les variables shadcn (`--primary`, `--border`…) y renvoient.
   Pendant le chargement, `Archivo Condensed Fallback` (Arial réduite) occupe la même largeur, pour
   que la page ne saute pas.
 - **Texte** : Inter, partout (site et application).
-- **Notes** : Permanent Marker, classe `NOTE`, seulement pour une légende ou une note courte à
-  côté d'une image. C'est l'écriture au marqueur des prix sur les pare-brise d'un parc d'occasion
-  (choisie le 14/12/2026 à la place de l'écriture d'architecte de Florelis, jugée hors du
-  garage). Ses minuscules sont de petites capitales : quelques mots, jamais un paragraphe ni un
-  bouton. `text-pretty` évite un mot seul en dernière ligne. Elle n'est chargée que par les pages
-  publiques et les pages de connexion.
+- **Notes** : Inter en italique (sa vraie italique, chargée par `note` dans `src/lib/fonts.ts`),
+  classe `NOTE`, 17 px, seulement pour une légende ou une note courte à côté d'une image. Jamais
+  pour un paragraphe ni un bouton. `text-pretty` évite un mot seul en dernière ligne. L'italique
+  n'est chargée que par les pages publiques et les pages de connexion. Le 14/12/2026, une écriture
+  d'architecte puis un marqueur ont été essayés et refusés : les notes restent dans la police du
+  site.
 - Typographie française : `fr()` (`src/lib/typo.ts`) met l'espace insécable avant `? ! : ; »` et
   après `«`.
 - Pas d'étiquette en capitales au-dessus des titres, pas de barre décorative.
@@ -92,7 +92,7 @@ les variables shadcn (`--primary`, `--border`…) y renvoient.
   visible. Les ancres tombent sous l'en-tête (`scroll-margin-top`).
 - Le bandeau d'appel des pages (`CtaBand`) est en encre, collé au pied de page par un filet.
 - Pages de connexion : formulaire sur le papier, à droite un vrai rendu avec sa photo d'origine
-  et une légende au marqueur.
+  et une légende en italique.
 - Boutons `.btn` hauts d'au moins 44 px ; focus visible partout (encre sur le papier, sable sur
   l'encre).
 - Scroll natif. Le défilement doux ne sert qu'aux ancres et il est coupé en
@@ -129,4 +129,5 @@ coupé en `prefers-reduced-motion`. Le reste répond à une action du visiteur.
   - durée de promotion inventée.
 - Dégradés, halos, glassmorphism, grain, emojis, étincelles « IA ».
 - Animations d'apparition à chaque section, sections collantes géantes.
-- L'écriture au marqueur pour un paragraphe, un bouton ou un prix.
+- Une police manuscrite ou « marqueur » ; l'italique des notes pour un paragraphe, un bouton ou
+  un prix.

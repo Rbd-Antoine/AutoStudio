@@ -50,7 +50,7 @@ jardins), dont les correctifs génériques ont été repris le 21/11/2026 (branc
 - `src/app/[locale]/(marketing)/` : site public, blog, guides, guide, tarifs, pages légales,
   `/unsubscribe`. `/en`, `/de`, `/es`, `/pt` redirigent vers le français (`middleware.ts`).
   Accueil en sections dans `_home/` ; en-tête, pied de page, comparateur avant/après, tarifs,
-  FAQ partagés dans `src/components/site/` ; notes au marqueur, flèches, rendu annoté et zone de
+  FAQ partagés dans `src/components/site/` ; notes en italique, flèches, rendu annoté et zone de
   dépôt de photo dans `src/components/croquis/` (charte « Croquis » reprise de Florelis le
   14/12/2026). Règles visuelles : DESIGN.md ; origine des images :
   ASSETS.md (jamais d'avis, de logo client ni de chiffre inventé).

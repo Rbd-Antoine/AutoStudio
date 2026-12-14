@@ -3,21 +3,21 @@ import { Logo } from '@/components/site/Logo'
 import { Check } from '@/components/site/Section'
 import { HandArrow } from '@/components/croquis/HandArrow'
 import { NOTE } from '@/components/croquis/styles'
-import { hand } from '@/lib/fonts'
+import { note } from '@/lib/fonts'
 import { getPublicTestimonials } from '@/lib/reviews'
 import { GOOGLE_SIGN_IN_ENABLED } from '@/lib/site-config'
 import { GoogleSignInProvider } from '@/components/auth/GoogleSignIn'
 
 // Sign-in, sign-up and password pages, on the site's cream paper: the form on the left, and on the
 // right what the account is for, shown on a real AutoStudio render beside its original photo, with
-// a hand-written caption (Florelis' Croquis pages). No invented review: a quote appears only once a
+// an italic caption (Florelis' Croquis pages). No invented review: a quote appears only once a
 // real one has been approved.
 export default async function AuthLayout({ children }: { children: React.ReactNode }) {
   const testimonials = await getPublicTestimonials()
   const quote = testimonials[0]
 
   return (
-    <div className={`${hand.variable} flex min-h-screen bg-as-cream text-as-ink`}>
+    <div className={`${note.variable} flex min-h-screen bg-as-cream text-as-ink`}>
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="flex h-16 items-center border-b border-as-line px-6 lg:px-10">
           <Link href="/" aria-label="AutoStudio, accueil" className="inline-flex rounded-img">

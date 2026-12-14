@@ -79,20 +79,22 @@ test('accueil : l’encadré « Ce qu’AutoStudio vérifie » ne cite que de vr
   await expect(box.getByRole('listitem')).toHaveText([/bien une voiture/, /L’angle de la voiture/, /bien une photo/])
 })
 
-test('les notes manuscrites sont écrites au marqueur, sur le site comme à la connexion', async ({ page }) => {
-  // Permanent Marker, the felt pen dealers write prices with on a windscreen. next/font renames the
-  // family in production (__Permanent_Marker_…), hence the pattern; the face must also have really loaded.
+test('les notes sont dans la police du site, en vraie italique, sur le site comme à la connexion', async ({ page }) => {
+  // Inter, the site's text font, in italic (14/12/2026: the felt marker was judged ugly). The italic
+  // face must really load: without it the browser slants the upright letters itself.
   for (const [path, note] of [['/', '#verifications'], ['/signin', 'aside span']] as const) {
     await page.goto(path)
     const el = page.locator(note).first()
-    expect(await el.evaluate(n => getComputedStyle(n).fontFamily)).toMatch(/Permanent[ _]Marker/)
+    const style = await el.evaluate(n => ({ family: getComputedStyle(n).fontFamily, style: getComputedStyle(n).fontStyle }))
+    expect(style.family).toMatch(/Inter/)
+    expect(style.style).toBe('italic')
     // A browser only fetches a face it draws: the sign-in page hides its picture column on a phone.
     if (!(await el.isVisible())) continue
     const loaded = await page.evaluate(async () => {
       await document.fonts.ready
-      return [...document.fonts].some(f => /Permanent[ _]Marker/.test(f.family) && f.status === 'loaded')
+      return [...document.fonts].some(f => /Inter/.test(f.family) && f.style === 'italic' && f.status === 'loaded')
     })
-    expect(loaded, `${path} : police du marqueur chargée`).toBe(true)
+    expect(loaded, `${path} : italique d'Inter chargée`).toBe(true)
   }
 })
 

@@ -1,9 +1,9 @@
 import localFont from 'next/font/local'
-import { Inter, Permanent_Marker } from 'next/font/google'
+import { Inter } from 'next/font/google'
 
 // The chart of 14/12/2026, taken from Florelis ("Croquis"): condensed Archivo for headings, Inter
-// for text; notes and captions written with a felt marker (14/12/2026, in place of Florelis' drafting
-// hand, judged too far from a car lot).
+// for text, and Inter in italic for notes and captions (a drafting hand, then a felt marker, were
+// both judged out of place on 14/12/2026).
 
 // Headings: Archivo with its width fixed at 75 % (Google Fonts css2 `Archivo:wdth,wght@75,100..900`,
 // latin subset, every weight), self-hosted: 36 kB, where Google's file with the whole width axis
@@ -30,13 +30,12 @@ export const inter = Inter({
   display: 'swap',
 })
 
-// Notes and captions only (a hand-written label beside a picture), never a paragraph or a button.
-// Permanent Marker: the felt pen a used-car lot writes its prices with on the windscreens. Its
-// lower case is set as small capitals, so it stays for a few words, never a long sentence.
-// Loaded by the layouts that use it (site and account pages), so the app does not preload it.
-export const hand = Permanent_Marker({
+// Notes and captions (a short label beside a picture): Inter's own italic, so the browser does not
+// slant the upright letters itself. Loaded by the layouts that use it (site and account pages), so
+// the app does not preload a face it never shows.
+export const note = Inter({
   subsets: ['latin'],
-  weight: '400',
-  variable: '--font-hand',
+  style: 'italic',
+  variable: '--font-note',
   display: 'swap',
 })

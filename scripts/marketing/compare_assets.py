@@ -44,8 +44,9 @@ DECORS = ["showroom-nuit", "studio-noir", "showroom-lumiere", "studio-blanc"]
 CARS = ["coupe", "suv", "berline", "sportive", "citadine"]
 W, H = 2000, 1500
 # Draws tried in order: a second draw ("q") replaces a first one that moved the car.
-# Since 2026-11-24 the editor's premium backgrounds: first draw "n", redraws "o", "t".
-TAGS = ["n", "o", "t"]
+# Since 2026-12-14 only renders of the corrected prompt (the car parked square in the room, seen
+# from the photo's camera): first draw "p", redraws "p2", "p3". The former "n", "o", "t" are out.
+TAGS = ["p", "p2", "p3"]
 # Draws seen by eye and refused although aligned: the car changed. Never shown.
 REJECTED: dict[str, str] = {}
 

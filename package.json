@@ -19,6 +19,7 @@
     "check:photo-check": "tsx scripts/check-photo-check.ts",
     "check:fulfillment": "tsx scripts/check-fulfillment.ts",
     "check:safe-callback": "tsx scripts/check-safe-callback.ts",
+    "check:prompts": "tsx scripts/check-prompts.ts",
     "test:e2e": "playwright test"
   },
   "prisma": {

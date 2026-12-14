@@ -50,17 +50,28 @@ export function buildBackgroundSwapPrompt(characteristics?: string) {
   return `You will receive two images. IMAGE 1 is a vehicle photo. IMAGE 2 is a reference
 background/scene photo.
 
-TASK: Replace the background of IMAGE 1 with the exact scene shown in IMAGE 2. This is a
-BACKGROUND REPLACEMENT ONLY — the vehicle itself must remain completely untouched.
+TASK: Place the vehicle of IMAGE 1 inside the place shown in IMAGE 2. This is a BACKGROUND
+REPLACEMENT ONLY — the vehicle itself must remain completely untouched.
 
-SCENE: Keep the exact camera angle, framing, and perspective of IMAGE 1. Segment the
-vehicle precisely and replace only what is behind and around it with the scene from
-IMAGE 2 — the ground plane directly under the car may be adapted to match that scene, but
-the vehicle's position, size, and pose in frame must stay identical.
+IMAGE 2 shows the PLACE (its floor, walls, glass, materials, colours and light), not a
+framing to copy. Do not paste IMAGE 2 behind the car as a flat backdrop.
+
+CAMERA: Keep the exact camera position, height, lens and framing of IMAGE 1, and the
+vehicle's position, size and pose in frame identical. Rebuild the place of IMAGE 2 as it
+would look photographed from that same camera position as IMAGE 1: same eye height, same
+horizon line, same tilt.
+
+PARKING: Lay the room out around the car so that the car is parked square in it: its length
+runs parallel or perpendicular to a main wall or to the glass front, never at a random angle
+to them. The floor joints, the base of the walls, the window frames and the ceiling lines
+must run to the same vanishing points as the car's own lines (sills and roof line for its
+length; bumpers, headlights and grille for its width). The floor is level under the car:
+all four wheels rest flat on it, with a soft contact shadow under each wheel and, on a glossy
+floor, a reflection of the car that follows the same perspective.
 
 MOOD: Photorealistic, professional automotive photography — not illustrative, not
-stylized, not cartoon-like. Match the lighting and perspective of IMAGE 2 as closely as
-possible while keeping the result fully believable as an unedited photo.
+stylized, not cartoon-like. Light the car as the room lights it, keeping the result fully
+believable as an unedited photo.
 
 USER CHARACTERISTICS (optional, provided by the dealer):
 "${userText}"

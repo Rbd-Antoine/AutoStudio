@@ -29,9 +29,10 @@ const HERE = path.join(ROOT, 'scripts/marketing')
 const LEDGER = path.join(HERE, 'gemini-ledger.json')
 const OUT = path.join(HERE, 'renders')
 /** The budgets the user gave (3 EUR on 2026-11-22, +1.50 EUR on 2026-11-24, 3.80 EUR spent by then,
- *  +1.50 EUR on 2026-12-13 for the site redesign), with a margin kept back. */
-const BUDGET_EUR = 5.3
-const STOP_AT_EUR = 5.2
+ *  +1.50 EUR on 2026-12-13 for the site redesign, +2 EUR on 2026-12-14 for the perspective fix and
+ *  the croquis redesign, 4.30 EUR spent by then), with a margin kept back. */
+const BUDGET_EUR = 6.3
+const STOP_AT_EUR = 6.2
 /** Cautious: Florelis measured about 0.05 EUR per image with the previous model; the newer one is cheaper. */
 const EST_EUR_PER_IMAGE = 0.05
 

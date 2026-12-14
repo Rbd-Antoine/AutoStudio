@@ -63,9 +63,12 @@ Jamais de texte blanc sur `#F2A93B`. L'application garde l'ambre foncé `#B86A0A
 
 ## Animation
 
-Il n'y a pas d'animation d'entrée ni de mouvement automatique. Le mouvement répond seulement à
-une action du visiteur : le curseur avant/après, le changement de décor ou l'ouverture d'une
-question de la FAQ. Les transitions d'interface durent 160 ms (`cubic-bezier(.2,.7,.2,1)`).
+Il n'y a pas d'animation d'entrée sur les sections. Un seul mouvement automatique : le curseur
+avant/après de l'accueil fait un aller-retour de 1,8 s, une fois, une demi-seconde après être
+devenu visible (`sweep` de `BeforeAfter`), pour montrer qu'il se tire. Il s'arrête dès que le
+visiteur y touche et il est coupé en `prefers-reduced-motion`. Le reste du mouvement répond à
+une action du visiteur : le curseur, le changement de décor ou l'ouverture d'une question de la
+FAQ. Les transitions d'interface durent 160 ms (`cubic-bezier(.2,.7,.2,1)`).
 
 ## Images
 

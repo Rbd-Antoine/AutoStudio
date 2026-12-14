@@ -37,13 +37,20 @@ jardins), dont les correctifs génériques ont été repris le 21/11/2026 (branc
 | `npm run dev` | `next dev --turbopack` ; `.env.local` surcharge `DATABASE_URL`, vide `RESEND_API_KEY` (emails journalisés) |
 | `npm run build`, `npm run lint`, `npx tsc --noEmit` | build, lint, types |
 | `npm run check:watchdog`, `npm run check:vehicle-protection`, `npm run check:photo-check` | tests hors ligne (`node:assert`, sans réseau ni base) |
+| `npm run check:fulfillment` | attribution des plans et crédits sur la base locale (refuse toute autre), idempotence |
+| `npm run test:e2e` | Playwright sur Chrome installé, contre `npm run dev` : chaque page publique à 1440 et 390 px, puis le parcours client complet sur la base locale. `E2E_RENDER=1` ajoute un vrai rendu et un refus (~0,06 €) |
 | `python -m pytest services/vehicle-protection/tests -q` | composition du service GPU, sans GPU |
 | `npx tsx scripts/check-production.ts https://<domaine>` | état de la production vu de l'extérieur (lecture seule) |
 
 ## Architecture
 
-- `src/app/[locale]/(marketing)/` : site public, blog, guide, tarifs, pages légales,
+- `src/app/[locale]/(marketing)/` : site public, blog, guides, guide, tarifs, pages légales,
   `/unsubscribe`. `/en`, `/de`, `/es`, `/pt` redirigent vers le français (`middleware.ts`).
+  Accueil en sections dans `_home/` ; en-tête, pied de page, comparateur avant/après, tarifs,
+  FAQ partagés dans `src/components/site/`. Règles visuelles : DESIGN.md ; origine des images :
+  ASSETS.md (jamais d'avis, de logo client ni de chiffre inventé).
+- `scripts/marketing/` : images du site (`render.ts` avec registre et plafond de dépense Gemini,
+  `compare_assets.py` pour les comparateurs, `site_images.py` ; Python avec Pillow, NumPy, OpenCV).
 - `src/app/(auth)/`, `src/auth.ts`, `src/auth.config.ts`, `src/lib/auth-url-guard.ts`.
 - `src/app/app/` : application connectée. `editor/EditorClient.tsx` (une requête par photo),
   `library` (zip groupé), `billing` (filet de paiement, annulation), `brand-kit`, `admin/*`.

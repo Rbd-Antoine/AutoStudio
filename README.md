@@ -9,8 +9,8 @@ scenes, without touching the vehicle, and turns a render into short social video
 
 | Area | Routes | Notes |
 |---|---|---|
-| Marketing site | `/`, `/pricing`, `/features`, `/about`, `/contact`, `/blog`, `/guide`, `/legal/*` | French only, at `/`; `/en`, `/de`, `/es`, `/pt` redirect (308) to the French page until an edition is really translated |
-| Auth | `/signin`, `/signup`, `/check-email`, `/forgot-password`, `/reset-password` | Email + password (verification email) or Google |
+| Marketing site | `/`, `/pricing`, `/features`, `/about`, `/contact`, `/book-a-demo`, `/blog`, `/guides`, `/guide`, `/help`, `/changelog`, `/legal/*`, `/unsubscribe` | French only, at `/`; `/en`, `/de`, `/es`, `/pt` redirect (308) to the French page until an edition is really translated |
+| Auth | `/signin`, `/signup`, `/check-email`, `/forgot-password`, `/reset-password` | Email + password (verification email) or Google; `?callbackUrl=` returns to the page asked for, `/signup?plan=` keeps the chosen plan |
 | Editor | `/app/editor` | Up to 5 photos per run, one request per photo, 1 credit per render; retouch; marketing kit |
 | Library / dashboard | `/app`, `/app/library` | Renders not downloaded within 30 days are purged |
 | Brand kit | `/app/brand-kit` | Name, colour, logo used by the marketing kit |
@@ -23,19 +23,37 @@ Blog articles and the guide are Markdown files in `content/`.
 
 ## Local development
 
+`.env` names the shared database. Never run `prisma migrate dev|reset`, `db push` or `db seed`
+against it: work on a local Postgres named in `.env.local`, which Next.js reads ahead of `.env`.
+
 ```bash
-npm install                 # also runs `prisma generate`
-cp .env.example .env        # fill at least DATABASE_URL, AUTH_SECRET, GEMINI_API_KEY, CRON_SECRET
-npx prisma migrate deploy   # creates the schema
-npx prisma db seed          # pricing config + AI feature costs
+npm install                                          # also runs `prisma generate`
+# .env.local: DATABASE_URL on localhost, RESEND_API_KEY="" (emails are logged), DEV_AUTH_BYPASS="false"
+npx tsx scripts/local-db.ts migrate                  # applies prisma/migrations, localhost only
+npx tsx scripts/local-db.ts seed <email> <password>  # pricing, AI costs, styles, a verified account
 npm run dev
 ```
 
-No local Postgres? `npx prisma dev` starts a throwaway one and prints its `DATABASE_URL`.
+The editor calls the real Gemini key: each render costs about 0.05 €.
 
-With `DEV_AUTH_BYPASS="true"` in `.env` (`next dev` only), `src/lib/dev-auth.ts` signs you in as
-the first `SUPERUSER_EMAILS` address when there is no session, if that account exists in the
-database. Never set it on Vercel.
+With `DEV_AUTH_BYPASS="true"` (`next dev` only), `src/lib/dev-auth.ts` signs you in as the first
+`SUPERUSER_EMAILS` address when there is no session, if that account exists in the database.
+Never set it on Vercel.
+
+## Tests
+
+| Command | What it checks |
+|---|---|
+| `npx tsc --noEmit`, `npm run lint`, `npm run build` | types, lint, production build |
+| `npm run check:watchdog`, `check:vehicle-protection`, `check:photo-check` | offline checks, no network or database |
+| `npm run check:fulfillment` | plan and credit grants on the local database (refuses any other), idempotence included |
+| `npm run test:e2e` | Playwright on the installed Chrome: every public page at 1440 and 390 px, then the customer journey (sign-up, email link, dashboard, editor, library, billing, brand kit, sign-out, password reset) on the local database, against `npm run dev` (it starts it if needed): without `BLOB_READ_WRITE_TOKEN`, only development keeps uploads as data URLs |
+| `E2E_RENDER=1 npm run test:e2e -- --project=parcours` | the same journey with one real render and one refused photo (about 0.05 €) |
+| `python -m pytest services/vehicle-protection/tests -q` | the GPU service's composition, without a GPU |
+
+The site's design rules are in [DESIGN.md](DESIGN.md), the origin of every image in
+[ASSETS.md](ASSETS.md). Marketing images are made with `scripts/marketing/render.ts`, which keeps
+a ledger of Gemini spend and stops at its budget.
 
 ## Deploy (Vercel)
 
@@ -58,5 +76,6 @@ The daily jobs in `vercel.json` (`/api/cron/*`) require `CRON_SECRET`.
 ## Database changes
 
 `prisma/migrations` starts from a single baseline matching `schema.prisma`. For a schema
-change, run `npx prisma migrate dev --name <change>` against a development database and
-commit the generated migration; production applies it with `npx prisma migrate deploy`.
+change, edit `schema.prisma`, then run `npx tsx scripts/local-db.ts new <change>`: it writes the
+migration and applies it to the local database. Commit it; production applies it with
+`npx prisma migrate deploy` over the direct connection, by hand ([docs/mise-en-ligne.md](docs/mise-en-ligne.md)).

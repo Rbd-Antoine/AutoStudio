@@ -6,7 +6,7 @@ import { ChunkReloadGuard } from '@/components/ChunkReloadGuard'
 import { TranslationGuard } from '@/components/TranslationGuard'
 import { ConsentEarlyMark } from '@/components/consent/ConsentEarlyMark'
 import { SITE_URL, CALENDLY_URL } from '@/lib/site-config'
-import { archivo } from '@/lib/fonts'
+import { archivo, inter } from '@/lib/fonts'
 import './globals.css'
 
 export const metadata: Metadata = {
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const locale = await getLocale()
   return (
-    <html lang={locale} className={archivo.variable} suppressHydrationWarning>
+    <html lang={locale} className={`${inter.variable} ${archivo.variable}`} suppressHydrationWarning>
       <head>
         {/* Both before anything hydrates: a stale-deploy chunk error reloads the page once, and
             a browser translator no longer crashes React (see each component). */}
@@ -47,7 +47,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         {process.env.NEXT_PUBLIC_META_PIXEL_ID && <link rel="preconnect" href="https://connect.facebook.net" />}
         {CALENDLY_URL && <link rel="preconnect" href="https://calendly.com" />}
       </head>
-      <body className="bg-white text-ink antialiased">
+      <body className="bg-as-cream text-as-ink antialiased">
         <Providers>{children}</Providers>
         {/* Its script is served by Vercel's edge (/_vercel/speed-insights): anywhere else,
             `next start` on a developer's machine included, it is a 404 and a console error. */}

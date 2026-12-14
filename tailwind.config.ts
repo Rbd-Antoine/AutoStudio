@@ -68,9 +68,23 @@ const config: Config = {
           800: '#5C3404',
           900: '#3F2403',
         },
-        // ── Site palette (DESIGN.md): white pages, a cool workshop grey for alternate bands, a
-        //    graphite ink, an anthracite "showroom" for the bands where the cars are shown. ──
-        ink:      '#1B1E22',
+        // ── The chart of 14/12/2026 (DESIGN.md), Florelis' "Croquis" in AutoStudio's colours:
+        //    cream paper, graphite ink, the logo's amber for the one action. Contrasts (WCAG AA,
+        //    text): ink on cream 15.6, muted on cream 7.2, ink on action 9.0, amber on cream 6.8,
+        //    sand on ink 11.5, cream on ink 15.6. Action and sand are never text on cream. ──
+        as: {
+          ink: '#15171A',
+          cream: '#F2EFE6',
+          surface: '#FFFFFF',
+          line: '#DEDAD0',
+          muted: '#4A4F57',
+          action: '#F2A93B',
+          'action-hover': '#E0952A',
+          sand: '#EBCB94',
+          amber: '#7A4505',
+        },
+        // ── Older names still read by the app (Task 9 moves it onto `as`): ink is the chart's. ──
+        ink:      '#15171A',
         atelier:  '#F2F3F5',
         showroom: { DEFAULT: '#17191D', 2: '#202329', line: '#2E3238' },
         // ── Shadcn/ui tokens ─────────────────────────────────────────────
@@ -84,12 +98,17 @@ const config: Config = {
         muted:     { DEFAULT: 'hsl(var(--muted))',     foreground: 'hsl(var(--muted-foreground))'     },
         card:      { DEFAULT: 'hsl(var(--card))',      foreground: 'hsl(var(--card-foreground))'      },
       },
-      // One family (Archivo, src/lib/fonts.ts). `font-display` is not a family here: it is a
-      // utility in globals.css that sets the same family in its condensed width.
+      // src/lib/fonts.ts: Inter for text, Archivo at 75 % for headings (`font-display`, and every
+      // h1–h6 in globals.css), Architects Daughter for hand-written notes (`font-hand`).
       fontFamily: {
         sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
+        display: ['var(--font-archivo)', 'var(--font-sans)', 'system-ui', 'sans-serif'],
+        hand: ['var(--font-hand)', 'cursive'],
       },
       borderRadius: {
+        // The near-square corners of a sketch's labels (Florelis' chart B).
+        img: '2px',
+        card: '4px',
         lg:  'var(--radius)',
         md:  'calc(var(--radius) - 2px)',
         sm:  'calc(var(--radius) - 4px)',

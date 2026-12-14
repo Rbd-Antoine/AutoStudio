@@ -11,7 +11,7 @@ import { fr } from '@/lib/typo'
 // The gallery on the dark showroom band: any of the four cars in any of its backgrounds.
 export function Showcase({ note }: { note: string }) {
   const [car, setCar] = useState<CarId>('suv')
-  const [decor, setDecor] = useState<DecorSlug>('showroom-lumiere')
+  const [decor, setDecor] = useState<DecorSlug>('showroom-nuit')
   const decors = decorsFor(car)
 
   // The chosen car's other renders are fetched once the gallery comes near the screen, so a

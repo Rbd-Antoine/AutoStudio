@@ -10,8 +10,9 @@ import { trackEvent, ANALYTICS_EVENTS } from '@/lib/analytics/client'
 import { PromoBanner } from '@/components/PromoBanner'
 import { Logo } from './Logo'
 
-// The one header of every public page: sticky (it takes its own room in the flow, so no page has
-// to guess its height), opaque, with the trial button always in reach.
+// The one header of every public page, on the cream paper (Florelis' chart): sticky (it takes its
+// own room in the flow, so no page has to guess its height), opaque, with the trial button always
+// in reach.
 export const NAV_LINKS = [
   { href: '/#exemples', label: 'Exemples' },
   { href: '/features', label: 'Fonctionnalités' },
@@ -19,6 +20,8 @@ export const NAV_LINKS = [
   { href: '/guides', label: 'Guides photo' },
   { href: '/#faq', label: 'FAQ' },
 ] as const
+
+const LINK = 'rounded-img px-3 py-2 text-[0.9375rem] font-medium transition-colors hover:bg-as-ink/[0.05] hover:text-as-ink'
 
 export function SiteHeader() {
   const { data: session, status } = useSession()
@@ -39,7 +42,7 @@ export function SiteHeader() {
   const trial = (ctaId: string) => () => trackEvent(ANALYTICS_EVENTS.CTA_CLICKED, { ctaId, label: 'Essai gratuit', location: 'nav' })
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[#E3E5E8] bg-white">
+    <header className="sticky top-0 z-50 border-b border-as-line bg-as-cream">
       <PromoBanner ctaHref="/pricing" />
       <div className="page-container flex h-16 items-center justify-between gap-6">
         <Link href="/" aria-label="AutoStudio, accueil" className="shrink-0">
@@ -53,10 +56,7 @@ export function SiteHeader() {
                 <Link
                   href={item.href}
                   aria-current={isActive(item.href) ? 'page' : undefined}
-                  className={cn(
-                    'rounded-md px-3 py-2 text-[0.9375rem] font-medium transition-colors hover:bg-atelier hover:text-ink',
-                    isActive(item.href) ? 'text-ink' : 'text-[#4A4F57]',
-                  )}
+                  className={cn(LINK, isActive(item.href) ? 'text-as-ink underline decoration-as-action decoration-2 underline-offset-[6px]' : 'text-as-muted')}
                 >
                   {item.label}
                 </Link>
@@ -65,12 +65,12 @@ export function SiteHeader() {
           </ul>
         </nav>
 
-        <div className="hidden items-center gap-2 lg:flex">
+        <div className="hidden items-center gap-3 lg:flex">
           {signedIn ? (
             <RouteLink href="/app" className="btn btn-dark">Mon espace</RouteLink>
           ) : (
             <>
-              <RouteLink href="/signin" className="rounded-md px-3 py-2 text-[0.9375rem] font-medium text-[#4A4F57] transition-colors hover:text-ink">
+              <RouteLink href="/signin" className="btn btn-secondary">
                 Se connecter
               </RouteLink>
               <RouteLink href="/signup" onClick={trial('nav_desktop')} className="btn btn-primary">
@@ -82,13 +82,13 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-1 lg:hidden">
           {!signedIn && (
-            <RouteLink href="/signup" onClick={trial('nav_mobile_bar')} className="btn btn-primary min-h-10 px-3.5 py-2 text-sm">
+            <RouteLink href="/signup" onClick={trial('nav_mobile_bar')} className="btn btn-primary min-h-11 px-3.5 py-2 text-sm">
               Essai gratuit
             </RouteLink>
           )}
           <button
             type="button"
-            className="-mr-2 flex h-11 w-11 items-center justify-center rounded-md text-ink hover:bg-atelier"
+            className="-mr-2 flex h-11 w-11 items-center justify-center rounded-card text-as-ink hover:bg-as-ink/[0.05]"
             onClick={() => setOpen(o => !o)}
             aria-expanded={open}
             aria-controls="mobile-menu"
@@ -100,19 +100,19 @@ export function SiteHeader() {
       </div>
 
       {open && (
-        <div id="mobile-menu" className="border-t border-[#E3E5E8] bg-white lg:hidden">
+        <div id="mobile-menu" className="border-t border-as-line bg-as-cream lg:hidden">
           <nav aria-label="Navigation principale" className="page-container flex flex-col py-3">
             {NAV_LINKS.map(item => (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="rounded-md px-2 py-3 text-base font-medium text-ink hover:bg-atelier"
+                className="rounded-card px-2 py-3 text-base font-medium text-as-ink hover:bg-as-ink/[0.05]"
               >
                 {item.label}
               </Link>
             ))}
-            <div className="mt-3 flex flex-col gap-2 border-t border-[#E3E5E8] pt-4">
+            <div className="mt-3 flex flex-col gap-2 border-t border-as-line pt-4">
               {signedIn ? (
                 <RouteLink href="/app" className="btn btn-dark w-full">Mon espace</RouteLink>
               ) : (

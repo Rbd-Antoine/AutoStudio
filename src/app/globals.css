@@ -1,4 +1,14 @@
 @tailwind base;
+
+/* The fallback of the condensed headings (src/lib/fonts.ts): Arial scaled so titles wrap on the
+   same lines before and after Archivo arrives (84 %, measured on Florelis' pages at 390 and
+   1440 px; the regular Arial face is emboldened by the browser, hence more than the 0.70 width
+   ratio of Archivo 800 to Arial Bold). */
+@font-face {
+  font-family: 'Archivo Condensed Fallback';
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans');
+  size-adjust: 84%;
+}
 @tailwind components;
 @tailwind utilities;
 
@@ -7,9 +17,10 @@
     /* Height of the sticky site header (SiteHeader): anchors land below it. */
     --header-h: 64px;
 
-    /* Light theme tokens shared by the site and the app (shadcn names). */
-    --background:            0 0% 100%;
-    --foreground:            214 12% 12%;
+    /* Light theme tokens shared by the site and the app (shadcn names): the cream paper and the
+       graphite ink of the chart (tailwind.config.ts, `as`). */
+    --background:            45 32% 93%;
+    --foreground:            216 11% 9%;
     --card:                  0 0% 100%;
     --card-foreground:       214 12% 12%;
     --primary:               33 90% 38%;
@@ -36,8 +47,8 @@
   [id] { scroll-margin-top: calc(var(--header-h) + 16px); }
 
   body {
-    background-color: #FFFFFF;
-    color: #1B1E22;
+    background-color: #F2EFE6;
+    color: #15171A;
     font-family: var(--font-sans), system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -45,30 +56,30 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-sans), system-ui, sans-serif;
+    font-family: var(--font-archivo), var(--font-sans), system-ui, sans-serif;
     text-wrap: balance;
   }
+  /* Headings in the condensed lettering of a plan's title block (Florelis' chart B). Zero
+     specificity, so a heading with its own tracking class keeps it. Text set in Inter inside a
+     heading (font-sans) gets neither the narrowing nor the word spacing. */
+  :where(h1, h2, h3, h4, h5, h6, .font-display) { letter-spacing: -0.01em; word-spacing: 0.06em; font-stretch: 75%; }
+  :where(h1, h2, h3, h4, h5, h6) :where(.font-sans) { word-spacing: normal; font-stretch: 100%; letter-spacing: normal; }
   p { text-wrap: pretty; }
 
   ::selection {
-    background-color: rgba(242, 169, 59, 0.30);
-    color: #1B1E22;
+    background-color: rgba(242, 169, 59, 0.35);
+    color: #15171A;
   }
 
+  /* Focus: ink on the cream paper, sand on the ink bands (.on-ink), both above 3:1. */
   :focus-visible {
-    outline: 2px solid #F2A93B;
+    outline: 2px solid #15171A;
     outline-offset: 2px;
   }
+  .on-ink :focus-visible { outline-color: #EBCB94; }
 }
 
 @layer components {
-  /* Headings in the condensed width of Archivo: the logo's narrow wordmark, in sentence case. */
-  .font-display {
-    font-family: var(--font-sans), system-ui, sans-serif;
-    font-stretch: 78%;
-    letter-spacing: -0.012em;
-  }
-
   /* The studio light of the logo: a short amber bar that marks a section, used instead of
      all-caps labels. */
   .light-bar {
@@ -79,7 +90,8 @@
     background: #F2A93B;
   }
 
-  /* Buttons. Amber with graphite text (contrast 8.9:1); white text never sits on #F2A93B. */
+  /* Buttons, with the near-square corners of the chart. Amber with ink text (9.0:1); cream or
+     white text never sits on #F2A93B. */
   .btn {
     display: inline-flex;
     align-items: center;
@@ -87,7 +99,7 @@
     gap: 0.5rem;
     min-height: 2.75rem;
     padding: 0.625rem 1.25rem;
-    border-radius: 0.5rem;
+    border-radius: 4px;
     font-weight: 600;
     font-size: 0.9375rem;
     line-height: 1.2;
@@ -95,38 +107,43 @@
     transition: background-color 160ms cubic-bezier(.2,.7,.2,1), border-color 160ms, color 160ms, box-shadow 160ms;
   }
   .btn-lg { min-height: 3.25rem; padding: 0.875rem 1.75rem; font-size: 1rem; }
-  .btn-primary { background: #F2A93B; color: #1B1E22; }
-  .btn-primary:hover { background: #F5B85A; }
-  .btn-secondary { background: #FFFFFF; color: #1B1E22; border: 1px solid #D5D8DD; }
-  .btn-secondary:hover { border-color: #1B1E22; }
-  .btn-dark { background: #1B1E22; color: #FFFFFF; }
-  .btn-dark:hover { background: #33373D; }
-  .btn-ghost-light { color: #FFFFFF; border: 1px solid rgba(255,255,255,0.28); }
-  .btn-ghost-light:hover { border-color: #FFFFFF; }
+  .btn-primary { background: #F2A93B; color: #15171A; }
+  .btn-primary:hover { background: #E0952A; }
+  .btn-secondary { background: transparent; color: #15171A; border: 1px solid rgba(21, 23, 26, 0.2); }
+  .btn-secondary:hover { border-color: #15171A; }
+  .btn-dark { background: #15171A; color: #F2EFE6; }
+  .btn-dark:hover { background: #2A2D32; }
+  .btn-ghost-light { color: #F2EFE6; border: 1px solid rgba(242, 239, 230, 0.3); }
+  .btn-ghost-light:hover { border-color: #F2EFE6; }
 
   /* Container */
   .page-container {
-    max-width: 1240px;
+    max-width: 1280px;
     margin: 0 auto;
-    padding: 0 clamp(16px, 4vw, 40px);
+    padding: 0 clamp(20px, 4vw, 48px);
   }
+
+  /* Section rhythm (Florelis): each section carries half the gap on each side, so two adjacent
+     sections add up to 64 px on a phone and 96 px from 768 px, instead of doubling it. */
+  .section-y { padding-top: 32px; padding-bottom: 32px; }
+  @media (min-width: 768px) { .section-y { padding-top: 48px; padding-bottom: 48px; } }
 
   /* Account forms (sign-in, sign-up, passwords): a 16 px field (iOS does not zoom), room for
      the icon on the left, the amber ring of the focus style. */
   .auth-input {
     width: 100%;
-    border-radius: 0.5rem;
-    border: 1px solid #C9CDD3;
+    border-radius: 4px;
+    border: 1px solid #CFC9BA;
     background: #fff;
     padding: 0.6875rem 0.75rem 0.6875rem 2.375rem;
     font-size: 1rem;
-    color: #1B1E22;
+    color: #15171A;
     transition: border-color 0.15s, box-shadow 0.15s;
   }
-  .auth-input::placeholder { color: #8A9099; }
-  .auth-input:focus { outline: none; border-color: #1B1E22; box-shadow: 0 0 0 3px rgba(242, 169, 59, 0.35); }
-  .auth-label { display: block; font-size: 0.875rem; font-weight: 600; color: #1B1E22; }
-  .auth-title { font-stretch: 78%; letter-spacing: -0.012em; font-size: 2.5rem; font-weight: 800; line-height: 1.02; color: #1B1E22; }
+  .auth-input::placeholder { color: #6B7079; }
+  .auth-input:focus { outline: none; border-color: #15171A; box-shadow: 0 0 0 3px rgba(242, 169, 59, 0.45); }
+  .auth-label { display: block; font-size: 0.875rem; font-weight: 600; color: #15171A; }
+  .auth-title { font-size: 2.5rem; font-weight: 800; line-height: 1.02; color: #15171A; }
 
   /* Blog article typography (rendered from markdown, no utility classes on the tags) */
   .article-body {
@@ -136,24 +153,20 @@
   }
   /* Article headings take the display cut of the brand face, like every page title. */
   .article-body h2 {
-    font-family: var(--font-sans), system-ui, sans-serif;
-    font-stretch: 78%;
     font-weight: 800;
     font-size: 1.875rem;
     line-height: 1.1;
-    color: #1B1E22;
+    color: #15171A;
     margin: 2.75rem 0 1rem;
-    letter-spacing: -0.012em;
   }
   .article-body h3 {
-    font-family: var(--font-sans), system-ui, sans-serif;
     font-weight: 700;
-    font-size: 1.2rem;
-    color: #1B1E22;
+    font-size: 1.35rem;
+    color: #15171A;
     margin: 1.75rem 0 0.75rem;
   }
   .article-body p { margin: 1.1rem 0; }
-  .article-body strong { font-weight: 600; color: #1B1E22; }
+  .article-body strong { font-weight: 600; color: #15171A; }
   .article-body em { font-style: italic; }
   .article-body ul, .article-body ol { margin: 1.1rem 0; padding-left: 1.4rem; }
   .article-body ul { list-style: disc; }
@@ -161,7 +174,7 @@
   .article-body li { margin: 0.4rem 0; }
   /* Text links only: a button inside an article (the call to action) keeps its own look. */
   .article-body a:not(.btn) { color: #7A4505; text-decoration: underline; text-underline-offset: 2px; }
-  .article-body a:not(.btn):hover { color: #B86A0A; }
+  .article-body a:not(.btn):hover { color: #15171A; }
   .article-body blockquote {
     border-left: 3px solid #F2A93B;
     padding-left: 1.1rem;
@@ -169,7 +182,7 @@
     color: #4A4F57;
     font-style: italic;
   }
-  .article-body hr { border: none; border-top: 1px solid rgba(20, 22, 26, 0.08); margin: 2rem 0; }
+  .article-body hr { border: none; border-top: 1px solid #DEDAD0; margin: 2rem 0; }
   .article-body table {
     width: 100%;
     border-collapse: collapse;
@@ -177,15 +190,15 @@
     font-size: 0.9rem;
   }
   .article-body th, .article-body td {
-    border: 1px solid rgba(20, 22, 26, 0.1);
+    border: 1px solid #DEDAD0;
     padding: 0.6rem 0.8rem;
     text-align: left;
   }
   .article-body th {
-    background: #F7F8FA;
+    background: #FFFFFF;
     font-family: var(--font-sans), system-ui, sans-serif;
     font-weight: 600;
-    color: #14161A;
+    color: #15171A;
   }
 }
 

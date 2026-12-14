@@ -58,17 +58,19 @@ test('les liens internes de l’accueil, des tarifs et du pied de page mènent q
   expect(broken).toEqual([])
 })
 
-test('accueil : l’essai gratuit est visible dès l’arrivée et mène à l’inscription', async ({ page }) => {
+test('accueil : la zone de dépôt et l’essai sans photo sont visibles dès l’arrivée', async ({ page }) => {
   await page.goto('/')
   await refuseCookies(page)
-  const cta = page.getByRole('link', { name: 'Essayer gratuitement' }).first()
+  await expect(page.getByRole('button', { name: /Déposez la photo d'une voiture/ })).toBeInViewport()
+  const cta = page.getByRole('link', { name: 'Ou commencer sans photo' })
   await expect(cta).toBeInViewport()
+  await expect(page.getByRole('banner').getByRole('link', { name: 'Essai gratuit' }).first()).toBeInViewport()
   await cta.click()
   await expect(page).toHaveURL(/\/signup/)
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Créer votre compte')
 })
 
-test('accueil : le comparateur se pilote au clavier et le décor change', async ({ page }) => {
+test('accueil : le comparateur du haut se pilote au clavier', async ({ page }) => {
   await page.goto('/')
   await refuseCookies(page)
   const slider = page.getByRole('slider', { name: "Comparer la photo d'origine et le rendu" }).first()
@@ -77,10 +79,6 @@ test('accueil : le comparateur se pilote au clavier et le décor change', async 
   await page.keyboard.press('ArrowLeft')
   await page.keyboard.press('ArrowLeft')
   await expect(slider).not.toHaveAttribute('aria-valuenow', String(start))
-
-  const decor = page.getByRole('button', { name: /Studio blanc/ }).first()
-  await decor.click()
-  await expect(decor).toHaveAttribute('aria-pressed', 'true')
 })
 
 test('accueil : une ancre du menu tombe sous l’en-tête collant', async ({ page, isMobile }) => {

@@ -940,7 +940,9 @@ export default function EditorClient() {
             </div>
             {backgroundSlug === 'custom' && (
               <p className="px-5 pb-4 -mt-1 text-xs leading-relaxed text-charcoal/45">
-                Conseil : une photo prise de face ou de trois quarts, sans voiture au centre, avec un sol bien visible. L&apos;IA y place votre véhicule avec la lumière et les ombres du lieu.
+                {/* Custom backgrounds are sent as they are (no angled copy as for the showrooms): the
+                    car parks square only if the room was shot from the same angle as the cars. */}
+                Conseil : photographiez votre showroom vide sous le même angle que vos voitures, de trois quarts, avec un sol bien visible, pour que la voiture s&apos;y gare droite. L&apos;IA y place votre véhicule avec la lumière et les ombres du lieu.
               </p>
             )}
           </div>

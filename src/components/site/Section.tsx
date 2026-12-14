@@ -2,7 +2,8 @@ import type { ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 import { fr } from '@/lib/typo'
 
-// Page bands: white, the workshop grey, or the dark showroom where cars are shown.
+// Page bands on Florelis' chart: the cream paper with a rule above (white), a white surface
+// (atelier), or the ink band (showroom). The section rhythm is .section-y (globals.css).
 export function Band({
   id,
   tone = 'white',
@@ -21,9 +22,10 @@ export function Band({
       id={id}
       aria-labelledby={labelledBy}
       className={cn(
-        'py-16 sm:py-24',
-        tone === 'atelier' && 'bg-atelier',
-        tone === 'showroom' && 'bg-showroom text-white',
+        'section-y',
+        tone === 'white' && 'border-t border-as-line',
+        tone === 'atelier' && 'border-t border-as-line bg-as-surface',
+        tone === 'showroom' && 'on-ink bg-as-ink text-as-cream',
         className,
       )}
     >
@@ -32,7 +34,7 @@ export function Band({
   )
 }
 
-/** A section's heading: the studio light, the title, and an optional lead. Left-aligned. */
+/** A section's heading: the condensed title and an optional lead. Left-aligned. */
 export function SectionHeading({
   id,
   title,
@@ -50,21 +52,20 @@ export function SectionHeading({
 }) {
   return (
     <div className={cn('max-w-3xl', className)}>
-      <span className="light-bar" aria-hidden="true" />
       <Tag
         id={id}
         className={cn(
-          'font-display mt-5 font-extrabold',
+          'font-display font-extrabold text-balance',
           // The size comes before the line height: tailwind-merge drops a leading-* that precedes a text-* size.
-          Tag === 'h1' ? 'text-[clamp(2.5rem,5.4vw,4.25rem)]' : 'text-[clamp(2rem,4.2vw,3.25rem)]',
-          'leading-[0.98]',
-          tone === 'dark' ? 'text-white' : 'text-ink',
+          Tag === 'h1' ? 'text-[40px] sm:text-[52px] xl:text-[64px]' : 'text-[40px] md:text-[56px]',
+          'leading-[1]',
+          tone === 'dark' ? 'text-as-cream' : 'text-as-ink',
         )}
       >
         {typeof title === 'string' ? fr(title) : title}
       </Tag>
       {lead && (
-        <p className={cn('mt-5 max-w-2xl text-lg leading-relaxed', tone === 'dark' ? 'text-[#C9CDD3]' : 'text-[#4A4F57]')}>
+        <p className={cn('mt-4 max-w-[38em] text-base leading-relaxed md:text-xl', tone === 'dark' ? 'text-as-cream/80' : 'text-as-muted')}>
           {typeof lead === 'string' ? fr(lead) : lead}
         </p>
       )}

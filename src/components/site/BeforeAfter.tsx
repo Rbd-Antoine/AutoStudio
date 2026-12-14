@@ -38,7 +38,7 @@ export function BeforeAfter({
   beforeLabel = "Photo d'origine",
   afterLabel = 'Rendu AutoStudio',
   className,
-  rounded = 'rounded-lg',
+  rounded = 'rounded-img',
 }: {
   before: Picture
   after: Picture
@@ -116,7 +116,7 @@ export function BeforeAfter({
   return (
     <div
       ref={frame}
-      className={cn('relative aspect-[4/3] w-full cursor-ew-resize select-none overflow-hidden bg-atelier', rounded, className)}
+      className={cn('relative aspect-[4/3] w-full cursor-ew-resize select-none overflow-hidden bg-as-line', rounded, className)}
       style={{ touchAction: 'pan-y' }}
       onPointerDown={e => {
         touched.current = true
@@ -137,13 +137,13 @@ export function BeforeAfter({
       </div>
 
       <span
-        className="pointer-events-none absolute left-3 top-3 rounded-md bg-ink/80 px-2.5 py-1 text-xs font-semibold text-white transition-opacity duration-200"
+        className="pointer-events-none absolute left-3 top-3 rounded-img bg-as-ink/85 px-2.5 py-1 text-xs font-semibold text-as-cream transition-opacity duration-200"
         style={{ opacity: pos > 0.2 ? 1 : 0 }}
       >
         {beforeLabel}
       </span>
       <span
-        className="pointer-events-none absolute right-3 top-3 rounded-md bg-[#F2A93B] px-2.5 py-1 text-xs font-semibold text-ink transition-opacity duration-200"
+        className="pointer-events-none absolute right-3 top-3 rounded-img bg-as-action px-2.5 py-1 text-xs font-semibold text-as-ink transition-opacity duration-200"
         style={{ opacity: pos < 0.8 ? 1 : 0 }}
       >
         {afterLabel}
@@ -159,7 +159,7 @@ export function BeforeAfter({
         aria-valuenow={percent}
         aria-valuetext={`${percent} % de la photo d'origine visible`}
         onKeyDown={onKey}
-        className="absolute top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-ink shadow-[0_4px_16px_rgba(0,0,0,0.35)] outline-none ring-[#F2A93B] ring-offset-2 focus-visible:ring-2"
+        className="absolute top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-as-ink shadow-[0_4px_16px_rgba(0,0,0,0.35)] outline-none ring-as-action ring-offset-2 ring-offset-as-ink focus-visible:ring-[3px]"
         style={{ left: `${pos * 100}%` }}
       >
         <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="currentColor">

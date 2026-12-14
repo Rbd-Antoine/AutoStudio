@@ -70,6 +70,15 @@ test('accueil : la zone de dépôt et l’essai sans photo sont visibles dès l�
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Créer votre compte')
 })
 
+test('accueil : l’encadré « Ce qu’AutoStudio vérifie » ne cite que de vraies vérifications', async ({ page }) => {
+  await page.goto('/')
+  // What the render route really checks before any credit: a car on the photo (photo check),
+  // its angle (the same reading), and the file's real image format. The framing is imposed on the
+  // render (nearest aspect ratio), not checked.
+  const box = page.getByRole('list', { name: 'Ce qu’AutoStudio vérifie' })
+  await expect(box.getByRole('listitem')).toHaveText([/bien une voiture/, /L’angle de la voiture/, /bien une photo/])
+})
+
 test('accueil : le comparateur du haut se pilote au clavier', async ({ page }) => {
   await page.goto('/')
   await refuseCookies(page)

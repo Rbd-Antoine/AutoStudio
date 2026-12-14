@@ -91,7 +91,7 @@ export default function BrandKitPage() {
             value={businessName}
             onChange={e => setBusinessName(e.target.value)}
             placeholder="Concession Dupont"
-            className="w-full max-w-sm bg-as-cream border border-as-line rounded-xl px-4 py-2.5 text-sm text-as-ink placeholder:text-as-muted/80 focus:outline-none focus:border-accent-400 focus:bg-white transition-colors"
+            className="w-full max-w-sm bg-as-cream border border-as-line rounded-xl px-4 py-2.5 text-sm text-as-ink placeholder:text-as-muted focus:outline-none focus:border-accent-400 focus:bg-white transition-colors"
           />
         </div>
 
@@ -106,7 +106,7 @@ export default function BrandKitPage() {
             >
               {displayedLogo
                 ? <Image src={displayedLogo} alt="" width={80} height={80} className="max-w-[80px] max-h-[80px] object-contain" unoptimized />
-                : <Upload className="w-6 h-6 text-as-muted/80" strokeWidth={1.5} />
+                : <Upload className="w-6 h-6 text-as-muted" strokeWidth={1.5} />
               }
             </button>
             <input

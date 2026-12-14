@@ -151,7 +151,7 @@ function ReviewCard({ r, onApprove, onUnpublish, onRemove }: {
               <X className="w-3.5 h-3.5" /> Dépublier
             </button>
           )}
-          <button onClick={onRemove} aria-label="Supprimer" className="p-1.5 rounded-lg text-as-muted/80 hover:text-rose-500 hover:bg-rose-50 transition-colors">
+          <button onClick={onRemove} aria-label="Supprimer" className="p-1.5 rounded-lg text-as-muted hover:text-rose-500 hover:bg-rose-50 transition-colors">
             <Trash2 className="w-3.5 h-3.5" />
           </button>
         </div>

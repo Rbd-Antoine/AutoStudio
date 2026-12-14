@@ -101,6 +101,34 @@ test('bibliothèque : le rendu s’y trouve et se télécharge, ou l’invitatio
   await expect(link).toHaveAttribute('download', /^autostudio-.*\.png$/)
 })
 
+test('éditeur : les textes d’aide en gris atteignent le contraste AA sur leur fond', async () => {
+  await page.goto('/app/editor')
+  await expect(page.getByText(/Déposez vos photos/)).toBeVisible()
+  // Every grey help text, against the first opaque background behind it: at least 4.5:1.
+  const worst = await page.evaluate(() => {
+    const rgba = (css: string) => (css.match(/[\d.]+/g) ?? []).map(Number)
+    const lum = ([r, g, b]: number[]) => [r, g, b].map(v => v / 255).map(v => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((t, v, i) => t + v * [0.2126, 0.7152, 0.0722][i], 0)
+    const bgOf = (el: Element | null): number[] => {
+      for (; el; el = el.parentElement) {
+        const c = rgba(getComputedStyle(el).backgroundColor)
+        if (c.length >= 3 && (c[3] ?? 1) >= 0.99) return c
+      }
+      return [255, 255, 255]
+    }
+    let min = 21, where = ''
+    for (const el of document.querySelectorAll('main [class*="text-as-muted"], main [class*="text-charcoal"]')) {
+      if (!el.textContent?.trim() || !(el as HTMLElement).offsetParent) continue
+      const fg = rgba(getComputedStyle(el).color), bg = bgOf(el), a = fg[3] ?? 1
+      const mixed = [0, 1, 2].map(i => fg[i] * a + bg[i] * (1 - a))
+      const [l1, l2] = [lum(mixed), lum(bg)].sort((x, y) => y - x)
+      const ratio = (l1 + 0.05) / (l2 + 0.05)
+      if (ratio < min) { min = ratio; where = el.textContent.trim().slice(0, 60) }
+    }
+    return { min, where }
+  })
+  expect(worst.min, `« ${worst.where} »`).toBeGreaterThanOrEqual(4.5)
+})
+
 test('visionneuse : sur son fond sombre, textes clairs et focus clavier visible', async () => {
   // A finished render placed in this account's library (local database), so the viewer opens
   // without a Gemini call.

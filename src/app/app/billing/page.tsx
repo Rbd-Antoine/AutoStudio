@@ -506,7 +506,7 @@ export default function BillingPage() {
                     <div className="font-display font-bold text-as-ink mb-1">{p.label}</div>
                     <div className="flex items-baseline gap-1.5 mb-1 flex-wrap">
                       {isPromo && (
-                        <span className="text-sm line-through text-as-muted/80">{eur(pricing.promo!.originalPrice)}</span>
+                        <span className="text-sm line-through text-as-muted">{eur(pricing.promo!.originalPrice)}</span>
                       )}
                       <span className="text-2xl font-display font-bold text-as-ink">
                         {isPromo ? eur(pricing.promo!.discountedPrice) : p.price > 0 ? eur(p.price) : 'Gratuit'}
@@ -555,7 +555,7 @@ export default function BillingPage() {
                 {checkoutError}
               </p>
             )}
-            <p className="flex items-center justify-center gap-1.5 text-xs text-as-muted/80 mt-4">
+            <p className="flex items-center justify-center gap-1.5 text-xs text-as-muted mt-4">
               <ShieldCheck className="w-3.5 h-3.5" strokeWidth={1.75} />
               Paiement sécurisé par Stripe · Résiliable à tout moment, sans engagement
             </p>
@@ -670,7 +670,7 @@ function TopUpModal({
           )}
 
           <div className="flex items-center justify-between gap-2 mt-5">
-            <p className="hidden sm:flex items-center gap-1.5 text-xs text-as-muted/80">
+            <p className="hidden sm:flex items-center gap-1.5 text-xs text-as-muted">
               <ShieldCheck className="w-3.5 h-3.5" strokeWidth={1.75} />
               Paiement sécurisé par Stripe
             </p>

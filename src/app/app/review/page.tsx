@@ -100,9 +100,9 @@ export default function ReviewPage() {
                 maxLength={600}
                 rows={5}
                 placeholder="Qu'est-ce qu'AutoStudio vous a apporté ?"
-                className="w-full bg-as-cream border border-as-line rounded-xl px-4 py-3 text-sm text-as-ink placeholder:text-as-muted/80 focus:outline-none focus:border-accent-400 focus:bg-white transition-colors resize-none"
+                className="w-full bg-as-cream border border-as-line rounded-xl px-4 py-3 text-sm text-as-ink placeholder:text-as-muted focus:outline-none focus:border-accent-400 focus:bg-white transition-colors resize-none"
               />
-              <p className="text-xs text-as-muted/80 mt-1.5 text-right">{quote.length}/600</p>
+              <p className="text-xs text-as-muted mt-1.5 text-right">{quote.length}/600</p>
             </div>
 
             <div className="rounded-2xl border border-as-line bg-white shadow-sm p-6 space-y-4">
@@ -112,20 +112,20 @@ export default function ReviewPage() {
                   <label className="text-xs font-semibold text-as-muted uppercase tracking-widest mb-1.5 block">Nom affiché</label>
                   <input type="text" value={displayName} onChange={e => setDisplayName(e.target.value)}
                     placeholder="Thomas B."
-                    className="w-full bg-as-cream border border-as-line rounded-xl px-4 py-2.5 text-sm text-as-ink placeholder:text-as-muted/80 focus:outline-none focus:border-accent-400 focus:bg-white transition-colors" />
+                    className="w-full bg-as-cream border border-as-line rounded-xl px-4 py-2.5 text-sm text-as-ink placeholder:text-as-muted focus:outline-none focus:border-accent-400 focus:bg-white transition-colors" />
                 </div>
                 <div>
                   <label className="text-xs font-semibold text-as-muted uppercase tracking-widest mb-1.5 block">Métier (optionnel)</label>
                   <input type="text" value={role} onChange={e => setRole(e.target.value)}
                     placeholder="Responsable commercial"
-                    className="w-full bg-as-cream border border-as-line rounded-xl px-4 py-2.5 text-sm text-as-ink placeholder:text-as-muted/80 focus:outline-none focus:border-accent-400 focus:bg-white transition-colors" />
+                    className="w-full bg-as-cream border border-as-line rounded-xl px-4 py-2.5 text-sm text-as-ink placeholder:text-as-muted focus:outline-none focus:border-accent-400 focus:bg-white transition-colors" />
                 </div>
               </div>
               <div>
                 <label className="text-xs font-semibold text-as-muted uppercase tracking-widest mb-1.5 block">Ville (optionnel)</label>
                 <input type="text" value={location} onChange={e => setLocation(e.target.value)}
                   placeholder="Lyon, 69"
-                  className="w-full sm:w-1/2 bg-as-cream border border-as-line rounded-xl px-4 py-2.5 text-sm text-as-ink placeholder:text-as-muted/80 focus:outline-none focus:border-accent-400 focus:bg-white transition-colors" />
+                  className="w-full sm:w-1/2 bg-as-cream border border-as-line rounded-xl px-4 py-2.5 text-sm text-as-ink placeholder:text-as-muted focus:outline-none focus:border-accent-400 focus:bg-white transition-colors" />
               </div>
             </div>
 

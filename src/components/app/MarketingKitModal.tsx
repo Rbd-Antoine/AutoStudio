@@ -329,7 +329,7 @@ export function MarketingKitModal({ photoId, onClose, hasVideoAfter = false }: P
                       >
                         <Music className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} />
                         {preset.label}
-                        {!preset.url && <span className="text-[11px] text-as-muted/80 ml-auto">bientôt</span>}
+                        {!preset.url && <span className="text-[11px] text-as-muted ml-auto">bientôt</span>}
                       </button>
                     ))}
                   </div>

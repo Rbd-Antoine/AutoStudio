@@ -95,13 +95,13 @@ export default function AdminFeedbackPage() {
                     ))}
                   </div>
                 ) : (
-                  <span className="text-xs text-as-muted/80">Pas de note</span>
+                  <span className="text-xs text-as-muted">Pas de note</span>
                 )}
                 <span className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-as-cream text-as-amber border border-as-line">
                   <Gift className="w-3 h-3" /> {r.plan}
                 </span>
               </div>
-              <button onClick={() => remove(r.id)} aria-label="Supprimer" className="p-1.5 rounded-lg text-as-muted/80 hover:text-rose-500 hover:bg-rose-50 transition-colors">
+              <button onClick={() => remove(r.id)} aria-label="Supprimer" className="p-1.5 rounded-lg text-as-muted hover:text-rose-500 hover:bg-rose-50 transition-colors">
                 <Trash2 className="w-3.5 h-3.5" />
               </button>
             </div>

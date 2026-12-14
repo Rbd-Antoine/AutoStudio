@@ -31,7 +31,7 @@ export default function OnboardingBanner({ photoCount }: Props) {
           <div className="text-[11px] font-semibold tracking-widest uppercase text-as-amber mb-1">Pour bien démarrer</div>
           <h3 className="font-display font-semibold text-[15px] text-as-ink">Finalisez votre configuration</h3>
         </div>
-        <button onClick={() => setDismissed(true)} className="text-as-muted/80 hover:text-as-ink p-1" aria-label="Masquer">
+        <button onClick={() => setDismissed(true)} className="text-as-muted hover:text-as-ink p-1" aria-label="Masquer">
           <X className="w-3.5 h-3.5" />
         </button>
       </header>
@@ -59,7 +59,7 @@ export default function OnboardingBanner({ photoCount }: Props) {
               <span className={cn('flex-1', step.done ? 'text-as-muted line-through decoration-charcoal/20' : 'text-as-muted')}>
                 {step.label}
               </span>
-              {!step.done && step.href && <ChevronRight className="w-3.5 h-3.5 text-as-muted/80" />}
+              {!step.done && step.href && <ChevronRight className="w-3.5 h-3.5 text-as-muted" />}
             </>
           )
           return (

@@ -560,7 +560,7 @@ export default function EditorClient() {
                   <p className="font-semibold text-as-muted mb-1">
                     {isDragging ? 'Lâchez vos photos ici' : 'Déposez vos photos de véhicule'}
                   </p>
-                  <p className="text-sm text-as-muted/80">Jusqu&apos;à {MAX_PHOTOS} photos · JPG, PNG, HEIC · jusqu&apos;à {MAX_PHOTO_MB} Mo chacune</p>
+                  <p className="text-sm text-as-muted">Jusqu&apos;à {MAX_PHOTOS} photos · JPG, PNG, HEIC · jusqu&apos;à {MAX_PHOTO_MB} Mo chacune</p>
                 </div>
                 <button
                   className="px-5 py-2.5 rounded-xl bg-white border border-as-line text-sm font-medium text-as-muted hover:text-as-ink hover:border-accent-400 transition-all"
@@ -629,7 +629,7 @@ export default function EditorClient() {
                     {selected.kind === 'retouch' ? 'Retouche appliquée' : 'Rendu généré'}
                   </span>
                   {selected.processingMs && (
-                    <span className="text-xs text-as-muted/80 ml-1">
+                    <span className="text-xs text-as-muted ml-1">
                       {(selected.processingMs / 1000).toFixed(1)}s
                     </span>
                   )}
@@ -756,7 +756,7 @@ export default function EditorClient() {
 
               {/* Retouch bar */}
               <div className="border-t border-as-line px-4 pt-3 pb-0 flex items-center justify-between">
-                <span className="text-[11px] text-as-muted/80">
+                <span className="text-[11px] text-as-muted">
                   Retouche — Coûte {featureCosts.imageRetouch ?? 1} crédit{(featureCosts.imageRetouch ?? 1) === 1 ? '' : 's'}
                 </span>
               </div>
@@ -768,7 +768,7 @@ export default function EditorClient() {
                   onChange={e => setRetouchText(e.target.value)}
                   onKeyDown={e => { if (e.key === 'Enter' && canRetouch && retouchText.trim()) handleRetouch() }}
                   placeholder="Ex : atténuer les reflets sur le pare-brise, éclaircir légèrement la carrosserie…"
-                  className="flex-1 min-w-0 bg-white border border-as-line rounded-xl px-4 py-2.5 text-sm text-as-ink placeholder:text-as-muted/80 focus:outline-none focus:border-accent-400 focus:ring-2 focus:ring-accent-100 transition-all"
+                  className="flex-1 min-w-0 bg-white border border-as-line rounded-xl px-4 py-2.5 text-sm text-as-ink placeholder:text-as-muted focus:outline-none focus:border-accent-400 focus:ring-2 focus:ring-accent-100 transition-all"
                 />
                 <button
                   onClick={handleRetouch}
@@ -808,9 +808,9 @@ export default function EditorClient() {
                 onChange={e => setCharacteristics(e.target.value)}
                 placeholder="Ex : garder un léger reflet sur la carrosserie, cadrage serré sur l'avant du véhicule…"
                 rows={4}
-                className="w-full bg-as-cream border border-as-line rounded-xl px-4 py-3 text-sm text-as-ink placeholder:text-as-muted/80 focus:outline-none focus:border-accent-400 focus:ring-2 focus:ring-accent-100 resize-none transition-all"
+                className="w-full bg-as-cream border border-as-line rounded-xl px-4 py-3 text-sm text-as-ink placeholder:text-as-muted focus:outline-none focus:border-accent-400 focus:ring-2 focus:ring-accent-100 resize-none transition-all"
               />
-              <p className="text-xs text-as-muted/80 mt-2">
+              <p className="text-xs text-as-muted mt-2">
                 Ces précisions seront transmises à l&apos;IA pour personnaliser le rendu.
               </p>
             </div>
@@ -818,7 +818,7 @@ export default function EditorClient() {
 
           {/* Tips */}
           <div className="order-9 lg:order-none rounded-2xl border border-as-line bg-as-cream p-5">
-            <p className="text-[11px] font-semibold text-as-muted/80 uppercase tracking-widest mb-3">
+            <p className="text-[11px] font-semibold text-as-muted uppercase tracking-widest mb-3">
               Conseils photo
             </p>
             <ul className="flex flex-col gap-2.5 text-xs text-as-muted leading-relaxed">
@@ -972,7 +972,7 @@ export default function EditorClient() {
             </div>
             <div className="p-4">
               {brandLogo === undefined ? (
-                <p className="text-xs text-as-muted/80">Chargement…</p>
+                <p className="text-xs text-as-muted">Chargement…</p>
               ) : brandLogo === null ? (
                 <div className="flex items-start gap-3">
                   <BadgeCheck className="w-5 h-5 text-as-amber shrink-0 mt-0.5" strokeWidth={1.75} />
@@ -1052,14 +1052,14 @@ export default function EditorClient() {
           </button>
 
           {gen.status === 'loading' && (
-            <p className="order-8 lg:order-none text-xs text-center text-as-muted/80 leading-relaxed">
+            <p className="order-8 lg:order-none text-xs text-center text-as-muted leading-relaxed">
               L&apos;IA remplace l&apos;arrière-plan de vos photos, la voiture reste inchangée.<br />
               Comptez 30 à 90 secondes selon le nombre de photos.
             </p>
           )}
 
           {files.length === 0 && gen.status !== 'loading' && (
-            <p className="order-8 lg:order-none text-xs text-center text-as-muted/80">
+            <p className="order-8 lg:order-none text-xs text-center text-as-muted">
               Téléchargez d&apos;abord une ou plusieurs photos de votre véhicule
             </p>
           )}
@@ -1280,7 +1280,7 @@ function InsufficientCreditsModal({
                     placeholder="Qu'est-ce qui vous plaît, ou vous freine, avec AutoStudio ?"
                     className="w-full rounded-lg border border-as-line px-3 py-2 text-sm focus:outline-none focus:border-accent-400 resize-none"
                   />
-                  <p className="text-[11px] text-as-muted/80">
+                  <p className="text-[11px] text-as-muted">
                     {message.trim().length}/{MIN_FEEDBACK_LENGTH} caractères minimum
                   </p>
                   {feedbackError && <p className="text-xs text-rose-500">{feedbackError}</p>}

@@ -10,12 +10,13 @@ import { fr } from '@/lib/typo'
 // is the point.
 const SIZES = '(min-width: 1024px) 380px, calc(100vw - 40px)'
 
-// Only what the product really reads before a render (photo-check.server.ts, the route's
-// framing): the car's presence, its angle, the photo's format.
+// Only what the product really checks before a render: the car's presence and its angle
+// (photo-check.server.ts), and the file's real image format (image-validation.ts). The framing is
+// imposed on the render, not checked, so it is not listed.
 const CHECKS = [
   'Qu’il y a bien une voiture sur la photo : sinon, rien n’est débité',
   'L’angle de la voiture, pour lui présenter le showroom sous le même angle',
-  'Le cadrage de votre photo, gardé tel quel dans le rendu',
+  'Que le fichier est bien une photo, d’après son contenu et non son nom',
 ]
 
 export function ThreeSteps() {
@@ -54,8 +55,8 @@ export function ThreeSteps() {
                   <img key={d.slug} src={`/background/thumb-${d.slug}.webp`} alt="" width={480} height={360} loading="lazy" decoding="async" className="block aspect-[4/3] w-full rounded-img object-cover" />
                 ))}
               </div>
-              <p className={cn(NOTE, 'mt-3')}>Ce qu&apos;AutoStudio vérifie</p>
-              <ul className="mt-1.5 space-y-1.5 text-sm">
+              <p id="verifications" className={cn(NOTE, 'mt-3')}>Ce qu’AutoStudio vérifie</p>
+              <ul aria-labelledby="verifications" className="mt-1.5 space-y-1.5 text-sm">
                 {CHECKS.map(c => (
                   <li key={c} className="flex gap-2"><span className="font-bold text-as-amber" aria-hidden>✓</span>{fr(c)}</li>
                 ))}

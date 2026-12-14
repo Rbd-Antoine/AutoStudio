@@ -206,7 +206,7 @@ export default function AppLayoutClient({
                     : 'text-as-muted hover:text-as-ink hover:bg-charcoal/[0.06]',
                 )}>
                 {active && <span className="absolute left-0 top-2 bottom-2 w-[3px] rounded-r-full bg-as-action" />}
-                <item.icon className={cn('w-[17px] h-[17px] shrink-0', active ? 'text-as-amber' : 'text-as-muted/80')} strokeWidth={1.75} />
+                <item.icon className={cn('w-[17px] h-[17px] shrink-0', active ? 'text-as-amber' : 'text-as-muted')} strokeWidth={1.75} />
                 {item.label}
               </Link>
             )
@@ -242,7 +242,7 @@ export default function AppLayoutClient({
             </div>
             <button
               onClick={handleSignOut}
-              className="text-as-muted/80 hover:text-rose-500 transition-colors p-1 rounded hover:bg-rose-50"
+              className="text-as-muted hover:text-rose-500 transition-colors p-1 rounded hover:bg-rose-50"
               title="Déconnexion"
               aria-label="Déconnexion"
             >

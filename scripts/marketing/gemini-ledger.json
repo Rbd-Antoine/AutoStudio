@@ -2641,5 +2641,1213 @@
     "ok": true,
     "estEur": 0.05,
     "note": "vérification finale après la revue (npm run test:e2e avec E2E_RENDER=1, 24 tests réussis) ; plus deux lectures de photo par le modèle texte, négligeables"
+  },
+  {
+    "at": "2026-12-14T09:17:23.831Z",
+    "model": "gemini-nano-banana-2.1",
+    "size": "editor",
+    "car": "e2e/fixtures/voiture.jpg",
+    "decor": "showroom-lumiere",
+    "tag": "e2e-parcours",
+    "ok": true,
+    "estEur": 0.05,
+    "note": "vérification demandée après le démarrage local (npm run test:e2e avec E2E_RENDER=1, 24 tests réussis) ; plus deux lectures de photo par le modèle texte, négligeables"
+  },
+  {
+    "at": "2026-12-14T09:47:50.101Z",
+    "model": "gemini-nano-banana-2.1",
+    "size": "2K",
+    "car": "citadine",
+    "decor": "showroom-nuit",
+    "tag": "p",
+    "ok": true,
+    "estEur": 0.05,
+    "usage": {
+      "promptTokenCount": 2902,
+      "candidatesTokenCount": 2165,
+      "totalTokenCount": 6230,
+      "promptTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 2240
+        },
+        {
+          "modality": "TEXT",
+          "tokenCount": 662
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1680
+        }
+      ],
+      "thoughtsTokenCount": 1163,
+      "serviceTier": "standard"
+    },
+    "note": "2400x1792, 22 s"
+  },
+  {
+    "at": "2026-12-14T09:48:15.214Z",
+    "model": "gemini-nano-banana-2.1",
+    "size": "2K",
+    "car": "sportive",
+    "decor": "showroom-lumiere",
+    "tag": "p",
+    "ok": true,
+    "estEur": 0.05,
+    "usage": {
+      "promptTokenCount": 2902,
+      "candidatesTokenCount": 2508,
+      "totalTokenCount": 5627,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 662
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 2240
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1680
+        }
+      ],
+      "thoughtsTokenCount": 217,
+      "serviceTier": "standard"
+    },
+    "note": "2400x1792, 27 s"
+  },
+  {
+    "at": "2026-12-14T09:48:45.429Z",
+    "model": "gemini-nano-banana-2.1",
+    "size": "2K",
+    "car": "coupe",
+    "decor": "custom",
+    "tag": "p",
+    "ok": true,
+    "estEur": 0.05,
+    "usage": {
+      "promptTokenCount": 2902,
+      "candidatesTokenCount": 2483,
+      "totalTokenCount": 6315,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 662
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 2240
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1680
+        }
+      ],
+      "thoughtsTokenCount": 930,
+      "serviceTier": "standard"
+    },
+    "note": "2400x1792, 32 s"
+  },
+  {
+    "at": "2026-12-14T09:50:32.395Z",
+    "model": "gemini-nano-banana-2.1",
+    "size": "2K",
+    "car": "citadine",
+    "decor": "showroom-nuit",
+    "tag": "p2",
+    "ok": true,
+    "estEur": 0.05,
+    "usage": {
+      "promptTokenCount": 3105,
+      "candidatesTokenCount": 2603,
+      "totalTokenCount": 6757,
+      "promptTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 2240
+        },
+        {
+          "modality": "TEXT",
+          "tokenCount": 865
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1680
+        }
+      ],
+      "thoughtsTokenCount": 1049,
+      "serviceTier": "standard"
+    },
+    "note": "2400x1792, 27 s"
+  },
+  {
+    "at": "2026-12-14T09:51:01.736Z",
+    "model": "gemini-nano-banana-2.1",
+    "size": "2K",
+    "car": "sportive",
+    "decor": "showroom-lumiere",
+    "tag": "p2",
+    "ok": true,
+    "estEur": 0.05,
+    "usage": {
+      "promptTokenCount": 3105,
+      "candidatesTokenCount": 2140,
+      "totalTokenCount": 5369,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 865
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 2240
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1680
+        }
+      ],
+      "thoughtsTokenCount": 124,
+      "serviceTier": "standard"
+    },
+    "note": "2400x1792, 15 s"
+  },
+  {
+    "at": "2026-12-14T09:51:18.712Z",
+    "model": "gemini-nano-banana-2.1",
+    "size": "2K",
+    "car": "coupe",
+    "decor": "custom",
+    "tag": "p2",
+    "ok": true,
+    "estEur": 0.05,
+    "usage": {
+      "promptTokenCount": 3105,
+      "candidatesTokenCount": 2758,
+      "totalTokenCount": 5863,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 865
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 2240
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1680
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "note": "2400x1792, 21 s"
+  },
+  {
+    "at": "2026-12-14T09:53:05.459Z",
+    "model": "gemini-nano-banana-2.1",
+    "size": "2K",
+    "car": "citadine",
+    "decor": "showroom-nuit-piece",
+    "tag": "b",
+    "ok": true,
+    "estEur": 0.05,
+    "usage": {
+      "promptTokenCount": 2631,
+      "candidatesTokenCount": 2591,
+      "totalTokenCount": 6708,
+      "promptTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 2240
+        },
+        {
+          "modality": "TEXT",
+          "tokenCount": 391
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1680
+        }
+      ],
+      "thoughtsTokenCount": 1486,
+      "serviceTier": "standard"
+    },
+    "note": "2400x1792, 35 s"
+  },
+  {
+    "at": "2026-12-14T09:54:56.385Z",
+    "model": "gemini-nano-banana-2.1",
+    "size": "2K",
+    "car": "piece",
+    "decor": "showroom-nuit.jpg-tourne-right",
+    "tag": "t1",
+    "ok": true,
+    "estEur": 0.05,
+    "usage": {
+      "promptTokenCount": 1404,
+      "candidatesTokenCount": 2722,
+      "totalTokenCount": 5143,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 284
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1120
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1680
+        }
+      ],
+      "thoughtsTokenCount": 1017,
+      "serviceTier": "standard"
+    }
+  },
+  {
+    "at": "2026-12-14T09:56:08.770Z",
+    "model": "gemini-nano-banana-2.1",
+    "size": "2K",
+    "car": "scene",
+    "decor": "nuit-angle.png",
+    "tag": "a1",
+    "ok": true,
+    "estEur": 0.05,
+    "usage": {
+      "promptTokenCount": 271,
+      "candidatesTokenCount": 2051,
+      "totalTokenCount": 3083,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 271
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1680
+        }
+      ],
+      "thoughtsTokenCount": 761,
+      "serviceTier": "standard"
+    }
+  },
+  {
+    "at": "2026-12-14T09:57:02.852Z",
+    "model": "gemini-nano-banana-2.1",
+    "size": "2K",
+    "car": "citadine.webp",
+    "decor": "citadine-texte.png",
+    "tag": "e1",
+    "ok": true,
+    "estEur": 0.05,
+    "usage": {
+      "promptTokenCount": 1600,
+      "candidatesTokenCount": 2022,
+      "totalTokenCount": 4364,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 480
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1120
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1680
+        }
+      ],
+      "thoughtsTokenCount": 742,
+      "serviceTier": "standard"
+    }
+  },
+  {
+    "at": "2026-12-14T09:59:48.348Z",
+    "model": "gemini-nano-banana-2.1",
+    "size": "2K",
+    "car": "citadine",
+    "decor": "showroom-nuit",
+    "tag": "e",
+    "ok": true,
+    "estEur": 0.05,
+    "usage": {
+      "promptTokenCount": 1871,
+      "candidatesTokenCount": 2032,
+      "totalTokenCount": 3903,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 751
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1120
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1680
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "note": "2400x1792, 15 s"
+  },
+  {
+    "at": "2026-12-14T10:00:05.509Z",
+    "model": "gemini-nano-banana-2.1",
+    "size": "2K",
+    "car": "sportive",
+    "decor": "showroom-lumiere",
+    "tag": "e",
+    "ok": true,
+    "estEur": 0.05,
+    "usage": {
+      "promptTokenCount": 1856,
+      "candidatesTokenCount": 2178,
+      "totalTokenCount": 4034,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 736
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1120
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1680
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "note": "2400x1792, 17 s"
+  },
+  {
+    "at": "2026-12-14T10:01:07.384Z",
+    "model": "gemini-nano-banana-2.1",
+    "size": "2K",
+    "car": "sportive",
+    "decor": "showroom-lumiere",
+    "tag": "e2",
+    "ok": true,
+    "estEur": 0.05,
+    "usage": {
+      "promptTokenCount": 1934,
+      "candidatesTokenCount": 2114,
+      "totalTokenCount": 4645,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 814
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1120
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1680
+        }
+      ],
+      "thoughtsTokenCount": 597,
+      "serviceTier": "standard"
+    },
+    "note": "2400x1792, 22 s"
+  },
+  {
+    "at": "2026-12-14T10:01:31.007Z",
+    "model": "gemini-nano-banana-2.1",
+    "size": "2K",
+    "car": "citadine",
+    "decor": "showroom-lumiere",
+    "tag": "e",
+    "ok": true,
+    "estEur": 0.05,
+    "usage": {
+      "promptTokenCount": 1934,
+      "candidatesTokenCount": 2121,
+      "totalTokenCount": 4932,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 814
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1120
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1680
+        }
+      ],
+      "thoughtsTokenCount": 877,
+      "serviceTier": "standard"
+    },
+    "note": "2400x1792, 22 s"
+  },
+  {
+    "at": "2026-12-14T10:02:50.095Z",
+    "model": "gemini-nano-banana-2.1",
+    "size": "2K",
+    "car": "sportive",
+    "decor": "showroom-lumiere",
+    "tag": "e3",
+    "ok": true,
+    "estEur": 0.05,
+    "usage": {
+      "promptTokenCount": 1966,
+      "candidatesTokenCount": 2173,
+      "totalTokenCount": 4139,
+      "promptTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1120
+        },
+        {
+          "modality": "TEXT",
+          "tokenCount": 846
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1680
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "note": "2400x1792, 17 s"
+  },
+  {
+    "at": "2026-12-14T10:03:09.179Z",
+    "model": "gemini-nano-banana-2.1",
+    "size": "2K",
+    "car": "citadine",
+    "decor": "showroom-lumiere",
+    "tag": "e2",
+    "ok": true,
+    "estEur": 0.05,
+    "usage": {
+      "promptTokenCount": 1966,
+      "candidatesTokenCount": 2162,
+      "totalTokenCount": 5226,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 846
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1120
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1680
+        }
+      ],
+      "thoughtsTokenCount": 1098,
+      "serviceTier": "standard"
+    },
+    "note": "2400x1792, 22 s"
+  },
+  {
+    "at": "2026-12-14T10:04:24.337Z",
+    "model": "gemini-nano-banana-2.1",
+    "size": "2K",
+    "car": "piece",
+    "decor": "citadine-texte.png-sans-voiture",
+    "tag": "v1",
+    "ok": true,
+    "estEur": 0.05,
+    "usage": {
+      "promptTokenCount": 1258,
+      "candidatesTokenCount": 1997,
+      "totalTokenCount": 3512,
+      "promptTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1120
+        },
+        {
+          "modality": "TEXT",
+          "tokenCount": 138
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1680
+        }
+      ],
+      "thoughtsTokenCount": 257,
+      "serviceTier": "standard"
+    }
+  },
+  {
+    "at": "2026-12-14T10:04:51.434Z",
+    "model": "gemini-nano-banana-2.1",
+    "size": "2K",
+    "car": "sportive",
+    "decor": "nuit-biais",
+    "tag": "v",
+    "ok": true,
+    "estEur": 0.05,
+    "usage": {
+      "promptTokenCount": 3063,
+      "candidatesTokenCount": 2091,
+      "totalTokenCount": 5843,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 823
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 2240
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1680
+        }
+      ],
+      "thoughtsTokenCount": 689,
+      "serviceTier": "standard"
+    },
+    "note": "2400x1792, 19 s"
+  },
+  {
+    "at": "2026-12-14T10:05:36.197Z",
+    "model": "gemini-nano-banana-2.1",
+    "size": "2K",
+    "car": "scene",
+    "decor": "lumiere-avec-voiture.png",
+    "tag": "a2",
+    "ok": true,
+    "estEur": 0.05,
+    "usage": {
+      "promptTokenCount": 266,
+      "candidatesTokenCount": 2109,
+      "totalTokenCount": 3253,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 266
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1680
+        }
+      ],
+      "thoughtsTokenCount": 878,
+      "serviceTier": "standard"
+    }
+  },
+  {
+    "at": "2026-12-14T10:06:04.486Z",
+    "model": "gemini-nano-banana-2.1",
+    "size": "2K",
+    "car": "piece",
+    "decor": "lumiere-avec-voiture.png-sans-voiture",
+    "tag": "v2",
+    "ok": true,
+    "estEur": 0.05,
+    "usage": {
+      "promptTokenCount": 1258,
+      "candidatesTokenCount": 2041,
+      "totalTokenCount": 4035,
+      "promptTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1120
+        },
+        {
+          "modality": "TEXT",
+          "tokenCount": 138
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1680
+        }
+      ],
+      "thoughtsTokenCount": 736,
+      "serviceTier": "standard"
+    }
+  },
+  {
+    "at": "2026-12-14T10:11:09.094Z",
+    "model": "gemini-nano-banana-2.1",
+    "size": "2K",
+    "car": "citadine",
+    "decor": "showroom-nuit",
+    "tag": "f",
+    "ok": true,
+    "estEur": 0.05,
+    "usage": {
+      "promptTokenCount": 3063,
+      "candidatesTokenCount": 2214,
+      "totalTokenCount": 5485,
+      "promptTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 2240
+        },
+        {
+          "modality": "TEXT",
+          "tokenCount": 823
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1680
+        }
+      ],
+      "thoughtsTokenCount": 208,
+      "serviceTier": "standard"
+    },
+    "note": "2400x1792, 19 s"
+  },
+  {
+    "at": "2026-12-14T10:11:30.452Z",
+    "model": "gemini-nano-banana-2.1",
+    "size": "2K",
+    "car": "citadine",
+    "decor": "showroom-lumiere",
+    "tag": "f",
+    "ok": true,
+    "estEur": 0.05,
+    "usage": {
+      "promptTokenCount": 3063,
+      "candidatesTokenCount": 2083,
+      "totalTokenCount": 5347,
+      "promptTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 2240
+        },
+        {
+          "modality": "TEXT",
+          "tokenCount": 823
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1680
+        }
+      ],
+      "thoughtsTokenCount": 201,
+      "serviceTier": "standard"
+    },
+    "note": "2400x1792, 16 s"
+  },
+  {
+    "at": "2026-12-14T10:11:50.040Z",
+    "model": "gemini-nano-banana-2.1",
+    "size": "2K",
+    "car": "sportive",
+    "decor": "showroom-lumiere",
+    "tag": "f",
+    "ok": true,
+    "estEur": 0.05,
+    "usage": {
+      "promptTokenCount": 3063,
+      "candidatesTokenCount": 2082,
+      "totalTokenCount": 5699,
+      "promptTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 2240
+        },
+        {
+          "modality": "TEXT",
+          "tokenCount": 823
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1680
+        }
+      ],
+      "thoughtsTokenCount": 554,
+      "serviceTier": "standard"
+    },
+    "note": "2400x1792, 18 s"
+  },
+  {
+    "at": "2026-12-14T10:12:11.192Z",
+    "model": "gemini-nano-banana-2.1",
+    "size": "2K",
+    "car": "suv",
+    "decor": "showroom-nuit",
+    "tag": "f",
+    "ok": true,
+    "estEur": 0.05,
+    "usage": {
+      "promptTokenCount": 3063,
+      "candidatesTokenCount": 2604,
+      "totalTokenCount": 6454,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 823
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 2240
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1680
+        }
+      ],
+      "thoughtsTokenCount": 787,
+      "serviceTier": "standard"
+    },
+    "note": "2400x1792, 30 s"
+  },
+  {
+    "at": "2026-12-14T10:12:44.210Z",
+    "model": "gemini-nano-banana-2.1",
+    "size": "2K",
+    "car": "suv",
+    "decor": "showroom-lumiere",
+    "tag": "f",
+    "ok": true,
+    "estEur": 0.05,
+    "usage": {
+      "promptTokenCount": 3063,
+      "candidatesTokenCount": 2133,
+      "totalTokenCount": 5735,
+      "promptTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 2240
+        },
+        {
+          "modality": "TEXT",
+          "tokenCount": 823
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1680
+        }
+      ],
+      "thoughtsTokenCount": 539,
+      "serviceTier": "standard"
+    },
+    "note": "2400x1792, 17 s"
+  },
+  {
+    "at": "2026-12-14T10:13:04.411Z",
+    "model": "gemini-nano-banana-2.1",
+    "size": "2K",
+    "car": "coupe",
+    "decor": "showroom-nuit",
+    "tag": "f",
+    "ok": true,
+    "estEur": 0.05,
+    "usage": {
+      "promptTokenCount": 3063,
+      "candidatesTokenCount": 2516,
+      "totalTokenCount": 6606,
+      "promptTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 2240
+        },
+        {
+          "modality": "TEXT",
+          "tokenCount": 823
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1680
+        }
+      ],
+      "thoughtsTokenCount": 1027,
+      "serviceTier": "standard"
+    },
+    "note": "2400x1792, 29 s"
+  },
+  {
+    "at": "2026-12-14T10:13:36.345Z",
+    "model": "gemini-nano-banana-2.1",
+    "size": "2K",
+    "car": "coupe",
+    "decor": "showroom-lumiere",
+    "tag": "f",
+    "ok": true,
+    "estEur": 0.05,
+    "usage": {
+      "promptTokenCount": 3063,
+      "candidatesTokenCount": 2076,
+      "totalTokenCount": 5832,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 823
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 2240
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1680
+        }
+      ],
+      "thoughtsTokenCount": 693,
+      "serviceTier": "standard"
+    },
+    "note": "2400x1792, 18 s"
+  },
+  {
+    "at": "2026-12-14T10:13:57.503Z",
+    "model": "gemini-nano-banana-2.1",
+    "size": "2K",
+    "car": "berline",
+    "decor": "showroom-nuit",
+    "tag": "f",
+    "ok": true,
+    "estEur": 0.05,
+    "usage": {
+      "promptTokenCount": 3063,
+      "candidatesTokenCount": 2126,
+      "totalTokenCount": 5495,
+      "promptTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 2240
+        },
+        {
+          "modality": "TEXT",
+          "tokenCount": 823
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1680
+        }
+      ],
+      "thoughtsTokenCount": 306,
+      "serviceTier": "standard"
+    },
+    "note": "2400x1792, 17 s"
+  },
+  {
+    "at": "2026-12-14T10:14:17.885Z",
+    "model": "gemini-nano-banana-2.1",
+    "size": "2K",
+    "car": "berline",
+    "decor": "showroom-lumiere",
+    "tag": "f",
+    "ok": true,
+    "estEur": 0.05,
+    "usage": {
+      "promptTokenCount": 3063,
+      "candidatesTokenCount": 2069,
+      "totalTokenCount": 5438,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 823
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 2240
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1680
+        }
+      ],
+      "thoughtsTokenCount": 306,
+      "serviceTier": "standard"
+    },
+    "note": "2400x1792, 15 s"
+  },
+  {
+    "at": "2026-12-14T10:17:02.786Z",
+    "model": "gemini-nano-banana-2.1",
+    "size": "2K",
+    "car": "suv",
+    "decor": "showroom-nuit",
+    "tag": "f2",
+    "ok": true,
+    "estEur": 0.05,
+    "usage": {
+      "promptTokenCount": 3063,
+      "candidatesTokenCount": 2195,
+      "totalTokenCount": 5258,
+      "promptTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 2240
+        },
+        {
+          "modality": "TEXT",
+          "tokenCount": 823
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1680
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "note": "2400x1792, 14 s"
+  },
+  {
+    "at": "2026-12-14T10:17:19.256Z",
+    "model": "gemini-nano-banana-2.1",
+    "size": "2K",
+    "car": "suv",
+    "decor": "showroom-lumiere",
+    "tag": "f2",
+    "ok": true,
+    "estEur": 0.05,
+    "usage": {
+      "promptTokenCount": 3063,
+      "candidatesTokenCount": 2069,
+      "totalTokenCount": 5476,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 823
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 2240
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1680
+        }
+      ],
+      "thoughtsTokenCount": 344,
+      "serviceTier": "standard"
+    },
+    "note": "2400x1792, 16 s"
+  },
+  {
+    "at": "2026-12-14T10:17:37.429Z",
+    "model": "gemini-nano-banana-2.1",
+    "size": "2K",
+    "car": "sportive",
+    "decor": "showroom-nuit",
+    "tag": "f2",
+    "ok": true,
+    "estEur": 0.05,
+    "usage": {
+      "promptTokenCount": 3063,
+      "candidatesTokenCount": 2191,
+      "totalTokenCount": 5254,
+      "promptTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 2240
+        },
+        {
+          "modality": "TEXT",
+          "tokenCount": 823
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1680
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "note": "2400x1792, 15 s"
+  },
+  {
+    "at": "2026-12-14T10:19:09.165Z",
+    "model": "gemini-nano-banana-2.1",
+    "size": "2K",
+    "car": "scene",
+    "decor": "garage-avec-voiture.png",
+    "tag": "g1",
+    "ok": true,
+    "estEur": 0.05,
+    "usage": {
+      "promptTokenCount": 273,
+      "candidatesTokenCount": 2136,
+      "totalTokenCount": 3816,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 273
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1680
+        }
+      ],
+      "thoughtsTokenCount": 1407,
+      "serviceTier": "standard"
+    }
+  },
+  {
+    "at": "2026-12-14T10:19:53.731Z",
+    "model": "gemini-nano-banana-2.1",
+    "size": "2K",
+    "car": "piece",
+    "decor": "garage-avec-voiture.png-sans-voiture",
+    "tag": "g2",
+    "ok": true,
+    "estEur": 0.05,
+    "usage": {
+      "promptTokenCount": 1258,
+      "candidatesTokenCount": 2036,
+      "totalTokenCount": 3512,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 138
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1120
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1680
+        }
+      ],
+      "thoughtsTokenCount": 218,
+      "serviceTier": "standard"
+    }
+  },
+  {
+    "at": "2026-12-14T10:20:14.867Z",
+    "model": "gemini-nano-banana-2.1",
+    "size": "2K",
+    "car": "coupe",
+    "decor": "custom",
+    "tag": "f",
+    "ok": true,
+    "estEur": 0.05,
+    "usage": {
+      "promptTokenCount": 3063,
+      "candidatesTokenCount": 2833,
+      "totalTokenCount": 5896,
+      "promptTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 2240
+        },
+        {
+          "modality": "TEXT",
+          "tokenCount": 823
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1680
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "note": "2400x1792, 25 s"
+  },
+  {
+    "at": "2026-12-14T10:21:53.085Z",
+    "model": "gemini-nano-banana-2.1",
+    "size": "2K",
+    "car": "citadine__showroom-lumiere__gemini-nano-banana-2.1__f",
+    "decor": "retouche",
+    "tag": "r",
+    "ok": true,
+    "estEur": 0.05,
+    "usage": {
+      "promptTokenCount": 1340,
+      "candidatesTokenCount": 2221,
+      "totalTokenCount": 3889,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 220
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1120
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1680
+        }
+      ],
+      "thoughtsTokenCount": 328,
+      "serviceTier": "standard"
+    },
+    "note": "2400x1792, 18 s"
   }
 ]

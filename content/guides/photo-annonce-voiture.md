@@ -10,7 +10,7 @@ date: 2026-12-16
 temps_lecture: 6
 auteur: Antoine R.
 image: /guides/images/photo-annonce-voiture.webp
-image_alt: "Coupé GT gris dans un showroom vitré baigné de lumière du jour"
+image_alt: "Compacte rouge garée le long de la vitrine d’un showroom baigné de lumière du jour"
 image_legende: "Un rendu AutoStudio dans le décor showroom lumière (photo de départ : un exemple généré, prise comme un garagiste le ferait sur son parc)."
 ---
 

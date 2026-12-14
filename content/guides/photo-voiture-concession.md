@@ -10,7 +10,7 @@ date: 2026-12-11
 temps_lecture: 7
 auteur: Antoine R.
 image: /guides/images/photo-voiture-concession.webp
-image_alt: "Grand SUV noir dans un showroom vitré, sol de pierre clair"
+image_alt: "Citadine grise garée le long de la vitrine d’un showroom, sol de pierre clair"
 image_legende: "Un rendu AutoStudio dans le décor showroom lumière (photo de départ : un exemple généré, prise comme un garagiste le ferait sur son parc)."
 ---
 

@@ -44,9 +44,10 @@ DECORS = ["showroom-nuit", "studio-noir", "showroom-lumiere", "studio-blanc"]
 CARS = ["coupe", "suv", "berline", "sportive", "citadine"]
 W, H = 2000, 1500
 # Draws tried in order: a second draw ("q") replaces a first one that moved the car.
-# Since 2026-12-14 only renders of the corrected prompt (a showroom sent as its written room, the
-# car parked square in it): first draw "e", redraws "e2", "e3". The former tags are out.
-TAGS = ["e", "e2", "e3"]
+# Since 2026-12-14 only renders of the corrected product (a showroom sent at the car's angle,
+# background-reference.server.ts): first draw "f", redraws "f2", "f3". Studio renders are kept from
+# the 2026-11-24 draws ("n", "o", "t"): a seamless studio has no wall to align with.
+TAGS = ["f", "f2", "f3", "n", "o", "t"]
 # Draws seen by eye and refused although aligned: the car changed. Never shown.
 REJECTED: dict[str, str] = {}
 

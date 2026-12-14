@@ -23,10 +23,10 @@ export const SHOWCASE_CARS = [
 
 export type CarId = (typeof SHOWCASE_CARS)[number]['id']
 
-// Combinations whose render was refused (the model reframed the car or added a badge): not
-// offered rather than shown wrong. None since 2026-12-13: the coupé, whose studio noir render was
-// refused, left the gallery when the city car joined it (its pictures still serve other pages).
-const MISSING: Partial<Record<CarId, DecorSlug[]>> = {}
+// Combinations whose render was refused (the model turned the car or added a badge): not offered
+// rather than shown wrong. The SUV in the daylight showroom was turned by 4° on both draws of
+// 2026-12-14 (the coupé, out of the gallery since 2026-12-13, lost that one too).
+const MISSING: Partial<Record<CarId, DecorSlug[]>> = { suv: ['showroom-lumiere'] }
 
 export function decorsFor(car: CarId): DecorSlug[] {
   return DECORS.map(d => d.slug).filter(d => !MISSING[car]?.includes(d))

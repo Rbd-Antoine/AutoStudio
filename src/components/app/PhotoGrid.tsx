@@ -22,9 +22,9 @@ interface Photo {
 }
 
 const STATUS_CLS: Record<string, string> = {
-  ENHANCED:   'bg-accent-500 text-white border-accent-500',
-  PROCESSING: 'bg-accent-500 text-white border-accent-500',
-  QUEUED:     'bg-white/90 text-charcoal border-white/90',
+  ENHANCED:   'bg-as-action text-as-ink border-accent-500',
+  PROCESSING: 'bg-as-action text-as-ink border-accent-500',
+  QUEUED:     'bg-white/90 text-as-ink border-white/90',
   FAILED:     'bg-rose-500 text-white border-rose-500',
   UPLOADED:   'bg-charcoal-900/60 text-white border-white/15',
   EXPIRED:    'bg-charcoal-900/60 text-white border-white/15',
@@ -143,16 +143,16 @@ export default function PhotoGrid({ photos }: { photos: Photo[] }) {
   if (photos.length === 0) {
     return (
       <div className="px-6 lg:px-10 py-20 flex flex-col items-center justify-center text-center max-w-sm mx-auto">
-        <div className="w-16 h-16 rounded-2xl bg-accent-50 border border-accent-100 flex items-center justify-center mb-5">
-          <ImageIcon className="w-7 h-7 text-accent-500" strokeWidth={1.5} />
+        <div className="w-16 h-16 rounded-2xl bg-as-cream border border-as-line flex items-center justify-center mb-5">
+          <ImageIcon className="w-7 h-7 text-as-amber" strokeWidth={1.5} />
         </div>
-        <h2 className="font-display font-semibold text-lg text-charcoal mb-2">Aucun rendu encore</h2>
-        <p className="text-charcoal/50 text-sm mb-6">
+        <h2 className="font-display font-semibold text-lg text-as-ink mb-2">Aucun rendu encore</h2>
+        <p className="text-as-muted text-sm mb-6">
           Téléchargez une photo de votre véhicule et AutoStudio génère un rendu photoréaliste en 60 secondes.
         </p>
         <Link
           href="/app/editor"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-accent-500 hover:bg-accent-600 text-white font-semibold text-sm transition-all shadow-sm shadow-accent-500/20"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-as-action hover:bg-as-action-hover text-as-ink font-semibold text-sm transition-all shadow-sm shadow-accent-500/20"
         >
           Générer mon premier rendu <ArrowRight className="w-4 h-4" />
         </Link>
@@ -169,29 +169,29 @@ export default function PhotoGrid({ photos }: { photos: Photo[] }) {
             {!selecting ? (
               <button
                 onClick={() => setSelecting(true)}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-accent-200 bg-white px-3 py-1.5 font-medium text-charcoal/80 hover:border-accent-300"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-as-line bg-white px-3 py-1.5 font-medium text-as-muted hover:border-accent-300"
               >
                 <Download className="w-3.5 h-3.5" strokeWidth={2} /> Télécharger plusieurs rendus
               </button>
             ) : (
               <>
-                <span className="text-charcoal/60">{selected.size} sélectionné{selected.size > 1 ? 's' : ''}</span>
+                <span className="text-as-muted">{selected.size} sélectionné{selected.size > 1 ? 's' : ''}</span>
                 <button
                   onClick={() => setSelected(new Set(downloadable.map(p => p.id)))}
-                  className="rounded-lg px-2 py-1.5 font-medium text-accent-600 hover:text-accent-700"
+                  className="rounded-lg px-2 py-1.5 font-medium text-as-amber hover:text-as-ink"
                 >
                   Tout sélectionner
                 </button>
                 <button
                   onClick={downloadSelection}
                   disabled={selected.size === 0 || !!zipProgress}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-accent-500 px-3 py-1.5 font-semibold text-white hover:bg-accent-600 disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-as-action px-3 py-1.5 font-semibold text-as-ink hover:bg-as-action-hover disabled:opacity-50"
                 >
                   {zipProgress
                     ? <><Loader2 className="w-3.5 h-3.5 animate-spin" /> {zipProgress.done}/{zipProgress.total}</>
                     : <><Download className="w-3.5 h-3.5" strokeWidth={2} /> Télécharger (zip)</>}
                 </button>
-                <button onClick={stopSelecting} disabled={!!zipProgress} className="rounded-lg px-2 py-1.5 text-charcoal/50 hover:text-charcoal/80">
+                <button onClick={stopSelecting} disabled={!!zipProgress} className="rounded-lg px-2 py-1.5 text-as-muted hover:text-as-ink">
                   Annuler
                 </button>
               </>
@@ -210,7 +210,7 @@ export default function PhotoGrid({ photos }: { photos: Photo[] }) {
               onClick={() => (selecting ? selectable && toggleSelected(p.id) : setPreviewIdx(idx))}
               aria-pressed={selecting ? isSelected : undefined}
               className={cn(
-                'group relative aspect-[4/3] rounded-xl overflow-hidden bg-white border border-accent-100 ring-2 hover:border-accent-300 shadow-sm hover:shadow-md hover:shadow-accent-500/10 transition-all text-left',
+                'group relative aspect-[4/3] rounded-xl overflow-hidden bg-white border border-as-line ring-2 hover:border-accent-300 shadow-sm hover:shadow-md hover:shadow-accent-500/10 transition-all text-left',
                 isSelected ? 'ring-accent-500' : 'ring-transparent hover:ring-accent-300',
                 selecting && !selectable && 'opacity-40 cursor-not-allowed',
               )}
@@ -218,8 +218,8 @@ export default function PhotoGrid({ photos }: { photos: Photo[] }) {
               {selectable && (
                 <span className="absolute z-10 bottom-2 right-2 rounded-full bg-white/90 p-0.5 shadow">
                   {isSelected
-                    ? <CheckCircle2 className="w-5 h-5 text-accent-600" strokeWidth={2.25} />
-                    : <Circle className="w-5 h-5 text-charcoal/40" strokeWidth={2} />}
+                    ? <CheckCircle2 className="w-5 h-5 text-as-amber" strokeWidth={2.25} />
+                    : <Circle className="w-5 h-5 text-as-muted" strokeWidth={2} />}
                 </span>
               )}
               {p.thumbnailUrl ? (
@@ -242,7 +242,7 @@ export default function PhotoGrid({ photos }: { photos: Photo[] }) {
                   />
                 )
               ) : (
-                <div className="absolute inset-0 bg-accent-50 flex items-center justify-center">
+                <div className="absolute inset-0 bg-as-cream flex items-center justify-center">
                   <ImageIcon className="w-8 h-8 text-accent-300" strokeWidth={1.5} />
                 </div>
               )}
@@ -273,9 +273,9 @@ export default function PhotoGrid({ photos }: { photos: Photo[] }) {
 
               <div className="absolute bottom-0 left-0 right-0 p-3">
                 {p.vehicleName && (
-                  <div className="text-[13px] font-medium text-charcoal truncate">{p.vehicleName}</div>
+                  <div className="text-[13px] font-medium text-as-ink truncate">{p.vehicleName}</div>
                 )}
-                <div className="text-[11px] text-charcoal/50 mt-0.5 flex items-center gap-1.5">
+                <div className="text-[11px] text-as-muted mt-0.5 flex items-center gap-1.5">
                   <span>{p.styleUsed ?? 'Personnalisé'}</span>
                   <span>·</span>
                   <span suppressHydrationWarning>{timeAgo(p.createdAt)}</span>
@@ -300,9 +300,9 @@ export default function PhotoGrid({ photos }: { photos: Photo[] }) {
             <div className="flex items-center justify-between mb-3">
               <div className="min-w-0">
                 {preview.vehicleName && (
-                  <div className="text-sm font-medium text-charcoal truncate">{preview.vehicleName}</div>
+                  <div className="text-sm font-medium text-as-ink truncate">{preview.vehicleName}</div>
                 )}
-                <div className="text-[12px] text-charcoal/50 flex items-center gap-1.5">
+                <div className="text-[12px] text-as-muted flex items-center gap-1.5">
                   <span>{preview.styleUsed ?? 'Personnalisé'}</span>
                   <span>·</span>
                   <span suppressHydrationWarning>{timeAgo(preview.createdAt)}</span>
@@ -314,7 +314,7 @@ export default function PhotoGrid({ photos }: { photos: Photo[] }) {
                 {preview.status === 'ENHANCED' && !preview.isRetouch && (
                   <button
                     onClick={() => setShowMarketingKit(true)}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-white/[0.12] hover:bg-white/[0.06] text-charcoal font-semibold text-sm transition-all"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-white/[0.12] hover:bg-white/[0.06] text-as-ink font-semibold text-sm transition-all"
                   >
                     <Clapperboard className="w-4 h-4" strokeWidth={2} /> Kit marketing
                   </button>
@@ -324,14 +324,14 @@ export default function PhotoGrid({ photos }: { photos: Photo[] }) {
                     href={preview.fullUrl}
                     download={`autostudio-${preview.vehicleName ?? preview.id}.${preview.isVideo ? 'mp4' : 'png'}`}
                     onClick={() => markDownloaded(preview.id)}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-accent-500 hover:bg-accent-600 text-white font-semibold text-sm transition-all"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-as-action hover:bg-as-action-hover text-as-ink font-semibold text-sm transition-all"
                   >
                     <Download className="w-4 h-4" strokeWidth={2} /> Télécharger
                   </a>
                 )}
                 <button
                   onClick={close}
-                  className="w-9 h-9 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.08] flex items-center justify-center text-charcoal/70 hover:text-charcoal transition-colors"
+                  className="w-9 h-9 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.08] flex items-center justify-center text-as-muted hover:text-as-ink transition-colors"
                   aria-label="Fermer"
                 >
                   <X className="w-4 h-4" strokeWidth={2} />
@@ -349,7 +349,7 @@ export default function PhotoGrid({ photos }: { photos: Photo[] }) {
                   'absolute left-1 sm:left-0 sm:-translate-x-1/2 z-10 w-9 h-9 sm:w-11 sm:h-11 rounded-full flex items-center justify-center transition-all',
                   'bg-charcoal-800/90 border border-white/[0.12] backdrop-blur',
                   hasPrev
-                    ? 'text-charcoal hover:bg-white/[0.12] hover:border-white/[0.25] cursor-pointer'
+                    ? 'text-as-ink hover:bg-white/[0.12] hover:border-white/[0.25] cursor-pointer'
                     : 'text-charcoal/20 cursor-not-allowed'
                 )}
                 aria-label="Rendu précédent"
@@ -382,7 +382,7 @@ export default function PhotoGrid({ photos }: { photos: Photo[] }) {
                   <div className="h-64 flex flex-col items-center justify-center gap-2 py-16">
                     <ImageIcon className="w-10 h-10 text-charcoal/20" strokeWidth={1.5} />
                     {preview.status === 'EXPIRED' && (
-                      <p className="text-xs text-charcoal/40 max-w-[220px] text-center leading-relaxed">
+                      <p className="text-xs text-as-muted max-w-[220px] text-center leading-relaxed">
                         Ce rendu n&apos;a pas été téléchargé dans les 30 jours et a été supprimé.
                       </p>
                     )}
@@ -398,7 +398,7 @@ export default function PhotoGrid({ photos }: { photos: Photo[] }) {
                   'absolute right-1 sm:right-0 sm:translate-x-1/2 z-10 w-9 h-9 sm:w-11 sm:h-11 rounded-full flex items-center justify-center transition-all',
                   'bg-charcoal-800/90 border border-white/[0.12] backdrop-blur',
                   hasNext
-                    ? 'text-charcoal hover:bg-white/[0.12] hover:border-white/[0.25] cursor-pointer'
+                    ? 'text-as-ink hover:bg-white/[0.12] hover:border-white/[0.25] cursor-pointer'
                     : 'text-charcoal/20 cursor-not-allowed'
                 )}
                 aria-label="Rendu suivant"

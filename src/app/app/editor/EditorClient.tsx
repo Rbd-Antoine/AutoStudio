@@ -471,12 +471,12 @@ export default function EditorClient() {
   const canRetouch  = !!selected && retouchStatus !== 'loading'
 
   return (
-    <div className="min-h-screen bg-offwhite text-charcoal">
+    <div className="min-h-screen bg-as-cream text-as-ink">
       {/* Topbar */}
       {/* Phone: the header scrolls away (max-lg:static) to leave room for the photo, the
           backgrounds and the sticky Generate button above the tab bar. */}
-      <header className="max-lg:static sticky top-0 z-10 flex items-center justify-between h-16 px-3 sm:px-5 border-b border-accent-100 bg-white/95 backdrop-blur-xl">
-        <Link href="/app" className="flex items-center gap-2 text-charcoal/45 hover:text-charcoal text-sm transition-colors shrink-0">
+      <header className="max-lg:static sticky top-0 z-10 flex items-center justify-between h-16 px-3 sm:px-5 border-b border-as-line bg-white/95 backdrop-blur-xl">
+        <Link href="/app" className="flex items-center gap-2 text-as-muted hover:text-as-ink text-sm transition-colors shrink-0">
           <ArrowLeft className="w-4 h-4" />
           <span className="hidden sm:inline">Tableau de bord</span>
         </Link>
@@ -493,7 +493,7 @@ export default function EditorClient() {
             'shrink-0 flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg border text-xs sm:text-sm font-semibold transition-colors',
             credits === 0
               ? 'bg-rose-50 border-rose-200 text-rose-700 hover:bg-rose-100 animate-pulse'
-              : 'bg-accent-50 border-accent-200 text-accent-700 hover:bg-accent-100',
+              : 'bg-as-cream border-as-line text-as-amber hover:bg-accent-100',
           )}
         >
           {credits === null ? '…' : credits === 0 ? "S'abonner" : `${credits.toLocaleString('fr-FR')} crédit${credits === 1 ? '' : 's'}`}
@@ -514,11 +514,11 @@ export default function EditorClient() {
               <div className="flex items-center gap-1.5 sm:gap-2">
                 <span className={cn(
                   'w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-bold shrink-0 transition-colors',
-                  step.done ? 'bg-accent-500 text-white' : 'bg-accent-100 text-accent-500 border border-accent-200',
+                  step.done ? 'bg-as-action text-as-ink' : 'bg-accent-100 text-as-amber border border-as-line',
                 )}>
                   {step.done ? <Check className="w-3.5 h-3.5" strokeWidth={2.5} /> : step.n}
                 </span>
-                <span className={cn('text-xs font-medium transition-colors', step.done ? 'text-charcoal/70' : 'text-charcoal/40')}>
+                <span className={cn('text-xs font-medium transition-colors', step.done ? 'text-as-muted' : 'text-as-muted')}>
                   {step.label}
                 </span>
               </div>
@@ -542,8 +542,8 @@ export default function EditorClient() {
               isDragging
                 ? 'border-accent-500 bg-accent-100 scale-[1.01]'
                 : files.length > 0
-                  ? 'border-accent-200'
-                  : 'border-accent-200 bg-accent-50/40 hover:border-accent-400 hover:bg-accent-50 cursor-pointer',
+                  ? 'border-as-line'
+                  : 'border-as-line bg-accent-50/40 hover:border-accent-400 hover:bg-as-cream cursor-pointer',
             )}
             onDrop={onDrop}
             onDragOver={e => e.preventDefault()}
@@ -553,17 +553,17 @@ export default function EditorClient() {
           >
             {files.length === 0 ? (
               <div className="flex flex-col items-center justify-center gap-4 py-20 px-8">
-                <div className="w-16 h-16 rounded-2xl bg-accent-100 border border-accent-200 flex items-center justify-center">
-                  <Upload className="w-7 h-7 text-accent-400" />
+                <div className="w-16 h-16 rounded-2xl bg-accent-100 border border-as-line flex items-center justify-center">
+                  <Upload className="w-7 h-7 text-as-amber" />
                 </div>
                 <div className="text-center">
-                  <p className="font-semibold text-charcoal/55 mb-1">
+                  <p className="font-semibold text-as-muted mb-1">
                     {isDragging ? 'Lâchez vos photos ici' : 'Déposez vos photos de véhicule'}
                   </p>
-                  <p className="text-sm text-charcoal/35">Jusqu&apos;à {MAX_PHOTOS} photos · JPG, PNG, HEIC · jusqu&apos;à {MAX_PHOTO_MB} Mo chacune</p>
+                  <p className="text-sm text-as-muted/80">Jusqu&apos;à {MAX_PHOTOS} photos · JPG, PNG, HEIC · jusqu&apos;à {MAX_PHOTO_MB} Mo chacune</p>
                 </div>
                 <button
-                  className="px-5 py-2.5 rounded-xl bg-white border border-accent-200 text-sm font-medium text-charcoal/55 hover:text-charcoal hover:border-accent-400 transition-all"
+                  className="px-5 py-2.5 rounded-xl bg-white border border-as-line text-sm font-medium text-as-muted hover:text-as-ink hover:border-accent-400 transition-all"
                   onClick={e => { e.stopPropagation(); fileInputRef.current?.click() }}
                 >
                   Choisir des fichiers
@@ -572,7 +572,7 @@ export default function EditorClient() {
             ) : (
               <div className="p-4 grid grid-cols-3 sm:grid-cols-5 gap-2">
                 {previews.map((src, i) => (
-                  <div key={src} className="relative aspect-square rounded-xl overflow-hidden border border-accent-200 bg-white">
+                  <div key={src} className="relative aspect-square rounded-xl overflow-hidden border border-as-line bg-white">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={src} alt={`Photo ${i + 1}`} className="w-full h-full object-cover" />
                     <button
@@ -587,7 +587,7 @@ export default function EditorClient() {
                 {files.length < MAX_PHOTOS && (
                   <button
                     onClick={e => { e.stopPropagation(); fileInputRef.current?.click() }}
-                    className="aspect-square rounded-xl border-2 border-dashed border-accent-200 hover:border-accent-400 hover:bg-accent-50 flex flex-col items-center justify-center gap-1 text-accent-400 hover:text-accent-500 transition-all"
+                    className="aspect-square rounded-xl border-2 border-dashed border-as-line hover:border-accent-400 hover:bg-as-cream flex flex-col items-center justify-center gap-1 text-as-amber hover:text-as-ink transition-all"
                   >
                     <Plus className="w-5 h-5" />
                     <span className="text-[11px] font-medium">Ajouter</span>
@@ -621,15 +621,15 @@ export default function EditorClient() {
 
           {/* Result */}
           {selected && (
-            <div className="order-2 lg:order-none rounded-3xl border border-accent-200 bg-white overflow-hidden shadow-sm">
-              <div className="flex items-center justify-between px-5 py-3.5 border-b border-accent-100">
+            <div className="order-2 lg:order-none rounded-3xl border border-as-line bg-white overflow-hidden shadow-sm">
+              <div className="flex items-center justify-between px-5 py-3.5 border-b border-as-line">
                 <div className="flex items-center gap-2">
-                  <Sparkles className="w-4 h-4 text-accent-500" />
-                  <span className="font-semibold text-sm text-accent-700">
+                  <Sparkles className="w-4 h-4 text-as-amber" />
+                  <span className="font-semibold text-sm text-as-amber">
                     {selected.kind === 'retouch' ? 'Retouche appliquée' : 'Rendu généré'}
                   </span>
                   {selected.processingMs && (
-                    <span className="text-xs text-charcoal/30 ml-1">
+                    <span className="text-xs text-as-muted/80 ml-1">
                       {(selected.processingMs / 1000).toFixed(1)}s
                     </span>
                   )}
@@ -642,7 +642,7 @@ export default function EditorClient() {
                         localStorage.setItem('autostudio-marketing-kit-seen', '1')
                         setMarketingKitSeen(true)
                       }}
-                      className="relative flex items-center gap-1.5 px-4 py-2 rounded-xl border border-accent-200 text-accent-700 hover:bg-accent-50 text-xs font-semibold transition-all"
+                      className="relative flex items-center gap-1.5 px-4 py-2 rounded-xl border border-as-line text-as-amber hover:bg-as-cream text-xs font-semibold transition-all"
                     >
                       {/* Fades away for good once clicked once — a badge that never goes away
                           stops meaning "new" and just becomes decoration nobody trusts. */}
@@ -655,7 +655,7 @@ export default function EditorClient() {
                   )}
                   <button
                     onClick={handleDownload}
-                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-accent-500 hover:bg-accent-600 text-white text-xs font-semibold transition-all"
+                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-as-action hover:bg-as-action-hover text-as-ink text-xs font-semibold transition-all"
                   >
                     <Download className="w-3.5 h-3.5" />
                     Télécharger
@@ -664,7 +664,7 @@ export default function EditorClient() {
               </div>
 
               {/* Quick actions — horizontal scroll strip on mobile, vertical rail from sm+ */}
-              <div className="flex sm:hidden gap-2 overflow-x-auto px-3 py-2.5 border-b border-accent-100">
+              <div className="flex sm:hidden gap-2 overflow-x-auto px-3 py-2.5 border-b border-as-line">
                 {[
                   { label: 'Fond',      icon: Palette,    onClick: () => focusAndScroll(styleSectionRef),        disabled: false },
                   { label: 'Prompt',    icon: PenLine,    onClick: () => focusAndScroll(characteristicsRef),     disabled: false },
@@ -678,8 +678,8 @@ export default function EditorClient() {
                     className={cn(
                       'flex items-center gap-1.5 px-3 py-2 rounded-xl text-[13px] font-medium whitespace-nowrap shrink-0 border transition-colors',
                       action.disabled
-                        ? 'text-charcoal/20 border-accent-100 cursor-not-allowed'
-                        : 'text-charcoal/60 border-accent-200 hover:text-accent-700 hover:bg-accent-50',
+                        ? 'text-charcoal/20 border-as-line cursor-not-allowed'
+                        : 'text-as-muted border-as-line hover:text-as-amber hover:bg-as-cream',
                     )}
                   >
                     <action.icon className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} />
@@ -690,7 +690,7 @@ export default function EditorClient() {
 
               <div className="flex">
                 {/* Quick actions rail (desktop) */}
-                <div className="hidden sm:flex flex-col shrink-0 w-36 border-r border-accent-100 py-2">
+                <div className="hidden sm:flex flex-col shrink-0 w-36 border-r border-as-line py-2">
                   {[
                     { label: 'Changer le fond',    icon: Palette,    onClick: () => focusAndScroll(styleSectionRef),        disabled: false },
                     { label: 'Modifier le prompt', icon: PenLine,   onClick: () => focusAndScroll(characteristicsRef),     disabled: false },
@@ -702,8 +702,8 @@ export default function EditorClient() {
                       onClick={action.onClick}
                       disabled={action.disabled}
                       className={cn(
-                        'flex items-center gap-2 px-4 py-3 text-left text-[13px] font-medium border-b border-accent-50 last:border-b-0 transition-colors',
-                        action.disabled ? 'text-charcoal/20 cursor-not-allowed' : 'text-charcoal/60 hover:text-accent-700 hover:bg-accent-50',
+                        'flex items-center gap-2 px-4 py-3 text-left text-[13px] font-medium border-b border-as-line last:border-b-0 transition-colors',
+                        action.disabled ? 'text-charcoal/20 cursor-not-allowed' : 'text-as-muted hover:text-as-amber hover:bg-as-cream',
                       )}
                     >
                       <action.icon className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} />
@@ -714,7 +714,7 @@ export default function EditorClient() {
 
                 {/* Main result + version thumbnails */}
                 <div className="flex-1 flex flex-col sm:flex-row min-w-0">
-                  <div className="flex-1 min-w-0 bg-offwhite flex items-center justify-center">
+                  <div className="flex-1 min-w-0 bg-as-cream flex items-center justify-center">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       key={selected.id}
@@ -726,14 +726,14 @@ export default function EditorClient() {
                   </div>
 
                   {versions.length > 1 && (
-                    <div className="w-full sm:w-24 shrink-0 border-t sm:border-t-0 sm:border-l border-accent-100 overflow-x-auto sm:overflow-x-visible sm:overflow-y-auto py-2 sm:py-3 px-2 flex flex-row sm:flex-col gap-2" style={{ maxHeight: 520 }}>
+                    <div className="w-full sm:w-24 shrink-0 border-t sm:border-t-0 sm:border-l border-as-line overflow-x-auto sm:overflow-x-visible sm:overflow-y-auto py-2 sm:py-3 px-2 flex flex-row sm:flex-col gap-2" style={{ maxHeight: 520 }}>
                       {versions.map((v, i) => (
                         <button
                           key={v.id}
                           onClick={() => setSelectedIdx(i)}
                           className={cn(
                             'w-20 sm:w-auto shrink-0 rounded-xl overflow-hidden border-2 transition-all text-left',
-                            i === selectedIdx ? 'border-accent-500 ring-2 ring-accent-200' : 'border-transparent hover:border-accent-200',
+                            i === selectedIdx ? 'border-accent-500 ring-2 ring-accent-200' : 'border-transparent hover:border-as-line',
                           )}
                         >
                           {v.url.startsWith('data:') ? (
@@ -746,7 +746,7 @@ export default function EditorClient() {
                               <Image src={v.url} alt="" fill sizes="96px" className="object-cover" />
                             </div>
                           )}
-                          <p className="text-[10px] text-center text-charcoal/45 py-1 truncate px-1">Version {i + 1}</p>
+                          <p className="text-[10px] text-center text-as-muted py-1 truncate px-1">Version {i + 1}</p>
                         </button>
                       ))}
                     </div>
@@ -755,8 +755,8 @@ export default function EditorClient() {
               </div>
 
               {/* Retouch bar */}
-              <div className="border-t border-accent-100 px-4 pt-3 pb-0 flex items-center justify-between">
-                <span className="text-[11px] text-charcoal/35">
+              <div className="border-t border-as-line px-4 pt-3 pb-0 flex items-center justify-between">
+                <span className="text-[11px] text-as-muted/80">
                   Retouche — Coûte {featureCosts.imageRetouch ?? 1} crédit{(featureCosts.imageRetouch ?? 1) === 1 ? '' : 's'}
                 </span>
               </div>
@@ -768,7 +768,7 @@ export default function EditorClient() {
                   onChange={e => setRetouchText(e.target.value)}
                   onKeyDown={e => { if (e.key === 'Enter' && canRetouch && retouchText.trim()) handleRetouch() }}
                   placeholder="Ex : atténuer les reflets sur le pare-brise, éclaircir légèrement la carrosserie…"
-                  className="flex-1 min-w-0 bg-white border border-accent-200 rounded-xl px-4 py-2.5 text-sm text-charcoal placeholder:text-charcoal/30 focus:outline-none focus:border-accent-400 focus:ring-2 focus:ring-accent-100 transition-all"
+                  className="flex-1 min-w-0 bg-white border border-as-line rounded-xl px-4 py-2.5 text-sm text-as-ink placeholder:text-as-muted/80 focus:outline-none focus:border-accent-400 focus:ring-2 focus:ring-accent-100 transition-all"
                 />
                 <button
                   onClick={handleRetouch}
@@ -776,8 +776,8 @@ export default function EditorClient() {
                   className={cn(
                     'flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all shrink-0',
                     canRetouch && retouchText.trim()
-                      ? 'bg-glow-500 hover:bg-glow-400 text-white cursor-pointer'
-                      : 'bg-accent-100 text-accent-300 cursor-not-allowed',
+                      ? 'bg-as-action hover:bg-as-action-hover text-as-ink cursor-pointer'
+                      : 'bg-as-line text-as-muted cursor-not-allowed',
                   )}
                 >
                   {retouchStatus === 'loading' ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
@@ -793,12 +793,12 @@ export default function EditorClient() {
           )}
 
           {/* Characteristics */}
-          <div className="order-6 lg:order-none rounded-2xl border border-accent-100 bg-white overflow-hidden shadow-sm">
-            <div className="px-5 py-4 border-b border-accent-100 flex items-center gap-2">
-              <PenLine className="w-4 h-4 text-accent-500" strokeWidth={1.75} />
+          <div className="order-6 lg:order-none rounded-2xl border border-as-line bg-white overflow-hidden shadow-sm">
+            <div className="px-5 py-4 border-b border-as-line flex items-center gap-2">
+              <PenLine className="w-4 h-4 text-as-amber" strokeWidth={1.75} />
               <div>
-                <h2 className="font-display font-semibold text-[15px] text-charcoal">Caractéristiques</h2>
-                <p className="text-xs text-charcoal/40 mt-0.5">Précisez votre projet — optionnel</p>
+                <h2 className="font-display font-semibold text-[15px] text-as-ink">Caractéristiques</h2>
+                <p className="text-xs text-as-muted mt-0.5">Précisez votre projet — optionnel</p>
               </div>
             </div>
             <div className="p-4">
@@ -808,20 +808,20 @@ export default function EditorClient() {
                 onChange={e => setCharacteristics(e.target.value)}
                 placeholder="Ex : garder un léger reflet sur la carrosserie, cadrage serré sur l'avant du véhicule…"
                 rows={4}
-                className="w-full bg-offwhite border border-accent-200 rounded-xl px-4 py-3 text-sm text-charcoal placeholder:text-charcoal/30 focus:outline-none focus:border-accent-400 focus:ring-2 focus:ring-accent-100 resize-none transition-all"
+                className="w-full bg-as-cream border border-as-line rounded-xl px-4 py-3 text-sm text-as-ink placeholder:text-as-muted/80 focus:outline-none focus:border-accent-400 focus:ring-2 focus:ring-accent-100 resize-none transition-all"
               />
-              <p className="text-xs text-charcoal/30 mt-2">
+              <p className="text-xs text-as-muted/80 mt-2">
                 Ces précisions seront transmises à l&apos;IA pour personnaliser le rendu.
               </p>
             </div>
           </div>
 
           {/* Tips */}
-          <div className="order-9 lg:order-none rounded-2xl border border-accent-100 bg-offwhite p-5">
-            <p className="text-[11px] font-semibold text-charcoal/35 uppercase tracking-widest mb-3">
+          <div className="order-9 lg:order-none rounded-2xl border border-as-line bg-as-cream p-5">
+            <p className="text-[11px] font-semibold text-as-muted/80 uppercase tracking-widest mb-3">
               Conseils photo
             </p>
-            <ul className="flex flex-col gap-2.5 text-xs text-charcoal/50 leading-relaxed">
+            <ul className="flex flex-col gap-2.5 text-xs text-as-muted leading-relaxed">
               <li className="flex items-start gap-2">
                 <span>📸</span>
                 <span>Photographiez le véhicule de 3/4 avant, avec la carrosserie entière visible</span>
@@ -856,10 +856,10 @@ export default function EditorClient() {
         <div className="contents lg:flex lg:flex-col lg:gap-4">
 
           {/* Background picker */}
-          <div ref={styleSectionRef} className="order-5 lg:order-none rounded-2xl border border-accent-100 bg-white overflow-hidden shadow-sm">
-            <div className="px-5 py-4 border-b border-accent-100">
-              <h2 className="font-display font-semibold text-[15px] text-charcoal">Fond sélectionné</h2>
-              <p className="text-xs text-charcoal/40 mt-0.5">Choisissez le décor pour vos photos</p>
+          <div ref={styleSectionRef} className="order-5 lg:order-none rounded-2xl border border-as-line bg-white overflow-hidden shadow-sm">
+            <div className="px-5 py-4 border-b border-as-line">
+              <h2 className="font-display font-semibold text-[15px] text-as-ink">Fond sélectionné</h2>
+              <p className="text-xs text-as-muted mt-0.5">Choisissez le décor pour vos photos</p>
             </div>
             <div className="p-3 flex flex-col gap-1">
               {CAR_BACKGROUNDS.map(bg => (
@@ -871,19 +871,19 @@ export default function EditorClient() {
                     'flex items-center gap-3 px-4 py-3 rounded-xl text-left transition-all',
                     'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2',
                     backgroundSlug === bg.slug
-                      ? 'bg-accent-50 border border-accent-300'
-                      : 'border border-transparent hover:bg-charcoal/[0.06] hover:border-accent-100',
+                      ? 'bg-as-cream border border-accent-300'
+                      : 'border border-transparent hover:bg-charcoal/[0.06] hover:border-as-line',
                   )}
                 >
                   <Image src={bg.image} alt="" width={44} height={44} className="w-11 h-11 rounded-lg object-cover shrink-0" />
                   <div>
                     <p className={cn(
                       'text-sm font-semibold',
-                      backgroundSlug === bg.slug ? 'text-accent-700' : 'text-charcoal/75',
+                      backgroundSlug === bg.slug ? 'text-as-amber' : 'text-as-muted',
                     )}>
                       {bg.name}
                     </p>
-                    <p className="text-xs text-charcoal/40">{bg.desc}</p>
+                    <p className="text-xs text-as-muted">{bg.desc}</p>
                   </div>
                 </button>
               ))}
@@ -896,23 +896,23 @@ export default function EditorClient() {
                   'flex items-center gap-3 px-4 py-3 rounded-xl text-left transition-all',
                   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2',
                   backgroundSlug === 'custom'
-                    ? 'bg-accent-50 border border-accent-300'
-                    : 'border border-dashed border-accent-200 hover:bg-charcoal/[0.06] hover:border-accent-300',
+                    ? 'bg-as-cream border border-accent-300'
+                    : 'border border-dashed border-as-line hover:bg-charcoal/[0.06] hover:border-accent-300',
                 )}
               >
                 {customBg ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={customBg} alt="" className="w-11 h-11 rounded-lg object-cover shrink-0" />
                 ) : (
-                  <span className="w-11 h-11 rounded-lg bg-accent-50 border border-accent-200 flex items-center justify-center shrink-0">
-                    <ImagePlus className="w-5 h-5 text-accent-500" strokeWidth={1.75} />
+                  <span className="w-11 h-11 rounded-lg bg-as-cream border border-as-line flex items-center justify-center shrink-0">
+                    <ImagePlus className="w-5 h-5 text-as-amber" strokeWidth={1.75} />
                   </span>
                 )}
                 <div>
-                  <p className={cn('text-sm font-semibold', backgroundSlug === 'custom' ? 'text-accent-700' : 'text-charcoal/75')}>
+                  <p className={cn('text-sm font-semibold', backgroundSlug === 'custom' ? 'text-as-amber' : 'text-as-muted')}>
                     Votre propre fond
                   </p>
-                  <p className="text-xs text-charcoal/40">
+                  <p className="text-xs text-as-muted">
                     {customBg ? 'Votre photo, mémorisée sur cet appareil' : 'Importez une photo de votre showroom ou de votre atelier'}
                   </p>
                 </div>
@@ -920,7 +920,7 @@ export default function EditorClient() {
               {customBg && (
                 <button
                   onClick={() => customBgInputRef.current?.click()}
-                  className="self-start ml-4 mt-0.5 text-xs font-medium text-accent-600 hover:text-accent-700 underline underline-offset-2"
+                  className="self-start ml-4 mt-0.5 text-xs font-medium text-as-amber hover:text-as-ink underline underline-offset-2"
                 >
                   Remplacer la photo du fond
                 </button>
@@ -939,7 +939,7 @@ export default function EditorClient() {
               />
             </div>
             {backgroundSlug === 'custom' && (
-              <p className="px-5 pb-4 -mt-1 text-xs leading-relaxed text-charcoal/45">
+              <p className="px-5 pb-4 -mt-1 text-xs leading-relaxed text-as-muted">
                 {/* Custom backgrounds are sent as they are (no angled copy as for the showrooms): the
                     car parks square only if the room was shot from the same angle as the cars. */}
                 Conseil : photographiez votre showroom vide sous le même angle que vos voitures, de trois quarts, avec un sol bien visible, pour que la voiture s&apos;y gare droite. L&apos;IA y place votre véhicule avec la lumière et les ombres du lieu.
@@ -948,11 +948,11 @@ export default function EditorClient() {
           </div>
 
           {/* The dealer's logo, placed on the render by the server exactly as uploaded. */}
-          <div className="order-5 lg:order-none rounded-2xl border border-accent-100 bg-white overflow-hidden shadow-sm">
-            <div className="px-5 py-4 border-b border-accent-100 flex items-center justify-between gap-3">
+          <div className="order-5 lg:order-none rounded-2xl border border-as-line bg-white overflow-hidden shadow-sm">
+            <div className="px-5 py-4 border-b border-as-line flex items-center justify-between gap-3">
               <div>
-                <h2 className="font-display font-semibold text-[15px] text-charcoal">Votre logo</h2>
-                <p className="text-xs text-charcoal/40 mt-0.5">Apposé sur chaque rendu, sans être redessiné</p>
+                <h2 className="font-display font-semibold text-[15px] text-as-ink">Votre logo</h2>
+                <p className="text-xs text-as-muted mt-0.5">Apposé sur chaque rendu, sans être redessiné</p>
               </div>
               {brandLogo && (
                 <button
@@ -963,7 +963,7 @@ export default function EditorClient() {
                   className={cn(
                     'hit-area relative w-11 h-6 rounded-full transition-colors shrink-0',
                     'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2',
-                    logoOn ? 'bg-accent-500' : 'bg-charcoal/15',
+                    logoOn ? 'bg-as-ink' : 'bg-as-muted/70',
                   )}
                 >
                   <span className={cn('absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-white shadow transition-transform', logoOn && 'translate-x-5')} />
@@ -972,20 +972,20 @@ export default function EditorClient() {
             </div>
             <div className="p-4">
               {brandLogo === undefined ? (
-                <p className="text-xs text-charcoal/35">Chargement…</p>
+                <p className="text-xs text-as-muted/80">Chargement…</p>
               ) : brandLogo === null ? (
                 <div className="flex items-start gap-3">
-                  <BadgeCheck className="w-5 h-5 text-accent-400 shrink-0 mt-0.5" strokeWidth={1.75} />
-                  <p className="text-xs leading-relaxed text-charcoal/50">
+                  <BadgeCheck className="w-5 h-5 text-as-amber shrink-0 mt-0.5" strokeWidth={1.75} />
+                  <p className="text-xs leading-relaxed text-as-muted">
                     Ajoutez votre logo une fois dans le{' '}
-                    <Link href="/app/brand-kit" className="font-semibold text-accent-600 hover:text-accent-700 underline underline-offset-2">kit de marque</Link>
+                    <Link href="/app/brand-kit" className="font-semibold text-as-amber hover:text-as-ink underline underline-offset-2">kit de marque</Link>
                     {' '}: il pourra ensuite figurer sur tous vos rendus.
                   </p>
                 </div>
               ) : (
                 <div className="flex items-center gap-4">
                   {/* A miniature of the render frame: pick the corner where the logo goes. */}
-                  <div className={cn('relative w-36 aspect-[4/3] rounded-lg border bg-offwhite shrink-0 transition-opacity', logoOn ? 'border-accent-200' : 'border-accent-100 opacity-50')}>
+                  <div className={cn('relative w-36 aspect-[4/3] rounded-lg border bg-as-cream shrink-0 transition-opacity', logoOn ? 'border-as-line' : 'border-as-line opacity-50')}>
                     {LOGO_CORNERS.map(c => {
                       const active = logoOn && logoCorner === c.id
                       return (
@@ -1011,7 +1011,7 @@ export default function EditorClient() {
                       )
                     })}
                   </div>
-                  <p className="text-xs leading-relaxed text-charcoal/50">
+                  <p className="text-xs leading-relaxed text-as-muted">
                     {logoOn
                       ? `Logo ${LOGO_CORNERS.find(c => c.id === logoCorner)?.label.toLowerCase()}. Cliquez un autre coin pour le déplacer.`
                       : 'Activez pour placer votre logo sur les prochains rendus.'}
@@ -1033,8 +1033,8 @@ export default function EditorClient() {
               // bottom tab bar (h-16) so it stays in reach while the dealer picks a background.
               files.length > 0 && 'max-lg:sticky max-lg:bottom-[calc(4rem+0.75rem)] max-lg:z-10 max-lg:shadow-lg',
               canGenerate
-                ? 'bg-accent-500 hover:bg-accent-600 text-white shadow-sm hover:shadow-md cursor-pointer'
-                : 'bg-accent-100 text-accent-300 cursor-not-allowed border border-accent-200',
+                ? 'bg-as-action hover:bg-as-action-hover text-as-ink shadow-sm hover:shadow-md cursor-pointer'
+                : 'bg-as-line text-as-muted cursor-not-allowed border border-as-line',
             )}
           >
             {gen.status === 'loading' ? (
@@ -1052,14 +1052,14 @@ export default function EditorClient() {
           </button>
 
           {gen.status === 'loading' && (
-            <p className="order-8 lg:order-none text-xs text-center text-charcoal/35 leading-relaxed">
+            <p className="order-8 lg:order-none text-xs text-center text-as-muted/80 leading-relaxed">
               L&apos;IA remplace l&apos;arrière-plan de vos photos, la voiture reste inchangée.<br />
               Comptez 30 à 90 secondes selon le nombre de photos.
             </p>
           )}
 
           {files.length === 0 && gen.status !== 'loading' && (
-            <p className="order-8 lg:order-none text-xs text-center text-charcoal/30">
+            <p className="order-8 lg:order-none text-xs text-center text-as-muted/80">
               Téléchargez d&apos;abord une ou plusieurs photos de votre véhicule
             </p>
           )}
@@ -1101,11 +1101,11 @@ function GeneratingModal() {
       <div className="fixed inset-0 z-40 bg-charcoal/40 backdrop-blur-sm" />
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
         <div className="bg-white rounded-2xl w-full max-w-sm p-7 pointer-events-auto shadow-card text-center">
-          <Loader2 className="w-9 h-9 mx-auto text-accent-500 animate-spin mb-4" />
-          <h3 className="font-display font-semibold text-lg text-charcoal mb-2">
+          <Loader2 className="w-9 h-9 mx-auto text-as-amber animate-spin mb-4" />
+          <h3 className="font-display font-semibold text-lg text-as-ink mb-2">
             Génération du rendu en cours
           </h3>
-          <p className="text-sm text-charcoal/50">
+          <p className="text-sm text-as-muted">
             Merci de patienter, ne fermez pas cette page.
             <br />
             Comptez 30 à 90 secondes.
@@ -1196,7 +1196,7 @@ function InsufficientCreditsModal({
         <div className="bg-white border border-rose-100 rounded-2xl w-full max-w-sm p-6 pointer-events-auto shadow-card text-center relative">
           <button
             onClick={onClose}
-            className="absolute top-3 right-3 p-1 rounded hover:bg-accent-50 text-charcoal/40"
+            className="absolute top-3 right-3 p-1 rounded hover:bg-as-cream text-as-muted"
             aria-label="Fermer"
           >
             <X className="w-4 h-4" strokeWidth={1.75} />
@@ -1204,14 +1204,14 @@ function InsufficientCreditsModal({
 
           {feedbackStatus === 'done' ? (
             <>
-              <div className="w-12 h-12 mx-auto rounded-full bg-accent-50 border border-accent-200 flex items-center justify-center mb-4">
-                <Check className="w-6 h-6 text-accent-600" strokeWidth={2} />
+              <div className="w-12 h-12 mx-auto rounded-full bg-as-cream border border-as-line flex items-center justify-center mb-4">
+                <Check className="w-6 h-6 text-as-amber" strokeWidth={2} />
               </div>
-              <h3 className="font-display font-semibold text-lg text-charcoal mb-2">Merci pour votre avis !</h3>
-              <p className="text-sm text-charcoal/50 mb-6">1 crédit gratuit vient d&apos;être ajouté à votre compte.</p>
+              <h3 className="font-display font-semibold text-lg text-as-ink mb-2">Merci pour votre avis !</h3>
+              <p className="text-sm text-as-muted mb-6">1 crédit gratuit vient d&apos;être ajouté à votre compte.</p>
               <button
                 onClick={onClose}
-                className="w-full rounded-xl bg-accent-500 hover:bg-accent-600 text-white px-4 py-2.5 text-sm font-semibold transition-colors"
+                className="w-full rounded-xl bg-as-action hover:bg-as-action-hover text-as-ink px-4 py-2.5 text-sm font-semibold transition-colors"
               >
                 Continuer
               </button>
@@ -1221,10 +1221,10 @@ function InsufficientCreditsModal({
               <div className="w-12 h-12 mx-auto rounded-full bg-rose-50 border border-rose-200 flex items-center justify-center mb-4">
                 <AlertTriangle className="w-6 h-6 text-rose-500" strokeWidth={1.75} />
               </div>
-              <h3 className="font-display font-semibold text-lg text-charcoal mb-2">
+              <h3 className="font-display font-semibold text-lg text-as-ink mb-2">
                 {isFullyOut ? 'Vous avez utilisé tous vos crédits' : 'Crédits insuffisants pour cette action'}
               </h3>
-              <p className="text-sm text-charcoal/50 mb-6">
+              <p className="text-sm text-as-muted mb-6">
                 {isFullyOut
                   ? 'Abonnez-vous pour continuer à générer des rendus et convaincre vos prochains clients.'
                   : <>Il vous faut {required} crédit{required === 1 ? '' : 's'} pour cette action, il vous en reste {available}.</>}
@@ -1234,24 +1234,24 @@ function InsufficientCreditsModal({
                 <div className="flex flex-col gap-2">
                   <Link
                     href="/app/billing?upgrade=1"
-                    className="rounded-xl bg-accent-500 hover:bg-accent-600 text-white px-4 py-2.5 text-sm font-semibold transition-colors"
+                    className="rounded-xl bg-as-action hover:bg-as-action-hover text-as-ink px-4 py-2.5 text-sm font-semibold transition-colors"
                   >
                     Passer à l&apos;abonnement Essentiel
                   </Link>
                   {isFullyOut && workspaceId && !feedbackCreditGranted && (
                     <button
                       onClick={openFeedback}
-                      className="text-sm text-accent-600 hover:text-accent-700 font-medium py-1"
+                      className="text-sm text-as-amber hover:text-as-ink font-medium py-1"
                     >
                       Ou laissez un avis honnête pour 1 crédit gratuit
                     </button>
                   )}
                   {autoRedirect ? (
-                    <button onClick={() => setAutoRedirect(false)} className="text-sm text-charcoal/40 hover:text-charcoal/60 py-1">
+                    <button onClick={() => setAutoRedirect(false)} className="text-sm text-as-muted hover:text-as-ink py-1">
                       Rester ici <span className="tabular-nums">· redirection dans {secondsLeft}s</span>
                     </button>
                   ) : (
-                    <button onClick={onClose} className="text-sm text-charcoal/40 hover:text-charcoal/60 py-1">
+                    <button onClick={onClose} className="text-sm text-as-muted hover:text-as-ink py-1">
                       Fermer
                     </button>
                   )}
@@ -1278,20 +1278,20 @@ function InsufficientCreditsModal({
                     onChange={e => setMessage(e.target.value)}
                     rows={3}
                     placeholder="Qu'est-ce qui vous plaît, ou vous freine, avec AutoStudio ?"
-                    className="w-full rounded-lg border border-accent-200 px-3 py-2 text-sm focus:outline-none focus:border-accent-400 resize-none"
+                    className="w-full rounded-lg border border-as-line px-3 py-2 text-sm focus:outline-none focus:border-accent-400 resize-none"
                   />
-                  <p className="text-[11px] text-charcoal/35">
+                  <p className="text-[11px] text-as-muted/80">
                     {message.trim().length}/{MIN_FEEDBACK_LENGTH} caractères minimum
                   </p>
                   {feedbackError && <p className="text-xs text-rose-500">{feedbackError}</p>}
                   <button
                     onClick={submitFeedback}
                     disabled={feedbackStatus === 'sending' || message.trim().length < MIN_FEEDBACK_LENGTH}
-                    className="rounded-xl bg-accent-500 hover:bg-accent-600 disabled:opacity-50 disabled:cursor-not-allowed text-white px-4 py-2.5 text-sm font-semibold transition-colors"
+                    className="rounded-xl bg-as-action hover:bg-as-action-hover disabled:opacity-50 disabled:cursor-not-allowed text-as-ink px-4 py-2.5 text-sm font-semibold transition-colors"
                   >
                     {feedbackStatus === 'sending' ? 'Envoi…' : 'Envoyer et recevoir mon crédit'}
                   </button>
-                  <button onClick={() => setFeedbackOpen(false)} className="text-sm text-charcoal/40 hover:text-charcoal/60 py-1">
+                  <button onClick={() => setFeedbackOpen(false)} className="text-sm text-as-muted hover:text-as-ink py-1">
                     Annuler
                   </button>
                 </div>

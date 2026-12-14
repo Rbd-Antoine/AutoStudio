@@ -306,19 +306,19 @@ export default function BillingPage() {
     : null
 
   return (
-    <div className="pb-24 lg:pb-12 bg-offwhite min-h-screen">
+    <div className="pb-24 lg:pb-12 bg-as-cream min-h-screen">
       {/* Header */}
-      <section className="border-b border-accent-100 bg-gradient-to-b from-accent-50 to-transparent">
+      <section className="border-b border-as-line bg-gradient-to-b from-as-cream to-transparent">
         <div className="px-6 lg:px-10 py-8 lg:py-10 max-w-[1480px]">
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
             <div>
-              <div className="text-[11px] font-semibold tracking-[0.16em] uppercase text-accent-600/80 mb-2">
+              <div className="text-[11px] font-semibold tracking-[0.16em] uppercase text-as-amber mb-2">
                 Abonnement &amp; facturation
               </div>
-              <h1 className="font-display font-bold tracking-tight text-[clamp(1.9rem,4vw,2.6rem)] leading-[1.1] text-charcoal">
+              <h1 className="font-display font-bold tracking-tight text-[clamp(1.9rem,4vw,2.6rem)] leading-[1.1] text-as-ink">
                 Plan {currentPlanMeta?.label ?? plan}
               </h1>
-              <p className="text-charcoal/45 mt-2 text-[15px]">
+              <p className="text-as-muted mt-2 text-[15px]">
                 {workspace ? `${totalCredits.toLocaleString('fr-FR')} crédits disponibles` : 'Chargement…'}
               </p>
             </div>
@@ -326,7 +326,7 @@ export default function BillingPage() {
               <button
                 onClick={plan === 'FREE' ? showPlans : openPortal}
                 disabled={portalLoading || !workspace}
-                className="rounded-xl bg-accent-500 hover:bg-accent-600 disabled:opacity-50 text-white px-5 py-2.5 font-semibold text-sm transition-colors"
+                className="rounded-xl bg-as-action hover:bg-as-action-hover disabled:opacity-50 text-as-ink px-5 py-2.5 font-semibold text-sm transition-colors"
               >
                 {portalLoading ? 'Ouverture…' : plan === 'FREE' ? 'Choisir un plan' : 'Gérer mon plan'}
               </button>
@@ -342,16 +342,16 @@ export default function BillingPage() {
         <div className="grid lg:grid-cols-2 gap-4 max-w-2xl">
 
           {/* Plan card */}
-          <div className="rounded-2xl border border-accent-100 bg-white shadow-sm p-6">
+          <div className="rounded-2xl border border-as-line bg-white shadow-sm p-6">
             <div className="flex items-start justify-between mb-5">
               <div>
-                <div className="text-[10px] font-semibold uppercase tracking-widest text-charcoal/40 mb-1">Plan actuel</div>
+                <div className="text-[10px] font-semibold uppercase tracking-widest text-as-muted mb-1">Plan actuel</div>
                 <div className="flex items-baseline gap-2">
-                  <span className="font-display font-bold text-2xl text-charcoal">
+                  <span className="font-display font-bold text-2xl text-as-ink">
                     {currentPlanMeta?.label ?? plan}
                   </span>
                   {!!currentPlanMeta?.price && (
-                    <span className="text-charcoal/40 text-sm">{eur(currentPlanMeta.price)}/mois</span>
+                    <span className="text-as-muted text-sm">{eur(currentPlanMeta.price)}/mois</span>
                   )}
                 </div>
               </div>
@@ -361,13 +361,13 @@ export default function BillingPage() {
             </div>
 
             <ul className="space-y-2 mb-5">
-              <li className="flex items-center gap-2 text-sm text-charcoal/65">
-                <Check className="w-3.5 h-3.5 text-accent-500 flex-shrink-0" strokeWidth={2.5} />
+              <li className="flex items-center gap-2 text-sm text-as-muted">
+                <Check className="w-3.5 h-3.5 text-as-amber flex-shrink-0" strokeWidth={2.5} />
                 {(currentPlanMeta?.credits ?? 0).toLocaleString('fr-FR')} crédit{(currentPlanMeta?.credits ?? 0) === 1 ? '' : 's'} / mois
               </li>
               {renewalDateLabel && (
-                <li className="flex items-center gap-2 text-sm text-charcoal/65">
-                  <Clock className="w-3.5 h-3.5 text-accent-500 flex-shrink-0" strokeWidth={2} />
+                <li className="flex items-center gap-2 text-sm text-as-muted">
+                  <Clock className="w-3.5 h-3.5 text-as-amber flex-shrink-0" strokeWidth={2} />
                   {workspace?.cancelAtPeriodEnd && plan !== 'FREE'
                     ? `Se termine le ${renewalDateLabel}, puis passage au plan gratuit`
                     : `Renouvellement le ${renewalDateLabel}`}
@@ -375,13 +375,13 @@ export default function BillingPage() {
               )}
             </ul>
 
-            <div className="pt-4 border-t border-accent-100 flex flex-wrap items-center justify-between gap-3">
+            <div className="pt-4 border-t border-as-line flex flex-wrap items-center justify-between gap-3">
               {plan === 'FREE' ? (
                 <>
                   <button
                     onClick={showPlans}
                     disabled={!workspace}
-                    className="hit-area relative text-accent-600 hover:text-accent-700 disabled:opacity-50 inline-flex items-center gap-1 text-sm font-medium"
+                    className="hit-area relative text-as-amber hover:text-as-ink disabled:opacity-50 inline-flex items-center gap-1 text-sm font-medium"
                   >
                     Voir les plans
                   </button>
@@ -389,7 +389,7 @@ export default function BillingPage() {
                     <button
                       onClick={openPortal}
                       disabled={portalLoading}
-                      className="hit-area relative text-charcoal/60 hover:text-charcoal disabled:opacity-50 inline-flex items-center gap-1 text-sm font-medium"
+                      className="hit-area relative text-as-muted hover:text-as-ink disabled:opacity-50 inline-flex items-center gap-1 text-sm font-medium"
                     >
                       Factures et paiements
                       <ExternalLink className="w-3 h-3" strokeWidth={1.75} />
@@ -400,7 +400,7 @@ export default function BillingPage() {
                 <button
                   onClick={openPortal}
                   disabled={portalLoading || !workspace}
-                  className="hit-area relative text-accent-600 hover:text-accent-700 disabled:opacity-50 inline-flex items-center gap-1 text-sm font-medium"
+                  className="hit-area relative text-as-amber hover:text-as-ink disabled:opacity-50 inline-flex items-center gap-1 text-sm font-medium"
                 >
                   Gérer mon plan
                   <ExternalLink className="w-3 h-3" strokeWidth={1.75} />
@@ -410,7 +410,7 @@ export default function BillingPage() {
                 <button
                   onClick={toggleCancellation}
                   disabled={cancelLoading || !workspace}
-                  className="text-charcoal/50 hover:text-charcoal/80 disabled:opacity-50 text-sm underline underline-offset-2"
+                  className="text-as-muted hover:text-as-ink disabled:opacity-50 text-sm underline underline-offset-2"
                 >
                   {cancelLoading ? '…' : workspace?.cancelAtPeriodEnd ? 'Reprendre l’abonnement' : 'Annuler l’abonnement'}
                 </button>
@@ -420,15 +420,15 @@ export default function BillingPage() {
           </div>
 
           {/* Credits card */}
-          <div className="rounded-2xl border border-accent-100 bg-white shadow-sm p-6">
+          <div className="rounded-2xl border border-as-line bg-white shadow-sm p-6">
             <div className="flex items-start justify-between mb-4">
               <div>
-                <div className="text-[10px] font-semibold uppercase tracking-widest text-charcoal/40 mb-1">Crédits mensuels</div>
+                <div className="text-[10px] font-semibold uppercase tracking-widest text-as-muted mb-1">Crédits mensuels</div>
                 <div className="flex items-baseline gap-2">
-                  <span className="font-display font-bold text-2xl tabular-nums text-charcoal">
+                  <span className="font-display font-bold text-2xl tabular-nums text-as-ink">
                     {monthlyCredits.toLocaleString('fr-FR')}
                   </span>
-                  <span className="text-charcoal/40 text-sm tabular-nums">
+                  <span className="text-as-muted text-sm tabular-nums">
                     / {monthlyAllotment.toLocaleString('fr-FR')}
                   </span>
                 </div>
@@ -436,7 +436,7 @@ export default function BillingPage() {
               <button
                 onClick={() => setShowTopUp(true)}
                 disabled={!workspace}
-                className="rounded-lg bg-accent-500 hover:bg-accent-600 disabled:opacity-50 text-white px-3 py-2.5 text-xs font-semibold flex items-center gap-1.5 transition-colors"
+                className="rounded-lg bg-as-action hover:bg-as-action-hover disabled:opacity-50 text-as-ink px-3 py-2.5 text-xs font-semibold flex items-center gap-1.5 transition-colors"
               >
                 <Plus className="w-3 h-3" strokeWidth={2.5} />
                 Recharger
@@ -450,15 +450,15 @@ export default function BillingPage() {
                   style={{ width: `${Math.min(pct, 100)}%` }}
                 />
               </div>
-              <div className="flex justify-between text-xs text-charcoal/45">
-                <span><span className="tabular-nums text-charcoal/70">{Math.min(100, Math.round(pct))} %</span> restants</span>
+              <div className="flex justify-between text-xs text-as-muted">
+                <span><span className="tabular-nums text-as-muted">{Math.min(100, Math.round(pct))} %</span> restants</span>
                 <span>Expirent en fin de cycle</span>
               </div>
             </div>
 
-            <div className="pt-3 border-t border-accent-100 flex items-center justify-between">
-              <div className="text-xs text-charcoal/45">Crédits achetés (n&apos;expirent jamais)</div>
-              <div className="font-display font-bold text-charcoal tabular-nums">{bonusCredits.toLocaleString('fr-FR')}</div>
+            <div className="pt-3 border-t border-as-line flex items-center justify-between">
+              <div className="text-xs text-as-muted">Crédits achetés (n&apos;expirent jamais)</div>
+              <div className="font-display font-bold text-as-ink tabular-nums">{bonusCredits.toLocaleString('fr-FR')}</div>
             </div>
           </div>
 
@@ -468,14 +468,14 @@ export default function BillingPage() {
         {pricing && (
           <div ref={plansRef}>
             {cameFromUpgrade && (
-              <div className="rounded-2xl border border-accent-200 bg-accent-50 px-5 py-4 mb-4 flex items-start gap-3">
-                <Sparkles className="w-5 h-5 text-accent-600 shrink-0 mt-0.5" strokeWidth={1.75} />
+              <div className="rounded-2xl border border-as-line bg-as-cream px-5 py-4 mb-4 flex items-start gap-3">
+                <Sparkles className="w-5 h-5 text-as-amber shrink-0 mt-0.5" strokeWidth={1.75} />
                 <p className="text-sm text-accent-800">
                   Vous avez utilisé tous vos crédits ce mois-ci — abonnez-vous pour continuer à générer des rendus.
                 </p>
               </div>
             )}
-            <h2 id="changer-de-plan" tabIndex={-1} className="font-display font-bold text-lg text-charcoal mb-3 outline-none">Changer de plan</h2>
+            <h2 id="changer-de-plan" tabIndex={-1} className="font-display font-bold text-lg text-as-ink mb-3 outline-none">Changer de plan</h2>
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 items-stretch">
               {pricing.plans.map((p) => {
                 const isCurrent = p.id === plan
@@ -489,45 +489,45 @@ export default function BillingPage() {
                     key={p.id}
                     className={cn(
                       'relative rounded-2xl border p-5 flex flex-col transition-all',
-                      isCurrent ? 'border-accent-400 bg-accent-50'
+                      isCurrent ? 'border-accent-400 bg-as-cream'
                         : isFeatured ? 'border-accent-300 bg-white shadow-card ring-1 ring-accent-200'
-                        : 'border-accent-100 bg-white',
+                        : 'border-as-line bg-white',
                     )}
                   >
                     {isFeatured && !isCurrent && (
                       <span className={cn(
-                        'absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full text-white text-[11px] font-bold whitespace-nowrap flex items-center gap-1',
-                        isPromo ? 'bg-rose-500' : 'bg-accent-500',
+                        'absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full text-[11px] font-bold whitespace-nowrap flex items-center gap-1',
+                        isPromo ? 'bg-rose-700 text-white' : 'bg-as-ink text-as-cream',
                       )}>
                         {isPromo ? <Sparkles className="w-3 h-3" /> : null}
                         {isPromo ? pricing.promo!.label : 'Notre conseil'}
                       </span>
                     )}
-                    <div className="font-display font-bold text-charcoal mb-1">{p.label}</div>
+                    <div className="font-display font-bold text-as-ink mb-1">{p.label}</div>
                     <div className="flex items-baseline gap-1.5 mb-1 flex-wrap">
                       {isPromo && (
-                        <span className="text-sm line-through text-charcoal/30">{eur(pricing.promo!.originalPrice)}</span>
+                        <span className="text-sm line-through text-as-muted/80">{eur(pricing.promo!.originalPrice)}</span>
                       )}
-                      <span className="text-2xl font-display font-bold text-charcoal">
+                      <span className="text-2xl font-display font-bold text-as-ink">
                         {isPromo ? eur(pricing.promo!.discountedPrice) : p.price > 0 ? eur(p.price) : 'Gratuit'}
                       </span>
-                      {p.price > 0 && <span className="text-xs text-charcoal/40 font-normal">/mois</span>}
+                      {p.price > 0 && <span className="text-xs text-as-muted font-normal">/mois</span>}
                     </div>
-                    <div className="text-xs text-charcoal/50 mb-3">
+                    <div className="text-xs text-as-muted mb-3">
                       {p.credits.toLocaleString('fr-FR')} crédit{p.credits === 1 ? '' : 's'} / mois
                     </div>
                     {PLAN_PITCH[p.id] && (
-                      <p className="text-xs text-charcoal/45 leading-relaxed mb-4">{PLAN_PITCH[p.id]}</p>
+                      <p className="text-xs text-as-muted leading-relaxed mb-4">{PLAN_PITCH[p.id]}</p>
                     )}
                     <div className="mt-auto">
                       {isCurrent ? (
-                        <span className="block text-center text-xs font-semibold uppercase tracking-wide text-accent-600 py-2">
+                        <span className="block text-center text-xs font-semibold uppercase tracking-wide text-as-amber py-2">
                           Plan actuel
                         </span>
                       ) : p.id === 'FREE' ? (
                         <button
                           onClick={openPortal}
-                          className="w-full rounded-lg border border-accent-200 hover:bg-charcoal/[0.04] text-charcoal/70 text-sm font-semibold py-2 transition-colors"
+                          className="w-full rounded-lg border border-as-line hover:bg-charcoal/[0.04] text-as-muted text-sm font-semibold py-2 transition-colors"
                         >
                           Rétrograder
                         </button>
@@ -538,8 +538,8 @@ export default function BillingPage() {
                           className={cn(
                             'w-full rounded-lg disabled:opacity-50 text-sm font-semibold py-2.5 flex items-center justify-center gap-1.5 transition-all',
                             isFeatured
-                              ? 'bg-accent-500 hover:bg-accent-600 text-white shadow-accent-sm hover:shadow-accent-md'
-                              : 'border border-charcoal/[0.12] hover:border-accent-400 text-charcoal/70 hover:text-accent-600',
+                              ? 'bg-as-action hover:bg-as-action-hover text-as-ink shadow-accent-sm hover:shadow-accent-md'
+                              : 'border border-charcoal/[0.12] hover:border-accent-400 text-as-muted hover:text-as-amber',
                           )}
                         >
                           {checkoutLoading === p.id ? 'Redirection…' : <>Passer à {p.label} <ArrowUpRight className="w-3.5 h-3.5" /></>}
@@ -555,7 +555,7 @@ export default function BillingPage() {
                 {checkoutError}
               </p>
             )}
-            <p className="flex items-center justify-center gap-1.5 text-xs text-charcoal/35 mt-4">
+            <p className="flex items-center justify-center gap-1.5 text-xs text-as-muted/80 mt-4">
               <ShieldCheck className="w-3.5 h-3.5" strokeWidth={1.75} />
               Paiement sécurisé par Stripe · Résiliable à tout moment, sans engagement
             </p>
@@ -565,23 +565,23 @@ export default function BillingPage() {
         {/* Credit history */}
         {history.length > 0 && (
           <div>
-            <h2 className="font-display font-bold text-lg text-charcoal mb-3">Historique des crédits</h2>
-            <div className="rounded-2xl border border-accent-100 bg-white shadow-sm overflow-x-auto">
+            <h2 className="font-display font-bold text-lg text-as-ink mb-3">Historique des crédits</h2>
+            <div className="rounded-2xl border border-as-line bg-white shadow-sm overflow-x-auto">
               <table className="w-full min-w-[420px] text-sm">
                 <tbody>
                   {history.map((tx) => (
-                    <tr key={tx.id} className="border-b border-accent-50 last:border-0">
-                      <td className="px-4 py-3 text-charcoal/60">
+                    <tr key={tx.id} className="border-b border-as-line last:border-0">
+                      <td className="px-4 py-3 text-as-muted">
                         {new Date(tx.createdAt).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' })}
                       </td>
-                      <td className="px-4 py-3 text-charcoal/70">
+                      <td className="px-4 py-3 text-as-muted">
                         {REASON_LABEL[tx.reason] ?? tx.reason}
-                        {tx.featureKey && <span className="text-charcoal/40"> · {tx.featureKey}</span>}
+                        {tx.featureKey && <span className="text-as-muted"> · {tx.featureKey}</span>}
                       </td>
-                      <td className={cn('px-4 py-3 text-right font-semibold tabular-nums', tx.delta >= 0 ? 'text-emerald-600' : 'text-charcoal/70')}>
+                      <td className={cn('px-4 py-3 text-right font-semibold tabular-nums', tx.delta >= 0 ? 'text-emerald-600' : 'text-as-muted')}>
                         {tx.delta >= 0 ? '+' : ''}{tx.delta}
                       </td>
-                      <td className="px-4 py-3 text-right text-charcoal/40 tabular-nums">{tx.balanceAfter}</td>
+                      <td className="px-4 py-3 text-right text-as-muted tabular-nums">{tx.balanceAfter}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -623,15 +623,15 @@ function TopUpModal({
     <>
       <div className="fixed inset-0 z-40 bg-charcoal/30 backdrop-blur-sm" onClick={onClose} />
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
-        <div className="bg-white border border-accent-100 rounded-2xl w-full max-w-xl p-6 pointer-events-auto shadow-card">
+        <div className="bg-white border border-as-line rounded-2xl w-full max-w-xl p-6 pointer-events-auto shadow-card">
           <div className="flex items-start justify-between mb-5">
             <div>
-              <h3 className="font-display font-semibold text-lg text-charcoal">Recharger des crédits</h3>
-              <p className="text-sm text-charcoal/45 mt-0.5">
+              <h3 className="font-display font-semibold text-lg text-as-ink">Recharger des crédits</h3>
+              <p className="text-sm text-as-muted mt-0.5">
                 Les achats ponctuels n&apos;expirent jamais.
               </p>
             </div>
-            <button onClick={onClose} className="p-1 rounded hover:bg-accent-50 text-charcoal/40">
+            <button onClick={onClose} className="p-1 rounded hover:bg-as-cream text-as-muted">
               <X className="w-4 h-4" strokeWidth={1.75} />
             </button>
           </div>
@@ -644,23 +644,23 @@ function TopUpModal({
                 className={cn(
                   'relative rounded-xl border p-4 text-left transition-colors',
                   selected === p.id
-                    ? 'border-accent-400 bg-accent-50'
-                    : 'border-accent-100 bg-white hover:bg-charcoal/[0.04]',
+                    ? 'border-accent-400 bg-as-cream'
+                    : 'border-as-line bg-white hover:bg-charcoal/[0.04]',
                 )}
               >
                 <div className="flex items-center gap-2 mb-1">
-                  <Zap className="w-4 h-4 text-accent-500" strokeWidth={2} />
-                  <span className="font-display font-bold text-lg tabular-nums text-charcoal">{p.credits.toLocaleString('fr-FR')}</span>
+                  <Zap className="w-4 h-4 text-as-amber" strokeWidth={2} />
+                  <span className="font-display font-bold text-lg tabular-nums text-as-ink">{p.credits.toLocaleString('fr-FR')}</span>
                 </div>
-                <span className="tabular-nums font-semibold text-charcoal">{eur(p.price)}</span>
+                <span className="tabular-nums font-semibold text-as-ink">{eur(p.price)}</span>
               </button>
             ))}
           </div>
 
-          <div className="mt-5 rounded-xl border border-accent-100 bg-offwhite p-4 space-y-2 text-sm">
-            <div className="flex justify-between text-charcoal/60"><span>Crédits</span><span className="tabular-nums text-charcoal">{pack.credits.toLocaleString('fr-FR')}</span></div>
-            <div className="flex justify-between text-charcoal/60"><span>Prix</span><span className="tabular-nums text-charcoal">{eur(pack.price)}</span></div>
-            <div className="flex justify-between text-charcoal/60"><span>Prix / crédit</span><span className="tabular-nums text-charcoal">{eur(Math.round(perCredit * 100) / 100)}</span></div>
+          <div className="mt-5 rounded-xl border border-as-line bg-as-cream p-4 space-y-2 text-sm">
+            <div className="flex justify-between text-as-muted"><span>Crédits</span><span className="tabular-nums text-as-ink">{pack.credits.toLocaleString('fr-FR')}</span></div>
+            <div className="flex justify-between text-as-muted"><span>Prix</span><span className="tabular-nums text-as-ink">{eur(pack.price)}</span></div>
+            <div className="flex justify-between text-as-muted"><span>Prix / crédit</span><span className="tabular-nums text-as-ink">{eur(Math.round(perCredit * 100) / 100)}</span></div>
           </div>
 
           {error && (
@@ -670,18 +670,18 @@ function TopUpModal({
           )}
 
           <div className="flex items-center justify-between gap-2 mt-5">
-            <p className="hidden sm:flex items-center gap-1.5 text-xs text-charcoal/35">
+            <p className="hidden sm:flex items-center gap-1.5 text-xs text-as-muted/80">
               <ShieldCheck className="w-3.5 h-3.5" strokeWidth={1.75} />
               Paiement sécurisé par Stripe
             </p>
             <div className="flex gap-2 ml-auto">
-              <button onClick={onClose} className="rounded-lg border border-accent-200 bg-white hover:bg-charcoal/[0.04] px-3.5 py-2 text-sm text-charcoal/60">
+              <button onClick={onClose} className="rounded-lg border border-as-line bg-white hover:bg-charcoal/[0.04] px-3.5 py-2 text-sm text-as-muted">
                 Annuler
               </button>
               <button
                 onClick={() => onCheckout({ pack: pack.id })}
                 disabled={loading === pack.id || !workspaceId}
-                className="rounded-lg bg-accent-500 hover:bg-accent-600 disabled:opacity-60 text-white px-4 py-2 text-sm font-semibold flex items-center gap-1.5 transition-colors"
+                className="rounded-lg bg-as-action hover:bg-as-action-hover disabled:opacity-60 text-as-ink px-4 py-2 text-sm font-semibold flex items-center gap-1.5 transition-colors"
               >
                 <Lock className="w-3.5 h-3.5" strokeWidth={2} />
                 {loading === pack.id ? 'Redirection…' : `Payer ${eur(pack.price)}`}

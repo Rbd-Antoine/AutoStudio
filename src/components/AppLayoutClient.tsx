@@ -185,10 +185,10 @@ export default function AppLayoutClient({
   const avatarChar  = displayName.charAt(0).toUpperCase()
 
   return (
-    <div className="min-h-screen bg-offwhite text-charcoal flex">
+    <div className="min-h-screen bg-as-cream text-as-ink flex">
       {/* Sidebar */}
-      <aside className="hidden lg:flex w-[210px] shrink-0 flex-col border-r border-accent-100 bg-white">
-        <Link href="/" aria-label="AutoStudio, site public" className="flex items-center h-16 px-5 border-b border-accent-100">
+      <aside className="hidden lg:flex w-[210px] shrink-0 flex-col border-r border-as-line bg-white">
+        <Link href="/" aria-label="AutoStudio, site public" className="flex items-center h-16 px-5 border-b border-as-line">
           <Logo className="[&>span:last-child]:text-[1.25rem]" />
         </Link>
 
@@ -202,18 +202,18 @@ export default function AppLayoutClient({
                 className={cn(
                   'relative flex items-center gap-3 h-9 px-3 rounded-xl text-sm font-medium transition-all',
                   active
-                    ? 'bg-accent-50 text-accent-700 border border-accent-200/80'
-                    : 'text-charcoal/50 hover:text-charcoal hover:bg-charcoal/[0.06]',
+                    ? 'bg-as-cream text-as-amber border border-accent-200/80'
+                    : 'text-as-muted hover:text-as-ink hover:bg-charcoal/[0.06]',
                 )}>
-                {active && <span className="absolute left-0 top-2 bottom-2 w-[3px] rounded-r-full bg-accent-500" />}
-                <item.icon className={cn('w-[17px] h-[17px] shrink-0', active ? 'text-accent-600' : 'text-charcoal/35')} strokeWidth={1.75} />
+                {active && <span className="absolute left-0 top-2 bottom-2 w-[3px] rounded-r-full bg-as-action" />}
+                <item.icon className={cn('w-[17px] h-[17px] shrink-0', active ? 'text-as-amber' : 'text-as-muted/80')} strokeWidth={1.75} />
                 {item.label}
               </Link>
             )
           })}
         </nav>
 
-        <div className="border-t border-accent-100 p-3 space-y-2">
+        <div className="border-t border-as-line p-3 space-y-2">
           {/* Present on every /app page (this is the persistent sidebar) — the single most
               reliable place to catch a user at 0 credits regardless of which page they're on. */}
           <Link
@@ -222,27 +222,27 @@ export default function AppLayoutClient({
               'flex items-center justify-between px-3 py-2 rounded-xl border transition-colors',
               ws?.creditsRemaining === 0
                 ? 'bg-rose-50 border-rose-200 hover:border-rose-300 animate-pulse'
-                : 'bg-accent-50 border-accent-200 hover:border-accent-300',
+                : 'bg-as-cream border-as-line hover:border-accent-300',
             )}
           >
-            <span className={cn('text-xs', ws?.creditsRemaining === 0 ? 'text-rose-600' : 'text-charcoal/50')}>
+            <span className={cn('text-xs', ws?.creditsRemaining === 0 ? 'text-rose-600' : 'text-as-muted')}>
               {ws?.creditsRemaining === 0 ? "S'abonner" : 'Crédits'}
             </span>
-            <span className={cn('text-sm font-semibold tabular-nums', ws?.creditsRemaining === 0 ? 'text-rose-700' : 'text-accent-700')}>
+            <span className={cn('text-sm font-semibold tabular-nums', ws?.creditsRemaining === 0 ? 'text-rose-700' : 'text-as-amber')}>
               {ws ? ws.creditsRemaining.toLocaleString('fr-FR') : '—'}
             </span>
           </Link>
           <div className="flex items-center gap-2 px-2 py-1.5">
-            <div className="w-7 h-7 rounded-lg bg-accent-100 border border-accent-200 flex items-center justify-center shrink-0">
-              <span className="text-xs font-bold text-accent-600">{avatarChar}</span>
+            <div className="w-7 h-7 rounded-lg bg-accent-100 border border-as-line flex items-center justify-center shrink-0">
+              <span className="text-xs font-bold text-as-amber">{avatarChar}</span>
             </div>
             <div className="flex-1 min-w-0">
-              <div className="text-[12px] font-medium text-charcoal truncate">{displayName}</div>
-              <div className="text-[10px] text-charcoal/40 truncate">{planLabel}</div>
+              <div className="text-[12px] font-medium text-as-ink truncate">{displayName}</div>
+              <div className="text-[10px] text-as-muted truncate">{planLabel}</div>
             </div>
             <button
               onClick={handleSignOut}
-              className="text-charcoal/30 hover:text-rose-500 transition-colors p-1 rounded hover:bg-rose-50"
+              className="text-as-muted/80 hover:text-rose-500 transition-colors p-1 rounded hover:bg-rose-50"
               title="Déconnexion"
               aria-label="Déconnexion"
             >
@@ -264,13 +264,13 @@ export default function AppLayoutClient({
         <main className="flex-1 min-w-0 overflow-x-clip lg:overflow-auto pb-16 lg:pb-0">{children}</main>
       </div>
 
-      <nav className="lg:hidden fixed bottom-0 inset-x-0 z-20 h-16 bg-white border-t border-accent-100 flex">
+      <nav className="lg:hidden fixed bottom-0 inset-x-0 z-20 h-16 bg-white border-t border-as-line flex">
         {NAV_MOBILE.map(it => {
           const active = it.href === '/app' ? pathname === '/app' : !!pathname?.startsWith(it.href)
           return (
             <Link key={it.href} href={it.href}
               className={cn('flex-1 flex flex-col items-center justify-center gap-0.5 transition-colors',
-                active ? 'text-accent-600' : 'text-charcoal/40')}>
+                active ? 'text-as-amber' : 'text-as-muted')}>
               <it.icon className="w-5 h-5" strokeWidth={1.75} />
               <span className="text-[11px] font-medium">{it.label}</span>
             </Link>

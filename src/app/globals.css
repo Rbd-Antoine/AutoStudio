@@ -17,22 +17,22 @@
     /* Height of the sticky site header (SiteHeader): anchors land below it. */
     --header-h: 64px;
 
-    /* Light theme tokens shared by the site and the app (shadcn names): the cream paper and the
-       graphite ink of the chart (tailwind.config.ts, `as`). */
+    /* Light theme tokens shared by the site and the app (shadcn names): the cream paper, the
+       graphite ink and the amber action with ink text, as in the chart (tailwind.config.ts, `as`). */
     --background:            45 32% 93%;
     --foreground:            216 11% 9%;
     --card:                  0 0% 100%;
-    --card-foreground:       214 12% 12%;
-    --primary:               33 90% 38%;
-    --primary-foreground:    0 0% 100%;
-    --secondary:             220 12% 95%;
-    --secondary-foreground:  214 12% 15%;
-    --muted:                 220 12% 95%;
-    --muted-foreground:      218 7% 40%;
-    --accent:                33 90% 38%;
-    --accent-foreground:     0 0% 100%;
-    --border:                220 10% 89%;
-    --input:                 220 10% 86%;
+    --card-foreground:       216 11% 9%;
+    --primary:               36 88% 59%;
+    --primary-foreground:    216 11% 9%;
+    --secondary:             44 27% 89%;
+    --secondary-foreground:  216 11% 9%;
+    --muted:                 44 27% 89%;
+    --muted-foreground:      217 8% 32%;
+    --accent:                36 88% 59%;
+    --accent-foreground:     216 11% 9%;
+    --border:                43 18% 84%;
+    --input:                 43 18% 77%;
     --ring:                  36 88% 59%;
     --radius:                0.5rem;
   }

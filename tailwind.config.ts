@@ -13,7 +13,7 @@ const config: Config = {
       colors: {
         // ── Dark surface (charcoal — primary background, unified across marketing + app) ─
         charcoal: {
-          DEFAULT: '#14161A',
+          DEFAULT: '#15171A', // the chart's ink (as.ink), so the app's last charcoal classes match it
           50:  '#F4F5F6',
           100: '#E4E6E8',
           200: '#C7CBD0',

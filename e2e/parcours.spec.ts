@@ -1,6 +1,6 @@
 import path from 'node:path'
 import { expect, test, type Page } from '@playwright/test'
-import { creditsOf, deleteAccount, query, refuseCookies, tokenFor } from './helpers'
+import { creditsOf, deleteAccount, query, refuseCookies, resetSignupLimit, tokenFor } from './helpers'
 
 // A dealer's whole journey, in order, on a fresh account: sign-up from the pricing page, the
 // workspace, a real render (E2E_RENDER=1 only: it calls Gemini), the email link, a photo without
@@ -17,6 +17,7 @@ const fixture = (name: string) => path.join(__dirname, 'fixtures', name)
 let page: Page
 
 test.beforeAll(async ({ browser }) => {
+  await resetSignupLimit()
   page = await browser.newPage()
 })
 

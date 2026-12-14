@@ -1,6 +1,6 @@
 import path from 'node:path'
 import { expect, test, type Page } from '@playwright/test'
-import { deleteAccount, refuseCookies } from './helpers'
+import { deleteAccount, refuseCookies, resetSignupLimit } from './helpers'
 
 // The photo dropped on the home page waits through sign-up or sign-in (IndexedDB) and opens in
 // the editor; a file that is not a usable photo is refused under the zone, without leaving the
@@ -14,6 +14,7 @@ const photo = path.join(__dirname, 'fixtures', 'voiture.jpg')
 let page: Page
 
 test.beforeAll(async ({ browser }) => {
+  await resetSignupLimit()
   page = await browser.newPage()
 })
 

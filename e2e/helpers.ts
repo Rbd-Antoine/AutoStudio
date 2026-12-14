@@ -63,6 +63,13 @@ export async function deleteAccount(email: string): Promise<void> {
   await query('DELETE FROM "User" WHERE email = $1', [email])
 }
 
+/** Forgets this machine's recent sign-ups in the sign-up limit (5 an hour per connection,
+ *  api/auth/register): each run of the suite creates two accounts, so a third run within the hour
+ *  was refused (« Trop de comptes créés depuis cette connexion »). Local database only. */
+export async function resetSignupLimit(): Promise<void> {
+  await query(`DELETE FROM "RateLimitHit" WHERE key LIKE 'register:%'`)
+}
+
 /** Answers the cookie banner (refuse all) when it shows, so it never covers a button. */
 export async function refuseCookies(page: Page): Promise<void> {
   const refuse = page.getByRole('button', { name: 'Tout refuser' })

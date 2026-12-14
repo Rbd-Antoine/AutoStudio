@@ -1,0 +1,104 @@
+import { expect, test } from '@playwright/test'
+import { collectErrors, refuseCookies } from './helpers'
+
+// The public site, on a desktop and on a phone (projects « ordinateur » and « mobile »).
+
+/** Every page the sitemap lists, plus the pages it leaves out on purpose. */
+async function publicPaths(baseURL: string, request: import('@playwright/test').APIRequestContext): Promise<string[]> {
+  const xml = await (await request.get('/sitemap.xml')).text()
+  const fromSitemap = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => new URL(m[1]).pathname)
+  const extra = ['/signin', '/signup', '/forgot-password', '/unsubscribe', '/book-a-demo']
+  return [...new Set([...fromSitemap, ...extra])].filter(p => !p.startsWith('/api')).sort()
+}
+
+test('chaque page publique répond, a un titre et un h1, sans erreur ni débordement', async ({ page, request, baseURL }) => {
+  test.setTimeout(600_000)
+  const paths = await publicPaths(baseURL!, request)
+  expect(paths.length).toBeGreaterThan(30)
+  const problems: string[] = []
+  for (const path of paths) {
+    const errors = collectErrors(page)
+    const res = await page.goto(path, { waitUntil: 'load' })
+    if (!res || res.status() !== 200) { problems.push(`${path} : HTTP ${res?.status()}`); continue }
+    const title = await page.title()
+    if (!title.trim()) problems.push(`${path} : pas de <title>`)
+    if ((await page.locator('h1').count()) !== 1) problems.push(`${path} : ${await page.locator('h1').count()} h1`)
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
+    if (overflow > 0) problems.push(`${path} : débordement horizontal de ${overflow} px`)
+    if (errors.length) problems.push(`${path} : ${errors.join(' | ')}`)
+    page.removeAllListeners('console')
+    page.removeAllListeners('pageerror')
+  }
+  expect(problems).toEqual([])
+})
+
+test('les liens internes de l’accueil, des tarifs et du pied de page mènent quelque part', async ({ page, request }) => {
+  const hrefs = new Set<string>()
+  for (const path of ['/', '/pricing', '/features']) {
+    await page.goto(path)
+    for (const href of await page.locator('a[href^="/"]').evaluateAll(as => as.map(a => a.getAttribute('href')!))) {
+      hrefs.add(href.split('#')[0] || '/')
+    }
+  }
+  const broken: string[] = []
+  for (const href of hrefs) {
+    const res = await request.get(href, { maxRedirects: 5 })
+    if (res.status() >= 400) broken.push(`${href} : ${res.status()}`)
+  }
+  expect(broken).toEqual([])
+})
+
+test('accueil : l’essai gratuit est visible dès l’arrivée et mène à l’inscription', async ({ page }) => {
+  await page.goto('/')
+  await refuseCookies(page)
+  const cta = page.getByRole('link', { name: 'Essayer gratuitement' }).first()
+  await expect(cta).toBeInViewport()
+  await cta.click()
+  await expect(page).toHaveURL(/\/signup/)
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Créer votre compte')
+})
+
+test('accueil : le comparateur se pilote au clavier et le décor change', async ({ page }) => {
+  await page.goto('/')
+  await refuseCookies(page)
+  const slider = page.getByRole('slider', { name: "Comparer la photo d'origine et le rendu" }).first()
+  const start = Number(await slider.getAttribute('aria-valuenow'))
+  await slider.focus()
+  await page.keyboard.press('ArrowLeft')
+  await page.keyboard.press('ArrowLeft')
+  await expect(slider).not.toHaveAttribute('aria-valuenow', String(start))
+
+  const decor = page.getByRole('button', { name: /Studio blanc/ }).first()
+  await decor.click()
+  await expect(decor).toHaveAttribute('aria-pressed', 'true')
+})
+
+test('accueil : une ancre du menu tombe sous l’en-tête collant', async ({ page, isMobile }) => {
+  await page.goto('/')
+  await refuseCookies(page)
+  if (isMobile) {
+    await page.getByRole('button', { name: 'Ouvrir le menu' }).click()
+    await page.locator('#mobile-menu').getByRole('link', { name: 'FAQ' }).click()
+  } else {
+    await page.getByRole('navigation', { name: 'Navigation principale' }).getByRole('link', { name: 'FAQ' }).click()
+  }
+  await expect(page).toHaveURL(/#faq$/)
+  const faq = page.locator('#faq')
+  await expect(faq).toBeInViewport()
+  await page.waitForTimeout(800) // the smooth scroll settles
+  const header = await page.locator('header').first().boundingBox()
+  const box = await faq.boundingBox()
+  expect(box!.y).toBeGreaterThanOrEqual((header?.height ?? 64) - 2)
+  expect(box!.y).toBeLessThan(200)
+})
+
+test('les éditions retirées redirigent vers le français', async ({ request }) => {
+  const res = await request.get('/en/pricing', { maxRedirects: 0 })
+  expect([301, 308]).toContain(res.status())
+  expect(res.headers()['location']).toMatch(/\/pricing$/)
+})
+
+test('robots.txt et sitemap.xml répondent', async ({ request }) => {
+  expect((await request.get('/robots.txt')).status()).toBe(200)
+  expect((await request.get('/sitemap.xml')).status()).toBe(200)
+})

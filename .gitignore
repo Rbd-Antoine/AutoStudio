@@ -29,3 +29,7 @@ tsconfig.tsbuildinfo
 # Python (services/vehicle-protection)
 __pycache__/
 .pytest_cache/
+
+# Playwright
+test-results/
+playwright-report/

@@ -16,7 +16,9 @@
     "db:studio": "prisma studio",
     "check:watchdog": "tsx scripts/check-watchdog.ts",
     "check:vehicle-protection": "tsx scripts/check-vehicle-protection.ts",
-    "check:photo-check": "tsx scripts/check-photo-check.ts"
+    "check:photo-check": "tsx scripts/check-photo-check.ts",
+    "check:fulfillment": "tsx scripts/check-fulfillment.ts",
+    "test:e2e": "playwright test"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"
@@ -67,6 +69,7 @@
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.1",
+    "@playwright/test": "1.66.0",
     "@types/bcryptjs": "^2.4.6",
     "@types/node": "^22",
     "@types/pg": "^8.20.0",
@@ -75,7 +78,7 @@
     "autoprefixer": "^10.4.21",
     "eslint": "^9.17.0",
     "eslint-config-next": "^15.5.27",
-    "playwright": "1.49.1",
+    "playwright": "1.66.0",
     "postcss": "^8.5.3",
     "prisma": "^7.8.0",
     "tailwindcss": "^3.4.17",

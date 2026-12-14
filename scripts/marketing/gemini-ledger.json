@@ -2619,5 +2619,16 @@
       "serviceTier": "standard"
     },
     "note": "2400x1792, 18 s"
+  },
+  {
+    "at": "2026-12-13T23:43:13.469Z",
+    "model": "gemini-nano-banana-2.1",
+    "size": "editor",
+    "car": "e2e/fixtures/voiture.jpg",
+    "decor": "showroom-lumiere",
+    "tag": "e2e-parcours",
+    "ok": true,
+    "estEur": 0.05,
+    "note": "rendu du test de parcours (npm run test:e2e avec E2E_RENDER=1), par l'éditeur ; plus deux lectures de photo par le modèle texte, négligeables"
   }
 ]

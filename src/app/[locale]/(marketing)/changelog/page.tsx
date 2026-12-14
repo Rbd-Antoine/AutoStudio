@@ -76,20 +76,20 @@ function formatDate(iso: string) {
 export default function ChangelogPage() {
   return (
     <PageIntro title="Les nouveautés d'AutoStudio." lead="Ce qui a changé dans l'outil, des plus récentes aux plus anciennes.">
-      <ol className="mt-12 flex max-w-3xl flex-col gap-10 border-l border-[#E3E5E8] pb-8 pl-6 sm:pl-8">
+      <ol className="mt-12 flex max-w-3xl flex-col gap-10 border-l border-as-line pb-8 pl-6 sm:pl-8">
         {ENTRIES.map(e => (
           <li key={e.date} className="relative">
-            <span aria-hidden="true" className="absolute -left-[1.84rem] top-1.5 h-3 w-3 rounded-full bg-[#F2A93B] ring-4 ring-white sm:-left-[2.34rem]" />
-            <time dateTime={e.date} className="text-sm text-[#5B616B]">{formatDate(e.date)}</time>
+            <span aria-hidden="true" className="absolute -left-[1.84rem] top-1.5 h-3 w-3 rounded-full bg-as-action ring-4 ring-white sm:-left-[2.34rem]" />
+            <time dateTime={e.date} className="text-sm text-as-muted">{formatDate(e.date)}</time>
             <h2 className="font-display mt-1 text-2xl font-extrabold text-ink">{e.title}</h2>
-            <ul className="mt-3 flex list-disc flex-col gap-2 pl-5 leading-relaxed text-[#33373D] marker:text-[#C97F12]">
+            <ul className="mt-3 flex list-disc flex-col gap-2 pl-5 leading-relaxed text-as-ink marker:text-as-amber">
               {e.items.map(item => <li key={item}>{item}</li>)}
             </ul>
           </li>
         ))}
       </ol>
-      <p className="pb-8 text-[#4A4F57]">
-        Une idée pour l&apos;outil ? <Link href="/contact" className="font-semibold text-[#7A4505] underline underline-offset-4">Dites-le-nous</Link>.
+      <p className="pb-8 text-as-muted">
+        Une idée pour l&apos;outil ? <Link href="/contact" className="font-semibold text-as-amber underline underline-offset-4">Dites-le-nous</Link>.
       </p>
     </PageIntro>
   )

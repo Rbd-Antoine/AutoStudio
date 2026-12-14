@@ -45,26 +45,26 @@ export function UnsubscribeClient({ contactEmail }: { contactEmail: string }) {
   }
 
   return (
-    <div className="w-full max-w-md rounded-2xl border border-accent-100 bg-white p-8 text-center shadow-sm">
+    <div className="w-full max-w-md rounded-card border border-as-line bg-as-surface p-8 text-center">
       {state === 'working' && (
         <>
-          <Loader2 className="mx-auto h-8 w-8 animate-spin text-accent-400" />
-          <p className="mt-4 text-charcoal/60">Désinscription en cours…</p>
+          <Loader2 className="mx-auto h-8 w-8 animate-spin text-as-amber" />
+          <p className="mt-4 text-as-muted">Désinscription en cours…</p>
         </>
       )}
 
       {state === 'unsubscribed' && (
         <>
-          <CheckCircle className="mx-auto h-9 w-9 text-accent-500" strokeWidth={1.75} />
-          <h1 className="mt-4 font-display text-2xl font-bold text-charcoal">C’est fait</h1>
-          <p className="mt-3 text-[15px] leading-relaxed text-charcoal/65">
+          <CheckCircle className="mx-auto h-9 w-9 text-as-amber" strokeWidth={1.75} />
+          <h1 className="mt-4 font-display text-[32px] font-extrabold leading-[1] text-as-ink">C’est fait</h1>
+          <p className="mt-3 text-[15px] leading-relaxed text-as-muted">
             Vous ne recevrez plus nos emails de conseils et de relance. Les emails liés à votre compte
             (reçus, mot de passe) continuent d’arriver.
           </p>
           <button
             onClick={() => toggle('resubscribe')}
             disabled={busy}
-            className="mt-6 text-sm font-medium text-accent-600 underline hover:text-accent-700 disabled:opacity-50"
+            className="mt-6 text-sm font-medium text-as-amber underline hover:text-as-amber disabled:opacity-50"
           >
             {busy ? 'Un instant…' : 'Annuler, je veux continuer à les recevoir'}
           </button>
@@ -73,15 +73,15 @@ export function UnsubscribeClient({ contactEmail }: { contactEmail: string }) {
 
       {state === 'resubscribed' && (
         <>
-          <CheckCircle className="mx-auto h-9 w-9 text-accent-500" strokeWidth={1.75} />
-          <h1 className="mt-4 font-display text-2xl font-bold text-charcoal">Vous êtes réinscrit</h1>
-          <p className="mt-3 text-[15px] leading-relaxed text-charcoal/65">
+          <CheckCircle className="mx-auto h-9 w-9 text-as-amber" strokeWidth={1.75} />
+          <h1 className="mt-4 font-display text-[32px] font-extrabold leading-[1] text-as-ink">Vous êtes réinscrit</h1>
+          <p className="mt-3 text-[15px] leading-relaxed text-as-muted">
             Vous recevrez de nouveau nos emails de conseils et de relance.
           </p>
           <button
             onClick={() => toggle('unsubscribe')}
             disabled={busy}
-            className="mt-6 text-sm font-medium text-charcoal/45 underline hover:text-charcoal/70 disabled:opacity-50"
+            className="mt-6 text-sm font-medium text-as-muted underline hover:text-as-muted disabled:opacity-50"
           >
             {busy ? 'Un instant…' : 'Me désinscrire'}
           </button>
@@ -90,16 +90,16 @@ export function UnsubscribeClient({ contactEmail }: { contactEmail: string }) {
 
       {(state === 'invalid' || state === 'error') && (
         <>
-          <AlertCircle className="mx-auto h-9 w-9 text-amber-500" strokeWidth={1.75} />
-          <h1 className="mt-4 font-display text-2xl font-bold text-charcoal">
+          <AlertCircle className="mx-auto h-9 w-9 text-as-amber" strokeWidth={1.75} />
+          <h1 className="mt-4 font-display text-[32px] font-extrabold leading-[1] text-as-ink">
             {state === 'invalid' ? 'Lien invalide' : 'Une erreur est survenue'}
           </h1>
-          <p className="mt-3 text-[15px] leading-relaxed text-charcoal/65">
+          <p className="mt-3 text-[15px] leading-relaxed text-as-muted">
             {state === 'invalid'
               ? 'Ce lien de désinscription est incomplet ou abîmé. Écrivez-nous et nous vous désinscrirons à la main :'
               : 'La désinscription n’a pas pu être enregistrée. Réessayez, ou écrivez-nous :'}
             {' '}
-            <a href={`mailto:${contactEmail}?subject=${encodeURIComponent('Désinscription')}`} className="text-accent-600 underline">
+            <a href={`mailto:${contactEmail}?subject=${encodeURIComponent('Désinscription')}`} className="text-as-amber underline">
               {contactEmail}
             </a>
           </p>
@@ -107,7 +107,7 @@ export function UnsubscribeClient({ contactEmail }: { contactEmail: string }) {
             <button
               onClick={() => toggle('unsubscribe')}
               disabled={busy}
-              className="mt-6 rounded-xl bg-accent-500 px-5 py-2.5 text-sm font-semibold text-white hover:bg-accent-600 disabled:opacity-50"
+              className="btn btn-primary mt-6 disabled:opacity-50"
             >
               {busy ? 'Un instant…' : 'Réessayer'}
             </button>

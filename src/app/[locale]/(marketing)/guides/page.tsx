@@ -39,7 +39,7 @@ export default function GuidesIndexPage() {
         {byCategory.length > 1 && (
           <nav aria-label="Catégories" className="mt-8 flex flex-wrap gap-2">
             {byCategory.map(s => (
-              <a key={s.category} href={`#cat-${slugify(s.category)}`} className="rounded-md border border-[#E3E5E8] px-3.5 py-2 text-sm font-medium text-[#33373D] hover:border-ink hover:text-ink">
+              <a key={s.category} href={`#cat-${slugify(s.category)}`} className="rounded-img border border-as-line px-3.5 py-2 text-sm font-medium text-as-ink hover:border-ink hover:text-ink">
                 {s.category}
               </a>
             ))}
@@ -50,7 +50,7 @@ export default function GuidesIndexPage() {
       <div className="page-container flex flex-col gap-16 pb-20 sm:pb-24">
         {byCategory.map(section => (
           <section key={section.category} aria-labelledby={`cat-${slugify(section.category)}`}>
-            <h2 id={`cat-${slugify(section.category)}`} className="font-display border-b border-[#E3E5E8] pb-3 text-[1.875rem] font-extrabold text-ink">
+            <h2 id={`cat-${slugify(section.category)}`} className="font-display border-b border-as-line pb-3 text-[1.875rem] font-extrabold text-ink">
               {section.category}
             </h2>
             <ul className="mt-8 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">

@@ -22,18 +22,18 @@ export default function ContactPage() {
         <Suspense fallback={null}>
           <ContactForm />
         </Suspense>
-        <aside className="flex flex-col gap-6 text-[#4A4F57]">
+        <aside className="flex flex-col gap-6 text-as-muted">
           <div>
             <h2 className="font-semibold text-ink">Par email</h2>
-            <p className="mt-1"><a href={`mailto:${CONTACT_EMAIL}`} className="font-medium text-[#7A4505] underline underline-offset-4">{CONTACT_EMAIL}</a></p>
+            <p className="mt-1"><a href={`mailto:${CONTACT_EMAIL}`} className="font-medium text-as-amber underline underline-offset-4">{CONTACT_EMAIL}</a></p>
           </div>
           <div>
             <h2 className="font-semibold text-ink">Une question d&apos;utilisation ?</h2>
-            <p className="mt-1">Le <Link href="/guide" className="font-medium text-[#7A4505] underline underline-offset-4">guide d&apos;utilisation</Link> et l&apos;<Link href="/help" className="font-medium text-[#7A4505] underline underline-offset-4">aide</Link> répondent aux plus fréquentes.</p>
+            <p className="mt-1">Le <Link href="/guide" className="font-medium text-as-amber underline underline-offset-4">guide d&apos;utilisation</Link> et l&apos;<Link href="/help" className="font-medium text-as-amber underline underline-offset-4">aide</Link> répondent aux plus fréquentes.</p>
           </div>
           <div>
             <h2 className="font-semibold text-ink">Plusieurs sites ?</h2>
-            <p className="mt-1"><Link href="/book-a-demo" className="font-medium text-[#7A4505] underline underline-offset-4">Réservez une démonstration</Link> sur vos propres photos.</p>
+            <p className="mt-1"><Link href="/book-a-demo" className="font-medium text-as-amber underline underline-offset-4">Réservez une démonstration</Link> sur vos propres photos.</p>
           </div>
         </aside>
       </div>

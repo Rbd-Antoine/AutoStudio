@@ -1,15 +1,19 @@
 import type { Metadata } from 'next'
 import { SITE_URL } from '@/lib/site-config'
 import { getPublicPricing } from '@/lib/public-pricing'
-import { DECORS } from '@/lib/showcase'
+import { DECORS, EXAMPLES_NOTE } from '@/lib/showcase'
 import { PageIntro } from '@/components/site/PageIntro'
-import { Band } from '@/components/site/Section'
+import { Band, SectionHeading } from '@/components/site/Section'
 import { CtaBand } from '@/components/site/CtaBand'
 import { Features, Row } from '../_home/Features'
 import { BatchGrid } from '../_home/BatchGrid'
+import { ProblemPairs } from '../_home/ProblemPairs'
+import { Showcase } from '../_home/Showcase'
 
 // What AutoStudio does, feature by feature, each shown on a real output of the editor; the
 // captions say what is real and what was made for the demonstration. Costs come from AiFeature.
+// Since the home of 14/12/2026 shows two examples only, the faults of a lot photo and the gallery
+// of every car in every background live here (#exemples, linked from the home).
 export const revalidate = 60
 
 const TITLE = 'Fonctionnalités'
@@ -25,6 +29,7 @@ export const metadata: Metadata = {
 
 const SECTIONS = [
   { id: 'rendu', label: 'Le rendu' },
+  { id: 'exemples', label: 'Les exemples' },
   { id: 'votre-fond', label: 'Votre fond et votre logo' },
   { id: 'retouche', label: 'La retouche' },
   { id: 'reseaux', label: 'Les vidéos', video: true },
@@ -46,7 +51,7 @@ export default async function FeaturesPage() {
             <a
               key={s.id}
               href={`#${s.id}`}
-              className="rounded-md border border-[#E3E5E8] px-3.5 py-2 text-sm font-medium text-[#33373D] transition-colors hover:border-ink hover:text-ink"
+              className="inline-flex min-h-11 items-center rounded-card border border-as-ink/20 px-3.5 text-sm font-medium text-as-ink transition-colors hover:border-as-ink"
             >
               {s.label}
             </a>
@@ -75,25 +80,43 @@ export default async function FeaturesPage() {
               width={1600}
               height={1200}
               decoding="async"
-              className="block aspect-[4/3] w-full rounded-lg object-cover"
+              className="block aspect-[4/3] w-full rounded-img object-cover"
             />
           </Row>
         </div>
-        <Features retouchCost={retouchCost} videoCost={videoCost} level="h2" flip />
+      </Band>
+
+      <Band id="problemes" labelledBy="problemes-title">
+        <SectionHeading
+          id="problemes-title"
+          title="Le parc ne fait pas vendre la voiture."
+          lead="Sur une annonce, l'acheteur se fait une idée en une seconde. Trois défauts reviennent sur les photos prises sur le parc : le décor les efface tous."
+        />
+        <ProblemPairs />
+      </Band>
+
+      <Band id="exemples" tone="showroom" labelledBy="exemples-title">
+        <SectionHeading
+          id="exemples-title"
+          tone="dark"
+          title="Essayez sur nos exemples."
+          lead="Quatre voitures, quatre décors. Choisissez, puis faites glisser le curseur pour comparer avec la photo d'origine."
+        />
+        <Showcase note={EXAMPLES_NOTE} />
+      </Band>
+
+      <Band labelledBy="fonctions-title">
+        <SectionHeading id="fonctions-title" title="Plus qu'un changement de fond." lead="Ce qu'il faut pour des annonces homogènes, à votre marque, et prêtes pour vos réseaux." />
+        <Features retouchCost={retouchCost} videoCost={videoCost} level="h3" />
       </Band>
 
       <Band id="lot" tone="atelier" labelledBy="lot-title">
         <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-14">
-          <div>
-            <span className="light-bar" aria-hidden="true" />
-            <h2 id="lot-title" className="font-display mt-5 text-[clamp(1.75rem,3vw,2.5rem)] font-extrabold leading-[1.02] text-ink">
-              Cinq photos d&apos;un coup, un seul fichier.
-            </h2>
-            <p className="mt-4 text-lg leading-relaxed text-[#4A4F57]">
-              Glissez toutes les vues d&apos;un véhicule, ou cinq voitures différentes. Elles sont rendues en même temps, dans le même
-              décor, en 30 à 90 secondes. Dans la bibliothèque, téléchargez une photo ou tout un lot en un fichier zip.
-            </p>
-          </div>
+          <SectionHeading
+            id="lot-title"
+            title="Cinq photos d'un coup, un seul fichier."
+            lead="Glissez toutes les vues d'un véhicule, ou cinq voitures différentes. Elles sont rendues en même temps, dans le même décor, en 30 à 90 secondes. Dans la bibliothèque, téléchargez une photo ou tout un lot en un fichier zip."
+          />
           <BatchGrid />
         </div>
       </Band>

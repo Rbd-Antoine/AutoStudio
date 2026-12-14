@@ -58,7 +58,7 @@ export default function CookiesPage() {
       <LegalSection title="Contact">
         <p>
           Pour toute question, écrivez à <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
-          Voir aussi notre <Link href="/legal/privacy" className="text-accent-600 underline underline-offset-2 hover:text-accent-700">politique de confidentialité</Link>.
+          Voir aussi notre <Link href="/legal/privacy" className="text-as-amber underline underline-offset-2 hover:text-as-amber">politique de confidentialité</Link>.
         </p>
       </LegalSection>
     </LegalPageLayout>

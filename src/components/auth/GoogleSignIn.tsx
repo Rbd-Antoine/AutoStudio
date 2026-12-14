@@ -30,9 +30,9 @@ export function GoogleSignInSection({ label, note, callbackUrl = '/app' }: { lab
       {note}
 
       <div className="flex items-center gap-3 my-6">
-        <div className="h-px flex-1 bg-[#E3E5E8]" />
-        <span className="text-sm text-[#5B616B]">ou avec votre email</span>
-        <div className="h-px flex-1 bg-[#E3E5E8]" />
+        <div className="h-px flex-1 bg-as-line" />
+        <span className="text-sm text-as-muted">ou avec votre email</span>
+        <div className="h-px flex-1 bg-as-line" />
       </div>
     </>
   )

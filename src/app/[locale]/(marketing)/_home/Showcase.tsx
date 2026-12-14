@@ -48,9 +48,9 @@ export function Showcase({ note }: { note: string }) {
         before={{ ...comparePicture(car, 'before'), alt: `Photo d'origine : ${carName(car).toLowerCase()} sur un parc de véhicules d'occasion` }}
         after={{ ...comparePicture(car, decor), alt: `Rendu AutoStudio : ${carName(car).toLowerCase()} dans le décor ${decorName(decor)}` }}
         sizes="(min-width: 1024px) 66vw, calc(100vw - 32px)"
-        className="ring-1 ring-showroom-line"
+        className="ring-1 ring-as-cream/15"
       />
-        <p className="mt-4 text-sm leading-relaxed text-[#9AA0A8]">{fr(note)}</p>
+        <p className="mt-4 text-sm leading-relaxed text-as-cream/70">{fr(note)}</p>
       </div>
       <div className="flex flex-col gap-8">
         <Picker
@@ -76,7 +76,7 @@ function Picker({ label, items, value, onPick }: { label: string; items: { id: s
   const id = `picker-${label.replace(/\W+/g, '-').toLowerCase()}`
   return (
     <div>
-      <h3 id={id} className="text-sm font-semibold text-white">{label}</h3>
+      <h3 id={id} className="text-sm font-semibold text-as-cream">{label}</h3>
       <div role="group" aria-labelledby={id} className="mt-3 grid grid-cols-2 gap-2">
         {items.map(item => {
           const active = item.id === value
@@ -87,13 +87,13 @@ function Picker({ label, items, value, onPick }: { label: string; items: { id: s
               aria-pressed={active}
               onClick={() => onPick(item.id)}
               className={cn(
-                'overflow-hidden rounded-md border text-left transition-colors',
-                active ? 'border-[#F2A93B] ring-1 ring-[#F2A93B]' : 'border-showroom-line hover:border-[#5B616B]',
+                'overflow-hidden rounded-img border text-left transition-colors',
+                active ? 'border-as-action ring-1 ring-as-action' : 'border-as-cream/15 hover:border-as-cream/50',
               )}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={item.thumb} srcSet={`${item.thumb} 240w, ${item.large}`} sizes="(min-width: 1024px) 190px, 45vw" alt="" width={240} height={180} loading="lazy" decoding="async" className="block aspect-[4/3] w-full object-cover" />
-              <span className={cn('block bg-showroom-2 px-2.5 py-2 text-[0.8125rem] font-medium leading-tight', active ? 'text-white' : 'text-[#A9AEB6]')}>
+              <span className={cn('block bg-[#23262B] px-2.5 py-2 text-[0.8125rem] font-medium leading-tight', active ? 'text-as-cream' : 'text-as-cream/70')}>
                 {item.name}
               </span>
             </button>

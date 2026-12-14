@@ -33,7 +33,7 @@ export function ProblemPairs() {
       {PAIRS.map(p => (
         <li key={p.car}>
           <figure>
-            <div className="relative overflow-hidden rounded-lg bg-atelier">
+            <div className="relative overflow-hidden rounded-img bg-as-line">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={`/compare/${p.car}/${p.decor}-sm.webp`}
@@ -46,7 +46,7 @@ export function ProblemPairs() {
                 decoding="async"
                 className="block aspect-[4/3] w-full object-cover"
               />
-              <div className="absolute bottom-3 left-3 w-[34%] overflow-hidden rounded-md shadow-[0_8px_24px_-8px_rgba(0,0,0,0.6)] ring-2 ring-white">
+              <div className="absolute bottom-3 left-3 w-[34%] overflow-hidden rounded-img shadow-[0_8px_24px_-8px_rgba(0,0,0,0.6)] ring-2 ring-as-surface">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={compareThumb(p.car, 'before')}
@@ -63,8 +63,8 @@ export function ProblemPairs() {
               </div>
             </div>
             <figcaption className="mt-4">
-              <h3 className="text-lg font-bold text-ink">{p.title}</h3>
-              <p className="mt-1.5 leading-relaxed text-[#4A4F57]">{fr(p.body)}</p>
+              <h3 className="font-display text-[24px] font-extrabold leading-[1.05] text-as-ink">{p.title}</h3>
+              <p className="mt-2 leading-relaxed text-as-muted">{fr(p.body)}</p>
             </figcaption>
           </figure>
         </li>

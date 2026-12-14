@@ -38,9 +38,9 @@ function SignInForm() {
   return (
     <div>
       <h1 className="auth-title font-display">Se connecter</h1>
-      <p className="mt-2 text-[#4A4F57]">
+      <p className="mt-2 text-as-muted">
         Pas encore de compte ?{' '}
-        <Link href="/signup" className="font-semibold text-[#7A4505] underline underline-offset-4">Créer un compte gratuit</Link>
+        <Link href="/signup" className="font-semibold text-as-amber underline underline-offset-4">Créer un compte gratuit</Link>
       </p>
 
       <div className="mt-8">
@@ -51,7 +51,7 @@ function SignInForm() {
         <div>
           <label htmlFor="email" className="auth-label">Email</label>
           <div className="relative mt-1.5">
-            <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8A9099]" strokeWidth={1.75} aria-hidden="true" />
+            <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-as-muted" strokeWidth={1.75} aria-hidden="true" />
             <input id="email" type="email" required autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="vous@garage.fr" className="auth-input" />
           </div>
         </div>
@@ -59,15 +59,15 @@ function SignInForm() {
         <div>
           <div className="flex items-baseline justify-between gap-3">
             <label htmlFor="password" className="auth-label">Mot de passe</label>
-            <Link href="/forgot-password" className="text-sm text-[#5B616B] underline-offset-4 hover:text-ink hover:underline">Mot de passe oublié ?</Link>
+            <Link href="/forgot-password" className="text-sm text-as-muted underline-offset-4 hover:text-as-ink hover:underline">Mot de passe oublié ?</Link>
           </div>
           <div className="relative mt-1.5">
-            <KeyRound className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8A9099]" strokeWidth={1.75} aria-hidden="true" />
+            <KeyRound className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-as-muted" strokeWidth={1.75} aria-hidden="true" />
             <input id="password" type="password" required autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)} className="auth-input" />
           </div>
         </div>
 
-        {error && <p role="alert" className="rounded-lg border border-[#E9B7B0] bg-[#FDF1EF] px-4 py-3 text-sm text-[#8A2A1C]">{error}</p>}
+        {error && <p role="alert" className="rounded-card border border-[#E9B7B0] bg-[#FDF1EF] px-4 py-3 text-sm text-[#8A2A1C]">{error}</p>}
 
         <button type="submit" disabled={loading} className="btn btn-primary btn-lg mt-1 w-full disabled:cursor-not-allowed disabled:opacity-60">
           {loading ? <><Loader2 className="h-4 w-4 animate-spin" strokeWidth={2} aria-hidden="true" /> Connexion…</> : 'Se connecter'}

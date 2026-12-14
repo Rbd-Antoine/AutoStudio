@@ -2,10 +2,10 @@
 // on the left marks it, no icon.
 export function Callout({ label, html }: { label: string; html: string }) {
   return (
-    <aside className="not-prose my-7 rounded-r-lg border-l-4 border-[#F2A93B] bg-atelier px-5 py-4">
+    <aside className="not-prose my-7 rounded-r-lg border-l-4 border-as-action bg-as-surface px-5 py-4">
       <p className="text-sm font-bold text-ink">{label}</p>
       <div
-        className="mt-1 text-[15px] leading-relaxed text-[#33373D] [&_a]:text-[#7A4505] [&_a]:underline [&_em]:italic [&_strong]:font-semibold [&_strong]:text-ink"
+        className="mt-1 text-[15px] leading-relaxed text-as-ink [&_a]:text-as-amber [&_a]:underline [&_em]:italic [&_strong]:font-semibold [&_strong]:text-ink"
         dangerouslySetInnerHTML={{ __html: html }}
       />
     </aside>

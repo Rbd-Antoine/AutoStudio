@@ -88,7 +88,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
       </article>
 
       {related.length > 0 && (
-        <aside aria-labelledby="guides-lies" className="border-t border-[#E3E5E8] bg-atelier py-16">
+        <aside aria-labelledby="guides-lies" className="border-t border-as-line bg-as-surface py-16">
           <div className="page-container">
             <h2 id="guides-lies" className="font-display text-[1.875rem] font-extrabold text-ink">À lire aussi</h2>
             <ul className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-3">

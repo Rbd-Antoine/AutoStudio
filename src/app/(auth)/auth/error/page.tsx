@@ -50,7 +50,7 @@ const ERROR_META: Record<string, { title: string; description: string }> = {
 
 export default function AuthErrorPage() {
   return (
-    <Suspense fallback={<div className="text-center text-charcoal/55">Loading…</div>}>
+    <Suspense fallback={<div className="text-center text-as-muted">Loading…</div>}>
       <ErrorContent />
     </Suspense>
   )
@@ -63,19 +63,19 @@ function ErrorContent() {
 
   return (
     <div className="text-center">
-      <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-rose-500/10 border border-rose-500/25 mb-6">
-        <AlertTriangle className="w-7 h-7 text-rose-300" strokeWidth={1.5} />
+      <div className="inline-flex items-center justify-center w-16 h-16 rounded-card bg-[#FDF1EF] border border-[#E9B7B0] mb-6">
+        <AlertTriangle className="w-7 h-7 text-[#8A2A1C]" strokeWidth={1.5} />
       </div>
 
       <h1 className="auth-title font-display">
         {meta.title}
       </h1>
       <p
-        className="text-charcoal/65 mt-3 text-[15px] max-w-sm mx-auto"
+        className="text-as-muted mt-3 text-[15px] max-w-sm mx-auto"
         dangerouslySetInnerHTML={{ __html: meta.description }}
       />
 
-      <div className="mt-2 text-sm text-[#5B616B]">
+      <div className="mt-2 text-sm text-as-muted">
         Code: {errorKey}
       </div>
 
@@ -89,7 +89,7 @@ function ErrorContent() {
         </Link>
         <Link
           href="/contact"
-          className="text-xs text-charcoal/55 hover:text-charcoal py-2 inline-flex items-center justify-center gap-1.5"
+          className="text-xs text-as-muted hover:text-as-ink py-2 inline-flex items-center justify-center gap-1.5"
         >
           <LifeBuoy className="w-3.5 h-3.5" strokeWidth={1.75} />
           Contact support

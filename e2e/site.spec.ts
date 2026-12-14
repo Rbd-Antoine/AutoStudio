@@ -81,6 +81,19 @@ test('accueil : le comparateur du haut se pilote au clavier', async ({ page }) =
   await expect(slider).not.toHaveAttribute('aria-valuenow', String(start))
 })
 
+test('fonctionnalités : le lien « tous les décors » de l’accueil ouvre la galerie, où l’on change de décor', async ({ page }) => {
+  await page.goto('/')
+  await refuseCookies(page)
+  await page.getByRole('link', { name: 'Essayer toutes les voitures sur tous les décors' }).click()
+  await expect(page).toHaveURL(/\/features#exemples$/)
+  const gallery = page.locator('#exemples')
+  await expect(gallery).toBeInViewport()
+  const decor = gallery.getByRole('button', { name: /Studio blanc/ })
+  await decor.click()
+  await expect(decor).toHaveAttribute('aria-pressed', 'true')
+  await expect(gallery.getByRole('img', { name: /dans le décor studio blanc/i })).toBeVisible()
+})
+
 test('accueil : une ancre du menu tombe sous l’en-tête collant', async ({ page, isMobile }) => {
   await page.goto('/')
   await refuseCookies(page)

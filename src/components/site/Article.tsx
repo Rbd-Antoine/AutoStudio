@@ -9,7 +9,7 @@ import { fr } from '@/lib/typo'
 
 export function Breadcrumbs({ items }: { items: { href?: string; label: string }[] }) {
   return (
-    <nav aria-label="Fil d'Ariane" className="text-sm text-[#5B616B]">
+    <nav aria-label="Fil d'Ariane" className="text-sm text-as-muted">
       <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
         {items.map((item, i) => (
           <li key={item.label} className="flex min-w-0 items-center gap-2">
@@ -17,7 +17,7 @@ export function Breadcrumbs({ items }: { items: { href?: string; label: string }
             {item.href ? (
               <Link href={item.href} className="hover:text-ink hover:underline">{item.label}</Link>
             ) : (
-              <span aria-current="page" className="truncate text-[#33373D]">{item.label}</span>
+              <span aria-current="page" className="truncate text-as-ink">{item.label}</span>
             )}
           </li>
         ))}
@@ -44,18 +44,18 @@ export function ArticleHeader({
   return (
     <header>
       <Breadcrumbs items={breadcrumbs} />
-      {category && <p className="mt-8 text-sm font-semibold text-[#7A4505]">{category}</p>}
+      {category && <p className="mt-8 text-sm font-semibold text-as-amber">{category}</p>}
       <h1 className={cn('font-display text-[clamp(2.25rem,5vw,3.75rem)] font-extrabold leading-[1.0] text-ink', category ? 'mt-2' : 'mt-8')}>
         {fr(title)}
       </h1>
-      <p className="mt-5 text-lg leading-relaxed text-[#4A4F57]">{fr(description)}</p>
-      <div className="mt-6 border-y border-[#E3E5E8] py-4 text-sm text-[#5B616B]">{meta}</div>
+      <p className="mt-5 text-lg leading-relaxed text-as-muted">{fr(description)}</p>
+      <div className="mt-6 border-y border-as-line py-4 text-sm text-as-muted">{meta}</div>
       {image && (
         <figure className="mt-10">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-atelier">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-card bg-as-surface">
             <Image src={image.src} alt={image.alt} fill priority sizes="(min-width: 768px) 768px, 100vw" className="object-cover" />
           </div>
-          {image.caption && <figcaption className="mt-3 text-sm leading-relaxed text-[#5B616B]">{fr(image.caption)}</figcaption>}
+          {image.caption && <figcaption className="mt-3 text-sm leading-relaxed text-as-muted">{fr(image.caption)}</figcaption>}
         </figure>
       )}
     </header>
@@ -79,12 +79,12 @@ export function ArticleCard({
 }) {
   return (
     <Link href={href} className="group flex h-full flex-col">
-      <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-atelier">{image}</div>
-      <H className="mt-4 text-lg font-bold leading-snug text-ink group-hover:underline group-hover:decoration-[#F2A93B] group-hover:decoration-2 group-hover:underline-offset-4">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-card bg-as-surface">{image}</div>
+      <H className="mt-4 text-lg font-bold leading-snug text-ink group-hover:underline group-hover:decoration-as-action group-hover:decoration-2 group-hover:underline-offset-4">
         {fr(title)}
       </H>
-      <p className="mt-2 line-clamp-3 text-[15px] leading-relaxed text-[#4A4F57]">{fr(description)}</p>
-      <p className="mt-3 text-sm text-[#5B616B]">{meta}</p>
+      <p className="mt-2 line-clamp-3 text-[15px] leading-relaxed text-as-muted">{fr(description)}</p>
+      <p className="mt-3 text-sm text-as-muted">{meta}</p>
     </Link>
   )
 }

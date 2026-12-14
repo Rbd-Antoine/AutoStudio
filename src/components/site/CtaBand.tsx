@@ -1,7 +1,9 @@
 import { TrackedLink } from '@/app/[locale]/(marketing)/_components/TrackedLink'
 import { fr } from '@/lib/typo'
 
-// The closing call to action of a page, in the dark showroom: one promise, one button.
+// The closing call to action of an inner page. It sits right above the footer, which is ink too:
+// the two read as one dark block (Florelis' Croquis pages), split by a hairline. The ctaIds keep
+// their `${location}_*` names so the analytics series go on.
 export function CtaBand({
   title = 'Votre prochaine annonce, en showroom.',
   body,
@@ -12,14 +14,13 @@ export function CtaBand({
   location: string
 }) {
   return (
-    <section aria-labelledby={`cta-${location}`} className="bg-showroom py-16 text-white sm:py-20">
-      <div className="page-container flex flex-col items-start gap-8 lg:flex-row lg:items-end lg:justify-between">
+    <section aria-labelledby={`cta-${location}`} className="on-ink border-b border-as-cream/15 bg-as-ink text-as-cream">
+      <div className="page-container flex flex-col items-start gap-8 py-16 md:py-20 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-2xl">
-          <span className="light-bar" aria-hidden="true" />
-          <h2 id={`cta-${location}`} className="font-display mt-5 text-[clamp(2rem,4.4vw,3.5rem)] font-extrabold leading-[0.98]">
-            {title}
+          <h2 id={`cta-${location}`} className="font-display text-[40px] font-extrabold leading-[1] text-balance md:text-[56px]">
+            {fr(title)}
           </h2>
-          <p className="mt-4 text-lg text-[#C9CDD3]">{fr(body)}</p>
+          <p className="mt-4 text-base text-as-cream/80 md:text-xl">{fr(body)}</p>
         </div>
         <div className="flex flex-wrap gap-3">
           <TrackedLink href="/signup" ctaId={`${location}_signup`} label="Essayer gratuitement" location={location} className="btn btn-primary btn-lg">

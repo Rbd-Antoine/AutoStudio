@@ -43,21 +43,21 @@ export function ContactForm() {
 
   if (status === 'success') {
     return (
-      <div role="status" className="rounded-xl border border-[#E3E5E8] bg-atelier p-8">
+      <div role="status" className="rounded-card border border-as-line bg-as-surface p-8">
         <h2 className="font-display text-2xl font-extrabold text-ink">Message envoyé.</h2>
-        <p className="mt-2 text-[#4A4F57]">Nous vous répondons à l&apos;adresse {email}.</p>
+        <p className="mt-2 text-as-muted">Nous vous répondons à l&apos;adresse {email}.</p>
       </div>
     )
   }
 
-  const field = 'mt-1.5 block w-full rounded-lg border border-[#C9CDD3] bg-white px-4 py-3 text-base text-ink placeholder:text-[#8A9099] focus:border-ink focus:outline-none focus:ring-2 focus:ring-[#F2A93B]/40'
+  const field = 'mt-1.5 block w-full rounded-card border border-as-muted/40 bg-white px-4 py-3 text-base text-ink placeholder:text-as-muted focus:border-ink focus:outline-none focus:ring-2 focus:ring-as-action/40'
   const label = 'text-sm font-semibold text-ink'
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-5">
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
-          <label htmlFor="contact-prenom" className={label}>Prénom <span className="font-normal text-[#5B616B]">(requis)</span></label>
+          <label htmlFor="contact-prenom" className={label}>Prénom <span className="font-normal text-as-muted">(requis)</span></label>
           <input id="contact-prenom" required autoComplete="given-name" value={prenom} onChange={e => setPrenom(e.target.value)} className={field} />
         </div>
         <div>
@@ -66,7 +66,7 @@ export function ContactForm() {
         </div>
       </div>
       <div>
-        <label htmlFor="contact-email" className={label}>Email <span className="font-normal text-[#5B616B]">(requis)</span></label>
+        <label htmlFor="contact-email" className={label}>Email <span className="font-normal text-as-muted">(requis)</span></label>
         <input id="contact-email" required type="email" autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} className={field} placeholder="vous@garage.fr" />
       </div>
       <div>
@@ -77,11 +77,11 @@ export function ContactForm() {
         </select>
       </div>
       <div>
-        <label htmlFor="contact-message" className={label}>Message <span className="font-normal text-[#5B616B]">(requis)</span></label>
+        <label htmlFor="contact-message" className={label}>Message <span className="font-normal text-as-muted">(requis)</span></label>
         <textarea id="contact-message" required rows={6} value={message} onChange={e => setMessage(e.target.value)} className={`${field} resize-y`} />
       </div>
       {status === 'error' && (
-        <p role="alert" className="rounded-lg border border-[#E9B7B0] bg-[#FDF1EF] px-4 py-3 text-sm text-[#8A2A1C]">{errMsg}</p>
+        <p role="alert" className="rounded-card border border-[#E9B7B0] bg-[#FDF1EF] px-4 py-3 text-sm text-[#8A2A1C]">{errMsg}</p>
       )}
       <button type="submit" disabled={status === 'loading'} className="btn btn-primary btn-lg self-start disabled:cursor-not-allowed disabled:opacity-60">
         {status === 'loading' ? 'Envoi en cours…' : 'Envoyer le message'}

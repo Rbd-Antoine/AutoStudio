@@ -83,7 +83,7 @@ export default async function PricingPage() {
       <section aria-label="Forfaits" className="pb-16 sm:pb-24">
         <div className="page-container">
           <PricingPlans plans={plans} renderCost={renderCost} location="pricing_page" ctaPrefix="pricing" />
-          <p className="mt-6 text-sm text-[#5B616B]">Paiement mensuel par carte, sécurisé par Stripe. Résiliable à tout moment depuis votre espace.</p>
+          <p className="mt-6 text-sm text-as-muted">Paiement mensuel par carte, sécurisé par Stripe. Résiliable à tout moment depuis votre espace.</p>
         </div>
       </section>
 
@@ -99,10 +99,10 @@ export default async function PricingPage() {
               const renders = Math.floor(pack.credits / renderCost)
               const perRender = pricePerRender(pack, renderCost)
               return (
-                <li key={pack.id} className="flex flex-col rounded-xl border border-[#E3E5E8] bg-white p-6">
+                <li key={pack.id} className="flex flex-col rounded-card border border-as-line bg-white p-6">
                   <p className="font-display text-[2.25rem] font-extrabold leading-none tabular-nums text-ink">{euros(pack.price)}</p>
                   <p className="mt-3 font-semibold text-ink">{credits(pack.credits)}</p>
-                  <p className="mt-1 text-sm text-[#5B616B]">
+                  <p className="mt-1 text-sm text-as-muted">
                     {renders} rendus, soit {euros(Math.round(perRender * 100) / 100)} la photo
                   </p>
                 </li>
@@ -121,18 +121,18 @@ export default async function PricingPage() {
         <SectionHeading id="compare-title" title="Ce que contient chaque forfait." />
         {/* relative: the cells' sr-only labels are absolutely positioned and would otherwise escape
             this scroller and widen the whole page on a phone. */}
-        <div className="relative mt-10 overflow-x-auto rounded-xl border border-[#E3E5E8]">
+        <div className="relative mt-10 overflow-x-auto rounded-card border border-as-line">
           <table className="w-full min-w-[720px] border-collapse text-left text-sm">
             <caption className="sr-only">Comparatif des forfaits AutoStudio</caption>
             <thead>
-              <tr className="border-b border-[#E3E5E8] bg-atelier">
-                <th scope="col" className="w-[30%] px-5 py-4 font-semibold text-[#5B616B]">Forfait</th>
+              <tr className="border-b border-as-line bg-as-surface">
+                <th scope="col" className="w-[30%] px-5 py-4 font-semibold text-as-muted">Forfait</th>
                 {plans.map(p => (
                   <th key={p.id} scope="col" className="px-5 py-4 font-display text-lg font-extrabold text-ink">{p.name}</th>
                 ))}
               </tr>
             </thead>
-            <tbody className="text-[#33373D]">
+            <tbody className="text-as-ink">
               <Row label="Prix par mois">{plans.map(p => <Cell key={p.id}>{euros(p.promoPrice ?? p.price)}</Cell>)}</Row>
               <Row label="Rendus par mois">{plans.map(p => <Cell key={p.id}>{Math.floor(p.credits / renderCost)}</Cell>)}</Row>
               <Row label="Prix par photo">
@@ -150,10 +150,10 @@ export default async function PricingPage() {
           </table>
         </div>
 
-        <div className="mt-10 flex flex-col gap-5 rounded-xl bg-showroom p-6 text-white sm:p-8 lg:flex-row lg:items-center lg:justify-between">
+        <div className="mt-10 flex flex-col gap-5 rounded-card bg-as-ink p-6 text-white sm:p-8 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <h3 className="font-display text-2xl font-extrabold">Un groupe, plusieurs sites, beaucoup de volume ?</h3>
-            <p className="mt-2 text-[#C9CDD3]">Un tarif sur mesure au-delà du forfait Business, et un accompagnement pour vos équipes.</p>
+            <p className="mt-2 text-as-cream/80">Un tarif sur mesure au-delà du forfait Business, et un accompagnement pour vos équipes.</p>
           </div>
           <div className="flex flex-wrap gap-3">
             <Link href="/book-a-demo" className="btn btn-primary">Réserver une démo</Link>
@@ -176,8 +176,8 @@ export default async function PricingPage() {
 
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <tr className="border-b border-[#E3E5E8] last:border-0">
-      <th scope="row" className="px-5 py-3.5 font-medium text-[#4A4F57]">{label}</th>
+    <tr className="border-b border-as-line last:border-0">
+      <th scope="row" className="px-5 py-3.5 font-medium text-as-muted">{label}</th>
       {children}
     </tr>
   )

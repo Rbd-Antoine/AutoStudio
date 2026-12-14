@@ -17,7 +17,7 @@ export default function DpaPage() {
           utilisateurs professionnels (« le client »), les données à caractère personnel contenues dans les
           photographies et informations transmises via la plateforme.
         </p>
-        <p>Il complète les <Link href="/legal/terms" className="text-accent-600 underline underline-offset-2 hover:text-accent-700">conditions générales</Link> d&apos;AutoStudio et s&apos;applique dès l&apos;utilisation du service.</p>
+        <p>Il complète les <Link href="/legal/terms" className="text-as-amber underline underline-offset-2 hover:text-as-amber">conditions générales</Link> d&apos;AutoStudio et s&apos;applique dès l&apos;utilisation du service.</p>
       </LegalSection>
 
       <LegalSection n="2" title="Qualification des parties">
@@ -73,7 +73,7 @@ export default function DpaPage() {
       </LegalSection>
 
       <LegalSection n="10" title="Contact">
-        <p>Pour toute question relative au présent accord ou à la protection de vos données, écrivez à <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Voir également notre <Link href="/legal/privacy" className="text-accent-600 underline underline-offset-2 hover:text-accent-700">politique de confidentialité</Link>.</p>
+        <p>Pour toute question relative au présent accord ou à la protection de vos données, écrivez à <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Voir également notre <Link href="/legal/privacy" className="text-as-amber underline underline-offset-2 hover:text-as-amber">politique de confidentialité</Link>.</p>
       </LegalSection>
     </LegalPageLayout>
   )

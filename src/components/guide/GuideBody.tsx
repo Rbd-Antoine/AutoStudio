@@ -33,8 +33,8 @@ export function GuideBody({ guide }: { guide: Guide }) {
           {section.segments.map((segment, i) => <Segment key={i} segment={segment} i={i} />)}
 
           {section.id === 'regles-metier' && (
-            <div className="not-prose my-8 flex flex-col items-start justify-between gap-4 rounded-xl bg-atelier px-6 py-5 sm:flex-row sm:items-center">
-              <p className="text-[15px] font-medium text-[#33373D]">
+            <div className="not-prose my-8 flex flex-col items-start justify-between gap-4 rounded-card bg-as-surface px-6 py-5 sm:flex-row sm:items-center">
+              <p className="text-[15px] font-medium text-as-ink">
                 Ces règles s&apos;appliquent automatiquement à chaque rendu AutoStudio.
               </p>
               <GuideSignupButton className="shrink-0" />

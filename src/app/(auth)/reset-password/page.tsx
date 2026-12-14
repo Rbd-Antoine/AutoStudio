@@ -46,10 +46,10 @@ function ResetPasswordForm() {
   if (!token || !email) {
     return (
       <div className="text-center">
-        <AlertCircle className="w-12 h-12 text-rose-400 mx-auto mb-4" strokeWidth={1.5} />
-        <h1 className="font-display mb-2 text-[2rem] font-extrabold leading-tight text-ink">Lien invalide</h1>
-        <p className="text-[#4A4F57] text-[15px] mb-6">Ce lien est invalide ou a expiré.</p>
-        <Link href="/forgot-password" className="text-sm text-accent-600 hover:text-accent-700 font-medium">
+        <AlertCircle className="w-12 h-12 text-[#8A2A1C] mx-auto mb-4" strokeWidth={1.5} />
+        <h1 className="font-display mb-2 text-[2rem] font-extrabold leading-tight text-as-ink">Lien invalide</h1>
+        <p className="text-as-muted text-[15px] mb-6">Ce lien est invalide ou a expiré.</p>
+        <Link href="/forgot-password" className="text-sm text-as-amber hover:text-as-amber font-medium">
           Demander un nouveau lien →
         </Link>
       </div>
@@ -59,9 +59,9 @@ function ResetPasswordForm() {
   if (done) {
     return (
       <div className="text-center">
-        <CheckCircle className="w-12 h-12 text-accent-500 mx-auto mb-4" strokeWidth={1.5} />
-        <h1 className="font-display mb-2 text-[2rem] font-extrabold leading-tight text-ink">Mot de passe mis à jour !</h1>
-        <p className="text-[#4A4F57] text-[15px]">Vous allez être redirigé vers la connexion…</p>
+        <CheckCircle className="w-12 h-12 text-as-amber mx-auto mb-4" strokeWidth={1.5} />
+        <h1 className="font-display mb-2 text-[2rem] font-extrabold leading-tight text-as-ink">Mot de passe mis à jour !</h1>
+        <p className="text-as-muted text-[15px]">Vous allez être redirigé vers la connexion…</p>
       </div>
     )
   }
@@ -72,7 +72,7 @@ function ResetPasswordForm() {
         <h1 className="auth-title font-display">
           Choisissez un<br />nouveau mot de passe.
         </h1>
-        <p className="mt-2 text-[#4A4F57]">
+        <p className="mt-2 text-as-muted">
           Pour le compte <strong>{email}</strong>.
         </p>
       </div>
@@ -83,7 +83,7 @@ function ResetPasswordForm() {
             Nouveau mot de passe
           </label>
           <div className="relative">
-            <KeyRound className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8A9099]" aria-hidden="true" strokeWidth={1.75} />
+            <KeyRound className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-as-muted" aria-hidden="true" strokeWidth={1.75} />
             <input
               id="password"
               type="password"
@@ -95,7 +95,7 @@ function ResetPasswordForm() {
               className="auth-input"
             />
           </div>
-          {tooShort && <p className="text-xs text-rose-500">Au moins 8 caractères requis.</p>}
+          {tooShort && <p className="text-xs text-[#8A2A1C]">Au moins 8 caractères requis.</p>}
         </div>
 
         <div className="space-y-1.5">
@@ -103,7 +103,7 @@ function ResetPasswordForm() {
             Confirmer le mot de passe
           </label>
           <div className="relative">
-            <KeyRound className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8A9099]" aria-hidden="true" strokeWidth={1.75} />
+            <KeyRound className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-as-muted" aria-hidden="true" strokeWidth={1.75} />
             <input
               id="password2"
               type="password"
@@ -115,11 +115,11 @@ function ResetPasswordForm() {
               className="auth-input"
             />
           </div>
-          {mismatch && <p className="text-xs text-rose-500">Les mots de passe ne correspondent pas.</p>}
+          {mismatch && <p className="text-xs text-[#8A2A1C]">Les mots de passe ne correspondent pas.</p>}
         </div>
 
         {error && (
-          <p className="text-sm text-rose-500 bg-rose-50 border border-rose-200 rounded-xl px-4 py-3">
+          <p className="text-sm text-[#8A2A1C] bg-[#FDF1EF] border border-[#E9B7B0] rounded-card px-4 py-3">
             {error}{' '}
             {error.includes('expiré') && (
               <Link href="/forgot-password" className="underline">Demander un nouveau lien</Link>
@@ -144,7 +144,7 @@ function ResetPasswordForm() {
 
 export default function ResetPasswordPage() {
   return (
-    <Suspense fallback={<div className="text-charcoal/40 text-sm">Chargement…</div>}>
+    <Suspense fallback={<div className="text-as-muted text-sm">Chargement…</div>}>
       <ResetPasswordForm />
     </Suspense>
   )

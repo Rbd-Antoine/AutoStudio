@@ -19,11 +19,11 @@ export default function TermsPage() {
         {LEGAL_ENTITY.taxId && <p>NIF : {LEGAL_ENTITY.taxId}</p>}
         {LEGAL_ENTITY.vat && <p>TVA : {LEGAL_ENTITY.vat}</p>}
         <p>
-          <strong className="text-charcoal/80 font-semibold">Adresse :</strong><br />
+          <strong className="text-as-muted font-semibold">Adresse :</strong><br />
           {LEGAL_ENTITY.address.map((line, i) => <span key={i}>{line}<br /></span>)}
         </p>
         <p>
-          <strong className="text-charcoal/80 font-semibold">Contact :</strong>{' '}
+          <strong className="text-as-muted font-semibold">Contact :</strong>{' '}
           <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
         </p>
       </LegalSection>
@@ -142,7 +142,7 @@ export default function TermsPage() {
           <li>informations relatives aux abonnements.</li>
         </ul>
         <p>Les données bancaires sont exclusivement traitées par Stripe.</p>
-        <p>Pour le détail des traitements, consultez notre <Link href="/legal/privacy" className="text-accent-600 underline underline-offset-2 hover:text-accent-700">politique de confidentialité</Link>.</p>
+        <p>Pour le détail des traitements, consultez notre <Link href="/legal/privacy" className="text-as-amber underline underline-offset-2 hover:text-as-amber">politique de confidentialité</Link>.</p>
       </LegalSection>
 
       <LegalSection n="13" title="Utilisation des images">
@@ -193,7 +193,7 @@ export default function TermsPage() {
         </ul>
         <p>
           Les cookies non essentiels sont soumis au consentement de l&apos;utilisateur lorsque la réglementation
-          l&apos;exige. Voir notre <Link href="/legal/cookies" className="text-accent-600 underline underline-offset-2 hover:text-accent-700">politique de cookies</Link>.
+          l&apos;exige. Voir notre <Link href="/legal/cookies" className="text-as-amber underline underline-offset-2 hover:text-as-amber">politique de cookies</Link>.
         </p>
       </LegalSection>
 

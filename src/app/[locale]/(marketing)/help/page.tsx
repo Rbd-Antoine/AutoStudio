@@ -70,9 +70,9 @@ export default async function HelpPage() {
           <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {TOPICS.map(t => (
               <li key={t.href}>
-                <Link href={t.href} className="group block h-full rounded-xl border border-[#E3E5E8] p-5 transition-colors hover:border-ink">
+                <Link href={t.href} className="group block h-full rounded-card border border-as-line p-5 transition-colors hover:border-ink">
                   <span className="font-semibold text-ink underline-offset-4 group-hover:underline">{t.title}</span>
-                  <span className="mt-1 block text-sm leading-relaxed text-[#5B616B]">{t.body}</span>
+                  <span className="mt-1 block text-sm leading-relaxed text-as-muted">{t.body}</span>
                 </Link>
               </li>
             ))}
@@ -85,7 +85,7 @@ export default async function HelpPage() {
           <SectionHeading
             id="faq-title"
             title="Questions fréquentes"
-            lead={<>Vous ne trouvez pas votre réponse ? <Link href="/contact" className="font-semibold text-[#7A4505] underline underline-offset-4">Écrivez-nous</Link>.</>}
+            lead={<>Vous ne trouvez pas votre réponse ? <Link href="/contact" className="font-semibold text-as-amber underline underline-offset-4">Écrivez-nous</Link>.</>}
           />
           <Faq items={faq} />
         </div>

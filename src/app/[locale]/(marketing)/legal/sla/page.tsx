@@ -17,7 +17,7 @@ export default function SlaPage() {
       </LegalSection>
 
       <LegalSection n="2" title="Support">
-        <p>Le support est disponible par e-mail à <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> ou via le <Link href="/contact" className="text-accent-600 underline underline-offset-2 hover:text-accent-700">formulaire de contact</Link>.</p>
+        <p>Le support est disponible par e-mail à <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> ou via le <Link href="/contact" className="text-as-amber underline underline-offset-2 hover:text-as-amber">formulaire de contact</Link>.</p>
         <p>AutoStudio répond aux demandes dans un délai cible de 24 heures ouvrées, sans que ce délai constitue une garantie contractuelle.</p>
       </LegalSection>
 
@@ -26,7 +26,7 @@ export default function SlaPage() {
       </LegalSection>
 
       <LegalSection n="4" title="Limites">
-        <p>Le présent engagement décrit un objectif de service et ne se substitue pas aux limitations de responsabilité prévues par les <Link href="/legal/terms" className="text-accent-600 underline underline-offset-2 hover:text-accent-700">conditions générales</Link> d&apos;AutoStudio.</p>
+        <p>Le présent engagement décrit un objectif de service et ne se substitue pas aux limitations de responsabilité prévues par les <Link href="/legal/terms" className="text-as-amber underline underline-offset-2 hover:text-as-amber">conditions générales</Link> d&apos;AutoStudio.</p>
       </LegalSection>
 
       <LegalSection n="5" title="Contact">

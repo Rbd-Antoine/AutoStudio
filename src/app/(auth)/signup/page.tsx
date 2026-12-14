@@ -100,13 +100,13 @@ function SignUpForm() {
   return (
     <div>
       <h1 className="auth-title font-display">Créer votre compte</h1>
-      <p className="mt-2 text-[#4A4F57]">
+      <p className="mt-2 text-as-muted">
         Déjà un compte ?{' '}
-        <Link href="/signin" className="font-semibold text-[#7A4505] underline underline-offset-4">Se connecter</Link>
+        <Link href="/signin" className="font-semibold text-as-amber underline underline-offset-4">Se connecter</Link>
       </p>
       {chosenPlan && (
-        <p className="mt-4 rounded-lg bg-atelier px-4 py-3 text-sm leading-relaxed text-[#33373D]">
-          Vous avez choisi l’offre <strong className="text-ink">{chosenPlan}</strong>. Créez votre compte et confirmez votre email :
+        <p className="mt-4 rounded-card bg-as-surface px-4 py-3 text-sm leading-relaxed text-as-ink">
+          Vous avez choisi l’offre <strong className="text-as-ink">{chosenPlan}</strong>. Créez votre compte et confirmez votre email :
           vous l’activerez ensuite depuis la page Facturation de votre espace.
         </p>
       )}
@@ -114,7 +114,7 @@ function SignUpForm() {
       <div className="mt-8">
         <GoogleSignInSection
           label="S'inscrire avec Google"
-          note={<p className="mt-2 text-center text-sm text-[#5B616B]">Accès immédiat, sans email de confirmation.</p>}
+          note={<p className="mt-2 text-center text-sm text-as-muted">Accès immédiat, sans email de confirmation.</p>}
         />
       </div>
 
@@ -147,23 +147,23 @@ function SignUpForm() {
           )}
         </p>
 
-        {error && <p role="alert" className="rounded-lg border border-[#E9B7B0] bg-[#FDF1EF] px-4 py-3 text-sm text-[#8A2A1C]">{error}</p>}
+        {error && <p role="alert" className="rounded-card border border-[#E9B7B0] bg-[#FDF1EF] px-4 py-3 text-sm text-[#8A2A1C]">{error}</p>}
 
         <button type="submit" disabled={loading} className="btn btn-primary btn-lg w-full disabled:cursor-not-allowed disabled:opacity-60">
           {loading ? <><Loader2 className="h-4 w-4 animate-spin" strokeWidth={2} aria-hidden="true" /> Création du compte…</> : 'Créer mon compte gratuit'}
         </button>
 
-        <p className="text-center text-sm leading-relaxed text-[#5B616B]">
+        <p className="text-center text-sm leading-relaxed text-as-muted">
           En créant un compte, vous acceptez les{' '}
-          <Link href="/legal/terms" className="underline underline-offset-2 hover:text-ink">conditions générales</Link> et la{' '}
-          <Link href="/legal/privacy" className="underline underline-offset-2 hover:text-ink">politique de confidentialité</Link>.
+          <Link href="/legal/terms" className="underline underline-offset-2 hover:text-as-ink">conditions générales</Link> et la{' '}
+          <Link href="/legal/privacy" className="underline underline-offset-2 hover:text-as-ink">politique de confidentialité</Link>.
         </p>
       </form>
 
-      <ul className="mt-8 flex flex-col gap-2 border-t border-[#E3E5E8] pt-6 text-sm text-[#4A4F57]">
+      <ul className="mt-8 flex flex-col gap-2 border-t border-as-line pt-6 text-sm text-as-muted">
         {benefits.map(b => (
           <li key={b} className="flex items-center gap-2">
-            <Check className="h-4 w-4 shrink-0 text-[#C97F12]" strokeWidth={2.5} aria-hidden="true" />
+            <Check className="h-4 w-4 shrink-0 text-as-amber" strokeWidth={2.5} aria-hidden="true" />
             {b}
           </li>
         ))}
@@ -177,10 +177,10 @@ function Field({ id, label, hint, icon: Icon, children }: { id: string; label: s
     <div>
       <label htmlFor={id} className="auth-label">
         {label}
-        {hint && <span className="ml-1.5 font-normal text-[#5B616B]">({hint})</span>}
+        {hint && <span className="ml-1.5 font-normal text-as-muted">({hint})</span>}
       </label>
       <div className="relative mt-1.5">
-        <Icon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8A9099]" strokeWidth={1.75} aria-hidden="true" />
+        <Icon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-as-muted" strokeWidth={1.75} aria-hidden="true" />
         {children}
       </div>
     </div>

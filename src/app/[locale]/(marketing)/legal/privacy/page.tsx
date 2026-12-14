@@ -23,7 +23,7 @@ export default function PrivacyPage() {
           <li>d&apos;assurer le support ;</li>
           <li>d&apos;améliorer le service.</li>
         </ul>
-        <p><strong className="text-charcoal/80 font-semibold">AutoStudio ne vend jamais les données personnelles de ses utilisateurs.</strong></p>
+        <p><strong className="text-as-muted font-semibold">AutoStudio ne vend jamais les données personnelles de ses utilisateurs.</strong></p>
       </LegalSection>
 
       <LegalSection title="Quelles données sont collectées">
@@ -92,7 +92,7 @@ export default function PrivacyPage() {
       <LegalSection title="Cookies">
         <p>
           Le site utilise des cookies techniques et de mesure d&apos;audience — voir notre{' '}
-          <Link href="/legal/cookies" className="text-accent-600 underline underline-offset-2 hover:text-accent-700">politique de cookies</Link>.
+          <Link href="/legal/cookies" className="text-as-amber underline underline-offset-2 hover:text-as-amber">politique de cookies</Link>.
         </p>
       </LegalSection>
 
@@ -100,7 +100,7 @@ export default function PrivacyPage() {
         <p>
           Pour toute question relative à vos données, écrivez à{' '}
           <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Le détail contractuel complet
-          figure dans nos <Link href="/legal/terms" className="text-accent-600 underline underline-offset-2 hover:text-accent-700">conditions générales</Link>.
+          figure dans nos <Link href="/legal/terms" className="text-as-amber underline underline-offset-2 hover:text-as-amber">conditions générales</Link>.
         </p>
       </LegalSection>
     </LegalPageLayout>

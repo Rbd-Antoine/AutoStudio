@@ -9,8 +9,8 @@ import { useConsent } from './ConsentProvider'
 // dark pattern where accept is a bold brand-colored button and refuse is a faint link.
 // All three actions below share the same size/weight; only "Personnaliser" is visually
 // distinct (outline instead of solid), and it's still a full-size button, not a footnote.
-const PRIMARY_BUTTON = 'px-5 py-3 rounded-xl bg-offwhite text-charcoal text-sm font-semibold hover:bg-offwhite-300 transition-colors text-center'
-const OUTLINE_BUTTON = 'px-5 py-3 rounded-xl border border-charcoal/[0.18] text-charcoal text-sm font-semibold hover:bg-charcoal/[0.06] transition-colors text-center'
+const PRIMARY_BUTTON = 'min-h-11 px-5 py-3 rounded-card bg-as-ink text-as-cream text-sm font-semibold hover:bg-[#2A2D32] transition-colors text-center'
+const OUTLINE_BUTTON = 'min-h-11 px-5 py-3 rounded-card border border-as-ink/20 text-as-ink text-sm font-semibold hover:bg-as-ink/[0.06] transition-colors text-center'
 
 function CategoryToggle({ title, description, checked, onToggle }: {
   title: string
@@ -19,10 +19,10 @@ function CategoryToggle({ title, description, checked, onToggle }: {
   onToggle: () => void
 }) {
   return (
-    <div className="flex items-center justify-between gap-4 p-3.5 rounded-xl bg-charcoal/[0.04] border border-charcoal/[0.08]">
+    <div className="flex items-center justify-between gap-4 p-3.5 rounded-card bg-as-cream border border-as-line">
       <div>
-        <p className="text-sm font-semibold text-charcoal">{title}</p>
-        <p className="text-xs text-charcoal/50 mt-0.5">{description}</p>
+        <p className="text-sm font-semibold text-as-ink">{title}</p>
+        <p className="text-xs text-as-muted mt-0.5">{description}</p>
       </div>
       <button
         type="button"
@@ -32,7 +32,7 @@ function CategoryToggle({ title, description, checked, onToggle }: {
         onClick={onToggle}
         className={cn(
           'hit-area shrink-0 w-11 h-6 rounded-full transition-colors relative',
-          checked ? 'bg-accent-500' : 'bg-offwhite/15',
+          checked ? 'bg-as-ink' : 'bg-as-muted/70',
         )}
       >
         <span className={cn(
@@ -76,7 +76,7 @@ export function CookieBanner() {
       className="fixed inset-x-0 bottom-0 z-[100] px-3 pb-3 sm:px-6 sm:pb-6"
     >
       <div
-        className="mx-auto max-w-3xl rounded-2xl sm:rounded-3xl border border-charcoal/[0.10] bg-white shadow-card-hover p-4 sm:p-6"
+        className="mx-auto max-w-3xl rounded-card border border-as-line bg-as-surface shadow-card-hover p-4 sm:p-6"
         style={{ paddingBottom: 'calc(1rem + env(safe-area-inset-bottom))' }}
       >
         {!showDetails ? (
@@ -85,24 +85,24 @@ export function CookieBanner() {
                 2026-12-07): this short version keeps what consent needs (purposes, PostHog,
                 Meta and the transfer to Meta, a link to the full policy); the categories are
                 spelled out under « Personnaliser » and in the cookie policy. */}
-            <p className="sm:hidden text-sm text-charcoal/70 leading-relaxed mb-3">
+            <p className="sm:hidden text-sm text-as-muted leading-relaxed mb-3">
               Avec votre accord, nous utilisons des cookies de mesure d&apos;audience (PostHog) et
               marketing (Meta, avec transfert de données à Meta). Les cookies nécessaires restent
               toujours actifs.{' '}
-              <Link href="/legal/cookies" className="underline hover:text-charcoal">
+              <Link href="/legal/cookies" className="underline hover:text-as-ink">
                 En savoir plus
               </Link>
             </p>
-            <p className="hidden sm:block text-sm text-charcoal/70 leading-relaxed mb-4">
+            <p className="hidden sm:block text-sm text-as-muted leading-relaxed mb-4">
               Nous utilisons des cookies nécessaires au fonctionnement d&apos;AutoStudio et, avec votre
               consentement, des cookies de mesure d&apos;audience (PostHog) pour améliorer le site et
               des cookies marketing (Meta/Facebook) pour mesurer l&apos;efficacité de nos publicités ;
               ces derniers impliquent un transfert de données à Meta. Voir notre{' '}
-              <Link href="/legal/cookies" className="underline hover:text-charcoal">
+              <Link href="/legal/cookies" className="underline hover:text-as-ink">
                 politique de cookies
               </Link>{' '}
               et notre{' '}
-              <Link href="/legal/privacy" className="underline hover:text-charcoal">
+              <Link href="/legal/privacy" className="underline hover:text-as-ink">
                 politique de confidentialité
               </Link>
               .
@@ -117,22 +117,22 @@ export function CookieBanner() {
           </>
         ) : (
           <>
-            <h2 className="font-display font-semibold text-charcoal text-base mb-1">
+            <h2 className="font-display font-semibold text-as-ink text-base mb-1">
               Personnaliser mes préférences
             </h2>
-            <p className="text-xs text-charcoal/45 mb-4">
+            <p className="text-xs text-as-muted mb-4">
               Choisissez les cookies que vous acceptez, catégorie par catégorie.
             </p>
 
             <div className="flex flex-col gap-3 mb-5">
-              <div className="flex items-center justify-between gap-4 p-3.5 rounded-xl bg-charcoal/[0.04] border border-charcoal/[0.08]">
+              <div className="flex items-center justify-between gap-4 p-3.5 rounded-card bg-as-cream border border-as-line">
                 <div>
-                  <p className="text-sm font-semibold text-charcoal">Nécessaires</p>
-                  <p className="text-xs text-charcoal/50 mt-0.5">
+                  <p className="text-sm font-semibold text-as-ink">Nécessaires</p>
+                  <p className="text-xs text-as-muted mt-0.5">
                     Indispensables au fonctionnement du site (connexion, sécurité). Toujours actifs.
                   </p>
                 </div>
-                <span className="shrink-0 text-xs font-medium text-charcoal/40 px-2.5 py-1 rounded-full bg-charcoal/[0.08] whitespace-nowrap">
+                <span className="shrink-0 text-xs font-medium text-as-muted px-2.5 py-1 rounded-full bg-as-ink/[0.08] whitespace-nowrap">
                   Toujours actif
                 </span>
               </div>
@@ -156,7 +156,7 @@ export function CookieBanner() {
               <button onClick={() => setShowDetails(false)} className={OUTLINE_BUTTON}>Retour</button>
               <button
                 onClick={() => savePreferences({ marketing: draftMarketing, analytics: draftAnalytics })}
-                className="flex-1 px-5 py-3 rounded-xl bg-accent-500 hover:bg-accent-600 text-white text-sm font-semibold transition-colors text-center"
+                className="flex-1 min-h-11 px-5 py-3 rounded-card bg-as-action hover:bg-as-action-hover text-as-ink text-sm font-semibold transition-colors text-center"
               >
                 Enregistrer mes choix
               </button>

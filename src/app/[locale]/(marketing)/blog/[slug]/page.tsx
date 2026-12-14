@@ -97,7 +97,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
           description={description}
           meta={<>{author}, {authorRole}. Le <time dateTime={date}>{formatDateFr(date)}</time>, {readingTime} min de lecture.</>}
         />
-        <div className="relative mt-10 aspect-[16/9] overflow-hidden rounded-lg bg-atelier">
+        <div className="relative mt-10 aspect-[16/9] overflow-hidden rounded-card bg-as-surface">
           <BlogImage src={image} alt={imageAlt} title={title} priority />
         </div>
         <div className="mt-10">

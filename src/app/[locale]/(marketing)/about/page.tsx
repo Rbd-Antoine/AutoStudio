@@ -47,9 +47,9 @@ export default function AboutPage() {
         />
         <ul className="mt-10 grid gap-5 md:grid-cols-3">
           {PRINCIPLES.map(p => (
-            <li key={p.title} className="rounded-xl border border-[#E3E5E8] bg-white p-6">
+            <li key={p.title} className="rounded-card border border-as-line bg-white p-6">
               <h3 className="flex gap-2.5 text-lg font-bold text-ink"><Check />{p.title}</h3>
-              <p className="mt-2 leading-relaxed text-[#4A4F57]">{p.body}</p>
+              <p className="mt-2 leading-relaxed text-as-muted">{p.body}</p>
             </li>
           ))}
         </ul>
@@ -58,7 +58,7 @@ export default function AboutPage() {
       <Band labelledBy="equipe-title">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-14">
           <SectionHeading id="equipe-title" title="Une petite équipe, joignable." />
-          <div className="flex flex-col gap-5 text-lg leading-relaxed text-[#4A4F57]">
+          <div className="flex flex-col gap-5 text-lg leading-relaxed text-as-muted">
             <p>
               AutoStudio est édité par une petite équipe qui répond elle-même aux messages. Une question, un rendu qui ne vous
               convient pas, une idée pour l&apos;outil : écrivez-nous, c&apos;est ainsi que le produit avance.

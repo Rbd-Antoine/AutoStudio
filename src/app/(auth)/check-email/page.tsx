@@ -45,9 +45,9 @@ function CheckEmailContent() {
   if (error === 'expired') {
     return (
       <div className="text-center">
-        <AlertCircle className="w-12 h-12 text-amber-400 mx-auto mb-4" strokeWidth={1.5} />
-        <h1 className="font-display mb-2 text-[2rem] font-extrabold leading-tight text-ink">Lien expiré</h1>
-        <p className="text-[#4A4F57] text-[15px] mb-6">
+        <AlertCircle className="w-12 h-12 text-as-amber mx-auto mb-4" strokeWidth={1.5} />
+        <h1 className="font-display mb-2 text-[2rem] font-extrabold leading-tight text-as-ink">Lien expiré</h1>
+        <p className="text-as-muted text-[15px] mb-6">
           Ce lien de vérification a expiré (valable 24h). Demandez-en un nouveau.
         </p>
         <button onClick={resend} disabled={loading || sent}
@@ -62,9 +62,9 @@ function CheckEmailContent() {
   if (error === 'invalid') {
     return (
       <div className="text-center">
-        <AlertCircle className="w-12 h-12 text-rose-400 mx-auto mb-4" strokeWidth={1.5} />
-        <h1 className="font-display mb-2 text-[2rem] font-extrabold leading-tight text-ink">Lien invalide</h1>
-        <p className="text-[#4A4F57] text-[15px] mb-6">Ce lien n&apos;est pas valide.</p>
+        <AlertCircle className="w-12 h-12 text-[#8A2A1C] mx-auto mb-4" strokeWidth={1.5} />
+        <h1 className="font-display mb-2 text-[2rem] font-extrabold leading-tight text-as-ink">Lien invalide</h1>
+        <p className="text-as-muted text-[15px] mb-6">Ce lien n&apos;est pas valide.</p>
         <button onClick={resend} disabled={loading || sent}
           className="btn btn-primary disabled:opacity-60">
           {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <RefreshCw className="w-4 h-4" />}
@@ -76,39 +76,39 @@ function CheckEmailContent() {
 
   return (
     <div className="text-center">
-      <div className="w-16 h-16 rounded-2xl bg-accent-50 border border-accent-200 flex items-center justify-center mx-auto mb-5">
-        <Mail className="w-8 h-8 text-accent-500" strokeWidth={1.5} />
+      <div className="w-16 h-16 rounded-card bg-as-surface border border-as-line flex items-center justify-center mx-auto mb-5">
+        <Mail className="w-8 h-8 text-as-amber" strokeWidth={1.5} />
       </div>
-      <h1 className="font-display mb-2 text-[2rem] font-extrabold leading-tight text-ink">Vérifiez votre boîte mail</h1>
-      <p className="text-[#4A4F57] text-[15px] leading-relaxed mb-8">
+      <h1 className="font-display mb-2 text-[2rem] font-extrabold leading-tight text-as-ink">Vérifiez votre boîte mail</h1>
+      <p className="text-as-muted text-[15px] leading-relaxed mb-8">
         Nous vous avons envoyé un email avec un lien de confirmation.<br />
         Cliquez dessus pour activer votre compte.
       </p>
 
-      <div className="bg-offwhite border border-accent-100 rounded-2xl p-5 mb-6 text-left">
-        <p className="mb-2 text-sm font-bold text-ink">À faire</p>
-        <ol className="space-y-2 text-sm text-charcoal/60">
-          <li className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-accent-400 shrink-0" strokeWidth={2} /> Ouvrez votre boîte mail</li>
-          <li className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-accent-400 shrink-0" strokeWidth={2} /> Cherchez un email de <strong>AutoStudio</strong> (pensez à vérifier vos spams)</li>
-          <li className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-accent-400 shrink-0" strokeWidth={2} /> Cliquez sur le bouton de confirmation</li>
+      <div className="bg-as-surface border border-as-line rounded-card p-5 mb-6 text-left">
+        <p className="mb-2 text-sm font-bold text-as-ink">À faire</p>
+        <ol className="space-y-2 text-sm text-as-muted">
+          <li className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-as-amber shrink-0" strokeWidth={2} /> Ouvrez votre boîte mail</li>
+          <li className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-as-amber shrink-0" strokeWidth={2} /> Cherchez un email de <strong>AutoStudio</strong> (pensez à vérifier vos spams)</li>
+          <li className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-as-amber shrink-0" strokeWidth={2} /> Cliquez sur le bouton de confirmation</li>
         </ol>
       </div>
 
       {sent ? (
-        <p className="text-sm text-accent-600 font-medium mb-3">✓ Nouvel email envoyé !</p>
+        <p className="text-sm text-as-amber font-medium mb-3">✓ Nouvel email envoyé !</p>
       ) : (
         <button onClick={resend} disabled={loading}
-          className="inline-flex items-center gap-2 text-sm text-charcoal/40 hover:text-accent-600 transition-colors disabled:opacity-60">
+          className="inline-flex items-center gap-2 text-sm text-as-muted hover:text-as-amber transition-colors disabled:opacity-60">
           {loading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <RefreshCw className="w-3.5 h-3.5" />}
           Renvoyer l&apos;email
         </button>
       )}
 
-      {resendErr && <p className="text-xs text-rose-500 mt-2">{resendErr}</p>}
+      {resendErr && <p className="text-xs text-[#8A2A1C] mt-2">{resendErr}</p>}
 
-      <div className="mt-8 pt-6 border-t border-charcoal/[0.07]">
+      <div className="mt-8 pt-6 border-t border-as-ink/[0.07]">
         <button onClick={backToSignIn} disabled={signingOut}
-          className="hit-area relative text-sm text-charcoal/40 hover:text-accent-600 transition-colors disabled:opacity-60">
+          className="hit-area relative text-sm text-as-muted hover:text-as-amber transition-colors disabled:opacity-60">
           ← Retour à la connexion
         </button>
       </div>
@@ -118,7 +118,7 @@ function CheckEmailContent() {
 
 export default function CheckEmailPage() {
   return (
-    <Suspense fallback={<div className="text-charcoal/40 text-sm text-center">Chargement…</div>}>
+    <Suspense fallback={<div className="text-as-muted text-sm text-center">Chargement…</div>}>
       <CheckEmailContent />
     </Suspense>
   )

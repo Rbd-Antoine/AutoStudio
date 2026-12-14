@@ -27,7 +27,7 @@ export default function BookADemoPage() {
       title="Voyez AutoStudio sur vos propres voitures."
       lead="Vous gérez plusieurs sites, un groupe ou de gros volumes ? Décrivez votre besoin : nous vous recontactons pour organiser un appel et traiter quelques-unes de vos photos ensemble."
     >
-      <ul className="mt-8 flex max-w-2xl flex-col gap-3 text-[#33373D]">
+      <ul className="mt-8 flex max-w-2xl flex-col gap-3 text-as-ink">
         {POINTS.map(p => (
           <li key={p} className="flex gap-3"><Check />{p}</li>
         ))}

@@ -21,8 +21,8 @@ export function BlogImage({
 }: { src: string; alt: string; title: string; priority?: boolean; className?: string }) {
   if (!imageExists(src)) {
     return (
-      <div className={cn('absolute inset-0 flex items-center justify-center bg-atelier px-6', className)}>
-        <p className="line-clamp-3 text-center font-semibold leading-snug text-[#4A4F57]">{title}</p>
+      <div className={cn('absolute inset-0 flex items-center justify-center bg-as-surface px-6', className)}>
+        <p className="line-clamp-3 text-center font-semibold leading-snug text-as-muted">{title}</p>
       </div>
     )
   }

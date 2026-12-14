@@ -56,32 +56,32 @@ export function PromoBanner({ ctaHref }: { ctaHref: string }) {
   }
 
   return (
-    <div className="relative border-b border-accent-100 bg-accent-50 text-charcoal">
+    <div className="relative border-b border-as-sand bg-[#F7E9CF] text-as-ink">
       <div className="page-container flex items-center justify-center gap-2 sm:gap-3 py-2.5 pr-8 text-[13px] sm:text-sm flex-wrap text-center">
-        <Sparkles className="w-4 h-4 text-accent-600 shrink-0" strokeWidth={2} aria-hidden />
+        <Sparkles className="w-4 h-4 text-as-amber shrink-0" strokeWidth={2} aria-hidden />
         <span className="font-semibold">{promo.label}</span>
-        <span className="text-charcoal/50 hidden sm:inline">·</span>
+        <span className="text-as-muted hidden sm:inline">·</span>
         <span>
-          <span className="line-through text-charcoal/60 mr-1">{promo.originalPrice} €</span>
-          <span className="font-bold text-accent-700">{promo.discountedPrice} €/mois</span>
+          <span className="line-through text-as-muted mr-1">{promo.originalPrice} €</span>
+          <span className="font-bold text-as-amber">{promo.discountedPrice} €/mois</span>
         </span>
-        <span className="text-charcoal/50 hidden sm:inline">·</span>
+        <span className="text-as-muted hidden sm:inline">·</span>
         <button
           onClick={copyCode}
-          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white hover:bg-accent-100 border border-accent-200 font-mono text-xs transition-colors"
+          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-img bg-as-surface hover:bg-as-cream border border-as-ink/20 font-mono text-xs transition-colors"
           aria-label="Copier le code promo"
         >
-          {copied ? <Check className="w-3 h-3 text-accent-600" /> : <Copy className="w-3 h-3 text-charcoal/60" />}
+          {copied ? <Check className="w-3 h-3 text-as-amber" /> : <Copy className="w-3 h-3 text-as-muted" />}
           {promo.code}
         </button>
-        {endDateLabel && <span className="text-charcoal/60 text-xs hidden md:inline">jusqu&apos;au {endDateLabel}</span>}
+        {endDateLabel && <span className="text-as-muted text-xs hidden md:inline">jusqu&apos;au {endDateLabel}</span>}
         {/* Plain <a>, not next/link — this component renders inside both the marketing site
             (locale-prefixed routes, e.g. /fr/pricing) and the app shell (/app/* explicitly
             bypasses locale routing in middleware.ts), so no single Link helper is correct for
             both contexts. A full navigation for one promo CTA is a fine trade-off. */}
         <a
           href={ctaHref}
-          className="ml-1 inline-flex items-center px-3 py-1 rounded-lg bg-accent-500 hover:bg-accent-600 text-white font-semibold text-xs transition-colors"
+          className="ml-1 inline-flex items-center px-3 py-1 rounded-img bg-as-ink hover:bg-[#2A2D32] text-as-cream font-semibold text-xs transition-colors"
         >
           En profiter
         </a>
@@ -90,7 +90,7 @@ export function PromoBanner({ ctaHref }: { ctaHref: string }) {
         onClick={dismiss}
         aria-label="Masquer"
         className={cn(
-          'absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-charcoal/60 hover:text-charcoal hover:bg-accent-100 transition-colors',
+          'absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 p-1.5 rounded-img text-as-muted hover:text-as-ink hover:bg-as-sand/60 transition-colors',
         )}
       >
         <X className="w-4 h-4" />

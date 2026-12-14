@@ -6,9 +6,9 @@ import { fr } from '@/lib/typo'
 // What AutoStudio does beyond the background, each shown on a real output of the editor. The
 // captions say what is real and what was made for the demonstration.
 // flip: start the image left/right alternation on the other side (when a page puts a row before these).
-export function Features({ retouchCost, videoCost, level = 'h3', flip = false }: { retouchCost: number; videoCost: number | null; level?: 'h2' | 'h3'; flip?: boolean }) {
+export function Features({ retouchCost, videoCost, level = 'h3', flip = false, className }: { retouchCost: number; videoCost: number | null; level?: 'h2' | 'h3'; flip?: boolean; className?: string }) {
   return (
-    <div className="mt-14 flex flex-col gap-20 sm:gap-24">
+    <div className={cn('mt-14 flex flex-col gap-20 sm:gap-24', className)}>
       <Row
         level={level}
         reverse={flip}
@@ -22,9 +22,9 @@ export function Features({ retouchCost, videoCost, level = 'h3', flip = false }:
         ]}
         caption="Vrai rendu AutoStudio, logo posé par le même code que l'éditeur. Pour la démonstration, le showroom et la photo du coupé ont été générés et le logo « Votre garage » est fictif."
       >
-        <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 text-sm font-medium text-[#5B616B]">
+        <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 text-sm font-medium text-as-muted">
           <Tile src="/compare/custom/fond-sm.webp" alt="Photo d'un showroom vide, importée comme fond" label="Votre fond" />
-          <span aria-hidden="true" className="text-xl text-[#8A9099]">+</span>
+          <span aria-hidden="true" className="text-xl text-as-muted">+</span>
           <Tile src="/compare/custom/photo-sm.webp" alt="Photo d'un coupé gris prise sur un parc" label="Votre photo" />
         </div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -35,7 +35,7 @@ export function Features({ retouchCost, videoCost, level = 'h3', flip = false }:
           height={1200}
           loading="lazy"
           decoding="async"
-          className="mt-3 block aspect-[4/3] w-full rounded-lg object-cover"
+          className="mt-3 block aspect-[4/3] w-full rounded-img object-cover"
         />
       </Row>
 
@@ -60,7 +60,7 @@ export function Features({ retouchCost, videoCost, level = 'h3', flip = false }:
           height={1200}
           loading="lazy"
           decoding="async"
-          className="block aspect-[4/3] w-full rounded-lg object-cover"
+          className="block aspect-[4/3] w-full rounded-img object-cover"
         />
       </Row>
 
@@ -107,12 +107,12 @@ export function Row({
     <article id={id} className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
       <figure className={cn(reverse && 'lg:order-2')}>
         {children}
-        <figcaption className="mt-3 text-sm leading-relaxed text-[#5B616B]">{fr(caption)}</figcaption>
+        <figcaption className="mt-3 text-sm leading-relaxed text-as-muted">{fr(caption)}</figcaption>
       </figure>
       <div className={cn('max-w-xl', reverse && 'lg:order-1')}>
-        <Heading className="font-display text-[clamp(1.75rem,3vw,2.5rem)] font-extrabold leading-[1.02] text-ink">{title}</Heading>
-        <p className="mt-4 text-lg leading-relaxed text-[#4A4F57]">{fr(body)}</p>
-        <ul className="mt-6 flex flex-col gap-3 text-[#33373D]">
+        <Heading className="font-display text-[32px] font-extrabold leading-[1.02] text-as-ink text-balance md:text-[40px]">{fr(title)}</Heading>
+        <p className="mt-4 text-lg leading-relaxed text-as-muted">{fr(body)}</p>
+        <ul className="mt-6 flex flex-col gap-3 text-as-ink">
           {points.map(p => (
             <li key={p} className="flex gap-3">
               <Check />
@@ -129,7 +129,7 @@ function Tile({ src, alt, label }: { src: string; alt: string; label: string }) 
   return (
     <div>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={src} alt={alt} width={800} height={600} loading="lazy" decoding="async" className="block aspect-[4/3] w-full rounded-md object-cover" />
+      <img src={src} alt={alt} width={800} height={600} loading="lazy" decoding="async" className="block aspect-[4/3] w-full rounded-img object-cover" />
       <span className="mt-1.5 block">{label}</span>
     </div>
   )
@@ -141,8 +141,8 @@ function Tile({ src, alt, label }: { src: string; alt: string; label: string }) 
 function PhoneMockup() {
   const render = '/compare/coupe/showroom-nuit-sm.webp'
   return (
-    <div className="flex justify-center rounded-lg bg-atelier px-6 py-10">
-      <div className="relative w-[min(100%,17rem)] rounded-[2.25rem] bg-[#0E0F11] p-2.5 shadow-[0_30px_60px_-30px_rgba(27,30,34,0.6)]">
+    <div className="flex justify-center rounded-img border border-as-line bg-as-surface px-6 py-10">
+      <div className="relative w-[min(100%,17rem)] rounded-[2.25rem] bg-as-ink p-2.5 shadow-[0_30px_60px_-30px_rgba(21,23,26,0.6)]">
         <div className="relative aspect-[9/16] overflow-hidden rounded-[1.75rem] bg-black">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={render} alt="" width={1000} height={750} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full scale-125 object-cover opacity-60 blur-2xl" />
@@ -154,7 +154,7 @@ function PhoneMockup() {
             <span className="h-[3px] flex-1 rounded-full bg-white/35" />
           </div>
           <div className="absolute inset-x-3 top-8 flex items-center gap-2">
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#F2A93B] text-[0.625rem] font-extrabold text-ink" aria-hidden="true">VG</span>
+            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-as-action text-[0.625rem] font-extrabold text-as-ink" aria-hidden="true">VG</span>
             <span className="text-xs font-semibold text-white">Votre garage</span>
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element */}

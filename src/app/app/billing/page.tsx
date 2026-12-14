@@ -10,7 +10,10 @@ import { announceCredits } from '@/lib/credits-events'
 // French price format ("39 €", "0,30 €"). public-pricing's euros() reads the database, so it
 // can't be imported in this client page.
 function eur(n: number): string {
-  return new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: n % 1 === 0 ? 0 : 2 }).format(n)
+  // Both bounds: a maximum alone below the currency's default 2 throws a RangeError on engines
+  // older than ES2023's NumberFormat v3 (Safari before 15.4).
+  const digits = n % 1 === 0 ? 0 : 2
+  return new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', minimumFractionDigits: digits, maximumFractionDigits: digits }).format(n)
 }
 
 interface PricingPlan {
@@ -59,6 +62,7 @@ interface WorkspaceInfo {
   subscriptionStatus: string
   renewalDate: string | null
   cancelAtPeriodEnd: boolean
+  hasBillingAccount: boolean
 }
 
 interface CreditTx {
@@ -123,6 +127,7 @@ export default function BillingPage() {
         subscriptionStatus: d.subscriptionStatus ?? 'active',
         renewalDate:        d.renewalDate ?? null,
         cancelAtPeriodEnd:  !!d.cancelAtPeriodEnd,
+        hasBillingAccount:  !!d.hasBillingAccount,
       })
       setPricing(pricingData)
     }).catch(() => {})
@@ -228,16 +233,18 @@ export default function BillingPage() {
     }
   }, [workspace, cancelLoading])
 
+  // On the free plan the main button leads to the plans on this page: that is what such a
+  // dealer came for, and the Stripe portal of a workspace that never paid would only answer
+  // "no billing history". One that paid once (a pack, or a plan since cancelled) keeps a
+  // separate way to its invoices (hasBillingAccount).
+  const showPlans = useCallback(() => {
+    const plans = document.getElementById('changer-de-plan')
+    plans?.scrollIntoView({ block: 'start' })
+    plans?.focus({ preventScroll: true })
+  }, [])
+
   const openPortal = useCallback(async () => {
     if (!workspace?.workspaceId || portalLoading) return
-    // A free workspace has no Stripe customer yet: the portal can only answer "no billing
-    // history". What such a dealer wants is to pick a plan, so the button leads there.
-    if (workspace.plan === 'FREE') {
-      const plans = document.getElementById('changer-de-plan')
-      plans?.scrollIntoView({ block: 'start' })
-      plans?.focus({ preventScroll: true })
-      return
-    }
     setPortalLoading(true)
     setPortalError(null)
     try {
@@ -317,7 +324,7 @@ export default function BillingPage() {
             </div>
             <div className="flex items-center gap-2">
               <button
-                onClick={openPortal}
+                onClick={plan === 'FREE' ? showPlans : openPortal}
                 disabled={portalLoading || !workspace}
                 className="rounded-xl bg-accent-500 hover:bg-accent-600 disabled:opacity-50 text-white px-5 py-2.5 font-semibold text-sm transition-colors"
               >
@@ -370,13 +377,25 @@ export default function BillingPage() {
 
             <div className="pt-4 border-t border-accent-100 flex flex-wrap items-center justify-between gap-3">
               {plan === 'FREE' ? (
-                <button
-                  onClick={openPortal}
-                  disabled={!workspace}
-                  className="hit-area relative text-accent-600 hover:text-accent-700 disabled:opacity-50 inline-flex items-center gap-1 text-sm font-medium"
-                >
-                  Voir les plans
-                </button>
+                <>
+                  <button
+                    onClick={showPlans}
+                    disabled={!workspace}
+                    className="hit-area relative text-accent-600 hover:text-accent-700 disabled:opacity-50 inline-flex items-center gap-1 text-sm font-medium"
+                  >
+                    Voir les plans
+                  </button>
+                  {workspace?.hasBillingAccount && (
+                    <button
+                      onClick={openPortal}
+                      disabled={portalLoading}
+                      className="hit-area relative text-charcoal/60 hover:text-charcoal disabled:opacity-50 inline-flex items-center gap-1 text-sm font-medium"
+                    >
+                      Factures et paiements
+                      <ExternalLink className="w-3 h-3" strokeWidth={1.75} />
+                    </button>
+                  )}
+                </>
               ) : (
                 <button
                   onClick={openPortal}

@@ -1,4 +1,5 @@
 import { getPricingConfig, activePromo, creditPacks, listAiFeatures, type CreditPack } from './pricing'
+import { isVideoProviderConfigured } from './marketing-video/provider'
 
 // What the public pages show about prices, read from PricingConfig and AiFeature like the rest of
 // the product (never hardcoded): the plans, the credit packs and what one render costs. Every plan
@@ -61,7 +62,8 @@ export async function getPublicPricing(): Promise<{
   freeCredits: number
   renderCost: number
   retouchCost: number
-  videoCost: number
+  /** null when the app can't make videos (feature off, or no provider key): pages then don't offer them. */
+  videoCost: number | null
 }> {
   const [config, features] = await Promise.all([getPricingConfig(), listAiFeatures()])
   const promo = activePromo(config)
@@ -76,19 +78,26 @@ export async function getPublicPricing(): Promise<{
     ...META[p.id],
     ...(promo && promo.plan === p.id ? { promoPrice: promo.discountedPrice, promoLabel: promo.label } : {}),
   }))
-  const cost = (key: string) => features.find(f => f.key === key)?.creditCost ?? 1
+  // At least 1 for display: an admin may set a cost to 0 (free renders for a while), and the
+  // pages divide by it ("x rendus offerts", price per render). They then show 1 credit, a
+  // figure in the customer's favour, rather than "Infinity".
+  const cost = (key: string) => Math.max(1, features.find(f => f.key === key)?.creditCost ?? 1)
   return {
     plans,
     packs: creditPacks(config),
     freeCredits: config.freeCredits,
     renderCost: cost('imageGeneration'),
     retouchCost: cost('imageRetouch'),
-    videoCost: cost('marketingVideo'),
+    // Same rule as /api/pricing, which the app reads: a video is offered only if it can be made.
+    videoCost: features.find(f => f.key === 'marketingVideo')?.enabled && isVideoProviderConfigured() ? cost('marketingVideo') : null,
   }
 }
 
 export function euros(n: number): string {
-  return new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: n % 1 === 0 ? 0 : 2 }).format(n)
+  // Both bounds: a maximum alone below the currency's default 2 throws a RangeError on engines
+  // older than ES2023's NumberFormat v3 (Safari before 15.4).
+  const digits = n % 1 === 0 ? 0 : 2
+  return new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', minimumFractionDigits: digits, maximumFractionDigits: digits }).format(n)
 }
 
 /** Price of one render on a plan, in euros (the plan's price over its credits, one render = renderCost credits). */

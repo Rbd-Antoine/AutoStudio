@@ -1,9 +1,9 @@
 import { defineConfig } from '@playwright/test'
 
 // End-to-end tests against the local dev server and the local database (.env.local).
-//   npm run test:e2e                    site public (ordinateur et mobile) + parcours client sans rendu
-//   E2E_RENDER=1 npm run test:e2e       + un vrai rendu et un refus de photo sans voiture (Gemini,
-//                                         environ 0,05 € : demander un budget avant de le lancer)
+//   npm run test:e2e                    public site (desktop and phone) + customer journey, no render
+//   E2E_RENDER=1 npm run test:e2e       + one real render and one refused photo without a car (Gemini,
+//                                         about 0.05 €: agree on a budget before running it)
 // The installed Chrome is used (channel: 'chrome'): no browser download.
 const baseURL = process.env.E2E_BASE_URL ?? 'http://localhost:3000'
 

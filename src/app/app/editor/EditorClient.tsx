@@ -165,6 +165,10 @@ export default function EditorClient() {
   const styleSectionRef   = useRef<HTMLDivElement>(null)
   const characteristicsRef = useRef<HTMLTextAreaElement>(null)
   const retouchInputRef    = useRef<HTMLInputElement>(null)
+  // Set synchronously on the first click, before any await: the button's disabled state only
+  // follows on the next render.
+  const generating = useRef(false)
+  const retouching = useRef(false)
 
   const [workspaceId, setWorkspaceId] = useState<string | null>(null)
   const [credits, setCredits]         = useState<number | null>(null)
@@ -302,14 +306,12 @@ export default function EditorClient() {
   }, [])
 
   const handleGenerate = useCallback(async () => {
+    // One batch at a time: each request is a debited render, so a double click must not send
+    // the photos twice, even while the workspace is still being fetched below.
+    if (generating.current) return
     if (files.length === 0) {
       setGen({ status: 'error', error: 'Ajoutez au moins une photo de votre véhicule avant de générer.' })
       focusAndScroll(uploadSectionRef)
-      return
-    }
-    const wsId = await ensureWorkspaceId()
-    if (!wsId) {
-      setGen({ status: 'error', error: 'Votre session a expiré : rechargez la page, puis reconnectez-vous si besoin.' })
       return
     }
     if (backgroundSlug === 'custom' && !customBg) {
@@ -317,10 +319,13 @@ export default function EditorClient() {
       focusAndScroll(styleSectionRef)
       return
     }
+    generating.current = true
     const withLogo = logoOn && !!brandLogo
     setGen({ status: 'loading' })
     setPartialError(null)
     try {
+      const wsId = await ensureWorkspaceId()
+      if (!wsId) throw new Error('Votre session a expiré : rechargez la page, puis reconnectez-vous si besoin.')
       const prepared = await Promise.all(files.map(prepareImageForUpload))
       type SwapResult = { photoId?: string; enhancedUrl?: string; processingMs?: number; error?: string; code?: string; available?: number; required?: number }
 
@@ -395,20 +400,19 @@ export default function EditorClient() {
       refreshCredits()
     } catch (err) {
       setGen({ status: 'error', error: err instanceof Error ? err.message : 'Erreur inconnue' })
+    } finally {
+      generating.current = false
     }
   }, [files, ensureWorkspaceId, backgroundSlug, characteristics, refreshCredits, customBg, logoOn, brandLogo, logoCorner])
 
   const handleRetouch = useCallback(async () => {
-    if (!retouchText.trim() || !selected) return
-    const wsId = await ensureWorkspaceId()
-    if (!wsId) {
-      setRetouchError('Votre session a expiré : rechargez la page, puis reconnectez-vous si besoin.')
-      setRetouchStatus('error')
-      return
-    }
+    if (!retouchText.trim() || !selected || retouching.current) return
+    retouching.current = true
     setRetouchStatus('loading')
     setRetouchError(undefined)
     try {
+      const wsId = await ensureWorkspaceId()
+      if (!wsId) throw new Error('Votre session a expiré : rechargez la page, puis reconnectez-vous si besoin.')
       // selected.url is a real hosted Blob URL in the normal case (that's the whole point of
       // the Blob migration) — only genuinely-old data: URIs (from before that migration, or a
       // storage-outage fallback) need the base64 split. Sending the URL and letting the server
@@ -456,6 +460,8 @@ export default function EditorClient() {
     } catch (err) {
       setRetouchError(err instanceof Error ? err.message : 'Erreur inconnue')
       setRetouchStatus('error')
+    } finally {
+      retouching.current = false
     }
   }, [retouchText, selected, ensureWorkspaceId, backgroundSlug, refreshCredits])
 

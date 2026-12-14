@@ -16,7 +16,7 @@ export const revalidate = 60
 
 const TITLE = 'Tarifs'
 const DESCRIPTION =
-  "Les prix d'AutoStudio : une offre gratuite chaque mois, trois abonnements sans engagement et des packs de crédits sans abonnement. Chaque photo rendue coûte un crédit."
+  "Les prix d'AutoStudio : une offre gratuite chaque mois, trois abonnements sans engagement et des packs de crédits sans abonnement, débités photo par photo."
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -43,7 +43,7 @@ export default async function PricingPage() {
   const faq: FaqItem[] = [
     {
       q: "Qu'est-ce qu'un crédit ?",
-      a: `L'unité de compte d'AutoStudio. Un rendu coûte ${credits(renderCost)}, une retouche ${credits(retouchCost)}, une vidéo ${credits(videoCost)} par format. Si un rendu échoue, son crédit vous est rendu automatiquement.`,
+      a: `L'unité de compte d'AutoStudio. Un rendu coûte ${credits(renderCost)}, une retouche ${credits(retouchCost)}${videoCost != null ? `, une vidéo ${credits(videoCost)} par format` : ''}. Si un rendu échoue, son crédit vous est rendu automatiquement.`,
     },
     {
       q: 'Les crédits non utilisés sont-ils reportés ?',
@@ -144,7 +144,7 @@ export default async function PricingPage() {
               <Row label="Les 4 décors, votre fond, votre logo">{plans.map(p => <Cell key={p.id}><Yes /></Cell>)}</Row>
               <Row label="Lots de 5 photos, téléchargement groupé">{plans.map(p => <Cell key={p.id}><Yes /></Cell>)}</Row>
               <Row label={`Retouche en une phrase (${credits(retouchCost)})`}>{plans.map(p => <Cell key={p.id}><Yes /></Cell>)}</Row>
-              <Row label={`Vidéos pour les réseaux (${credits(videoCost)} par format)`}>{plans.map(p => <Cell key={p.id}><Yes /></Cell>)}</Row>
+              {videoCost != null && <Row label={`Vidéos pour les réseaux (${credits(videoCost)} par format)`}>{plans.map(p => <Cell key={p.id}><Yes /></Cell>)}</Row>}
               <Row label="Support">{plans.map(p => <Cell key={p.id}>{SUPPORT[p.id]}</Cell>)}</Row>
             </tbody>
           </table>

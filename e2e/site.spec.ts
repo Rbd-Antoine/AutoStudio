@@ -11,11 +11,13 @@ async function publicPaths(baseURL: string, request: import('@playwright/test').
   return [...new Set([...fromSitemap, ...extra])].filter(p => !p.startsWith('/api')).sort()
 }
 
-test('chaque page publique répond, a un titre et un h1, sans erreur ni débordement', async ({ page, request, baseURL }) => {
+test('chaque page publique répond, a un titre et un h1, sans erreur ni débordement, et son image d’aperçu existe', async ({ page, request, baseURL }) => {
   test.setTimeout(600_000)
   const paths = await publicPaths(baseURL!, request)
   expect(paths.length).toBeGreaterThan(30)
   const problems: string[] = []
+  // Preview images for link cards (og:image, twitter:image), checked once each after the loop.
+  const previews = new Map<string, string>()
   for (const path of paths) {
     const errors = collectErrors(page)
     const res = await page.goto(path, { waitUntil: 'load' })
@@ -26,9 +28,17 @@ test('chaque page publique répond, a un titre et un h1, sans erreur ni déborde
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
     if (overflow > 0) problems.push(`${path} : débordement horizontal de ${overflow} px`)
     if (errors.length) problems.push(`${path} : ${errors.join(' | ')}`)
+    for (const url of await page.locator('meta[property="og:image"], meta[name="twitter:image"]').evaluateAll(ms => ms.map(m => m.getAttribute('content')!))) {
+      previews.set(new URL(url, baseURL).pathname, path)
+    }
     page.removeAllListeners('console')
     page.removeAllListeners('pageerror')
   }
+  for (const [image, path] of previews) {
+    const res = await request.get(image)
+    if (res.status() !== 200) problems.push(`${path} : image d’aperçu ${image} en HTTP ${res.status()}`)
+  }
+  expect(previews.size).toBeGreaterThan(5)
   expect(problems).toEqual([])
 })
 

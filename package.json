@@ -18,6 +18,7 @@
     "check:vehicle-protection": "tsx scripts/check-vehicle-protection.ts",
     "check:photo-check": "tsx scripts/check-photo-check.ts",
     "check:fulfillment": "tsx scripts/check-fulfillment.ts",
+    "check:safe-callback": "tsx scripts/check-safe-callback.ts",
     "test:e2e": "playwright test"
   },
   "prisma": {

@@ -14,7 +14,7 @@ export const revalidate = 60
 
 const TITLE = 'Fonctionnalités'
 const DESCRIPTION =
-  "Rendu de showroom à partir d'une photo de parc, votre propre fond et votre logo, retouche en une phrase, vidéos pour les réseaux, lots de cinq photos : tout ce que fait AutoStudio pour vos annonces."
+  "Rendu de showroom à partir d'une photo de parc, votre propre fond et votre logo, retouche en une phrase, lots de cinq photos : tout ce que fait AutoStudio pour vos annonces."
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -27,7 +27,7 @@ const SECTIONS = [
   { id: 'rendu', label: 'Le rendu' },
   { id: 'votre-fond', label: 'Votre fond et votre logo' },
   { id: 'retouche', label: 'La retouche' },
-  { id: 'reseaux', label: 'Les vidéos' },
+  { id: 'reseaux', label: 'Les vidéos', video: true },
   { id: 'lot', label: 'Les lots' },
 ]
 
@@ -42,7 +42,7 @@ export default async function FeaturesPage() {
         lead="Tout ce que fait AutoStudio pour vos annonces, montré sur de vrais rendus."
       >
         <nav aria-label="Sur cette page" className="mt-8 flex flex-wrap gap-2">
-          {SECTIONS.map(s => (
+          {SECTIONS.filter(s => !s.video || videoCost != null).map(s => (
             <a
               key={s.id}
               href={`#${s.id}`}

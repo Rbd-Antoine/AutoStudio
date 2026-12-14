@@ -6,13 +6,7 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import { Mail, Loader2, KeyRound } from 'lucide-react'
 import { signIn } from 'next-auth/react'
 import { GoogleSignInSection } from '@/components/auth/GoogleSignIn'
-
-// Where to go after signing in: the page the middleware sent the visitor away from
-// (?callbackUrl=/app/...), only when it is a path of this site, else the dashboard.
-function safeCallback(raw: string | null): string {
-  if (raw && raw.startsWith('/') && !raw.startsWith('//') && !raw.startsWith('/\\')) return raw
-  return '/app'
-}
+import { safeCallback } from '@/lib/safe-callback'
 
 function SignInForm() {
   const router = useRouter()

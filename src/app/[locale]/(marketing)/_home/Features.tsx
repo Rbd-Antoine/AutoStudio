@@ -6,7 +6,7 @@ import { fr } from '@/lib/typo'
 // What AutoStudio does beyond the background, each shown on a real output of the editor. The
 // captions say what is real and what was made for the demonstration.
 // flip: start the image left/right alternation on the other side (when a page puts a row before these).
-export function Features({ retouchCost, videoCost, level = 'h3', flip = false }: { retouchCost: number; videoCost: number; level?: 'h2' | 'h3'; flip?: boolean }) {
+export function Features({ retouchCost, videoCost, level = 'h3', flip = false }: { retouchCost: number; videoCost: number | null; level?: 'h2' | 'h3'; flip?: boolean }) {
   return (
     <div className="mt-14 flex flex-col gap-20 sm:gap-24">
       <Row
@@ -64,7 +64,7 @@ export function Features({ retouchCost, videoCost, level = 'h3', flip = false }:
         />
       </Row>
 
-      <Row
+      {videoCost != null && <Row
         level={level}
         reverse={flip}
         id="reseaux"
@@ -78,7 +78,7 @@ export function Features({ retouchCost, videoCost, level = 'h3', flip = false }:
         caption="Maquette d'une vidéo verticale à partir d'un vrai rendu (image fixe)."
       >
         <PhoneMockup />
-      </Row>
+      </Row>}
     </div>
   )
 }

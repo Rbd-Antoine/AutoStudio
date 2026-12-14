@@ -16,6 +16,8 @@ export interface WorkspaceSummary {
   subscriptionStatus: string
   renewalDate: Date | null
   cancelAtPeriodEnd: boolean
+  /** A Stripe customer exists (a plan or a pack was paid once): invoices are in the portal. */
+  hasBillingAccount: boolean
   isSuperuser: boolean
   role: string
   emailVerified: boolean
@@ -57,6 +59,7 @@ export async function getWorkspaceSummary(
     subscriptionStatus: workspace.subscriptionStatus,
     renewalDate:        workspace.renewalDate,
     cancelAtPeriodEnd:  workspace.cancelAtPeriodEnd,
+    hasBillingAccount:  !!workspace.stripeCustomerId,
     isSuperuser,
     role: member.role,
     emailVerified: !!user?.emailVerified,

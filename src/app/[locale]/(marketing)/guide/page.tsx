@@ -20,7 +20,7 @@ export function generateMetadata(): Metadata {
       title: frontmatter.title,
       description: frontmatter.ogDescription,
       url,
-      images: [{ url: '/blog/images/rendu-ia-voiture-comparaison.webp', alt: frontmatter.title }],
+      images: [{ url: '/features/generation.webp', alt: 'Moitié photo d’origine sur un parking, moitié rendu AutoStudio du même coupé en showroom' }],
     },
     twitter: {
       card: 'summary_large_image',

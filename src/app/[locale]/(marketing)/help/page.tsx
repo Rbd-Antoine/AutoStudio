@@ -36,7 +36,7 @@ export default async function HelpPage() {
   const faq: FaqItem[] = [
     {
       q: 'Comment fonctionnent les crédits ?',
-      a: `Chaque action consomme un nombre fixe de crédits : ${credits(renderCost)} par rendu, ${credits(retouchCost)} par retouche, ${credits(videoCost)} par format de vidéo. Les crédits de votre forfait sont utilisés en premier, puis ceux de vos packs.`,
+      a: `Chaque action consomme un nombre fixe de crédits : ${credits(renderCost)} par rendu, ${credits(retouchCost)} par retouche${videoCost != null ? `, ${credits(videoCost)} par format de vidéo` : ''}. Les crédits de votre forfait sont utilisés en premier, puis ceux de vos packs.`,
     },
     {
       q: 'Pourquoi mon rendu a-t-il échoué ?',

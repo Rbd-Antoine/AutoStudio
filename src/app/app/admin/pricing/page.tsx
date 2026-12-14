@@ -207,9 +207,15 @@ export default function AdminPricingPage() {
               <input
                 value={config.promoLabel ?? ''}
                 onChange={e => updatePromoField('promoLabel', e.target.value)}
-                placeholder="Offre d'été"
+                placeholder="Offre de lancement, la première année"
+                aria-describedby="promo-label-hint"
                 className="w-full rounded-lg border border-accent-200 px-3 py-2 text-sm focus:outline-none focus:border-accent-400"
               />
+              {/* The site shows the discounted price "par mois" and knows nothing of the Stripe
+                  coupon's duration: the label is the only place that can say it. */}
+              <p id="promo-label-hint" className="mt-1 text-xs text-charcoal/50">
+                Affiché à côté du prix remisé. Si le coupon Stripe ne dure qu&apos;un temps, écrivez-le ici (« les 3 premiers mois », « la première année ») : le site ne le sait pas.
+              </p>
             </div>
             <div>
               <label className="text-[10px] font-semibold uppercase tracking-widest text-charcoal/40 block mb-1">Plan concerné</label>

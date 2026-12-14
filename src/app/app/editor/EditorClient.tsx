@@ -16,27 +16,10 @@ import { MarketingKitModal } from '@/components/app/MarketingKitModal'
 import { VerifyEmailModal } from '@/components/app/VerifyEmailModal'
 import { Logo } from '@/components/site/Logo'
 import { announceCredits } from '@/lib/credits-events'
+import { validatePhotoFile, PHOTO_ACCEPT, MAX_PHOTO_MB } from '@/lib/photo-file'
+import { takePendingUpload } from '@/lib/pending-upload'
 
 const MAX_PHOTOS = 5
-const MAX_FILE_SIZE = 20 * 1024 * 1024 // matches the "jusqu'à 20 Mo" copy on the dropzone
-const ACCEPTED_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/heic', 'image/heif']
-const ACCEPTED_EXTENSIONS = ['.jpg', '.jpeg', '.png', '.webp', '.heic', '.heif']
-
-// A real bug: `file.type` for .heic/.heif is empty on a lot of Windows/Chromium setups (no
-// registered MIME mapping), which made this reject valid HEIC uploads outright — exactly the
-// format iPhones capture in by default. Falls back to the extension when the browser can't or
-// won't report a type, rather than trusting `file.type` alone.
-function validateImageFile(f: File): string | null {
-  const hasAcceptedType = ACCEPTED_TYPES.includes(f.type) || f.type.startsWith('image/')
-  const hasAcceptedExtension = ACCEPTED_EXTENSIONS.some(ext => f.name.toLowerCase().endsWith(ext))
-  if (!hasAcceptedType && !hasAcceptedExtension) {
-    return 'Ce fichier n\'est pas une image. Formats acceptés : JPG, PNG, HEIC.'
-  }
-  if (f.size > MAX_FILE_SIZE) {
-    return `Cette photo pèse ${(f.size / (1024 * 1024)).toFixed(1)} Mo, la limite est de 20 Mo.`
-  }
-  return null
-}
 
 interface GenState {
   status: 'idle' | 'loading' | 'done' | 'error'
@@ -235,7 +218,7 @@ export default function EditorClient() {
   }, [])
 
   const pickCustomBackground = useCallback(async (file: File) => {
-    const error = validateImageFile(file)
+    const error = validatePhotoFile(file)
     if (error) { setCustomBgError(error); return }
     setCustomBgError(null)
     const prepared = await prepareImageForUpload(file)
@@ -259,7 +242,7 @@ export default function EditorClient() {
     const accepted: File[] = []
     for (const f of incoming) {
       if (accepted.length >= room) break
-      const error = validateImageFile(f)
+      const error = validatePhotoFile(f)
       if (error) { setUploadError(error); continue }
       accepted.push(f)
     }
@@ -270,6 +253,15 @@ export default function EditorClient() {
     setPreviews(prev => [...prev, ...urls])
     setGen({ status: 'idle' })
   }, [files.length])
+
+  // A photo dropped on the home page before the account (pending-upload.ts) opens here once,
+  // ready to render. The ref keeps React's development double-run from taking it twice.
+  const pendingTaken = useRef(false)
+  useEffect(() => {
+    if (pendingTaken.current) return
+    pendingTaken.current = true
+    void takePendingUpload().then(file => { if (file) addFiles([file]) })
+  }, [addFiles])
 
   const removeFile = useCallback((idx: number) => {
     setFiles(prev => prev.filter((_, i) => i !== idx))
@@ -568,7 +560,7 @@ export default function EditorClient() {
                   <p className="font-semibold text-charcoal/55 mb-1">
                     {isDragging ? 'Lâchez vos photos ici' : 'Déposez vos photos de véhicule'}
                   </p>
-                  <p className="text-sm text-charcoal/35">Jusqu&apos;à {MAX_PHOTOS} photos · JPG, PNG, HEIC · jusqu&apos;à 20 Mo chacune</p>
+                  <p className="text-sm text-charcoal/35">Jusqu&apos;à {MAX_PHOTOS} photos · JPG, PNG, HEIC · jusqu&apos;à {MAX_PHOTO_MB} Mo chacune</p>
                 </div>
                 <button
                   className="px-5 py-2.5 rounded-xl bg-white border border-accent-200 text-sm font-medium text-charcoal/55 hover:text-charcoal hover:border-accent-400 transition-all"
@@ -618,7 +610,7 @@ export default function EditorClient() {
             ref={fileInputRef}
             type="file"
             multiple
-            accept="image/jpeg,image/png,image/webp,image/heic,image/heif"
+            accept={PHOTO_ACCEPT}
             className="hidden"
             onChange={e => {
               const picked = Array.from(e.target.files ?? [])
@@ -937,7 +929,7 @@ export default function EditorClient() {
               <input
                 ref={customBgInputRef}
                 type="file"
-                accept="image/jpeg,image/png,image/webp,image/heic,image/heif"
+                accept={PHOTO_ACCEPT}
                 className="hidden"
                 onChange={e => {
                   const picked = e.target.files?.[0]

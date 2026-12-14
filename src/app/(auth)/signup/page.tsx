@@ -7,6 +7,7 @@ import { Mail, User, Building2, KeyRound, Check, Loader2 } from 'lucide-react'
 import { signIn } from 'next-auth/react'
 import { trackEvent } from '@/lib/meta'
 import { GoogleSignInSection } from '@/components/auth/GoogleSignIn'
+import { hasPendingUpload } from '@/lib/pending-upload'
 
 function validatePassword(pwd: string): string | null {
   if (pwd.length < 8) return 'Au moins 8 caractères.'
@@ -86,7 +87,9 @@ function SignUpForm() {
         return
       }
 
-      router.push('/check-email')
+      // A photo dropped on the home page waits in this browser: the new account goes straight to
+      // the editor, which opens it (one render is allowed before the email is confirmed).
+      router.push((await hasPendingUpload()) ? '/app/editor' : '/check-email')
       router.refresh()
     } catch {
       setError('Le compte n’a pas pu être créé. Vérifiez votre connexion et réessayez.')

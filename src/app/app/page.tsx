@@ -7,6 +7,7 @@ import { ensureWorkspaceId } from '@/lib/workspace'
 import { isRealHostedUrl } from '@/lib/photo-url'
 import PhotoGrid from '@/components/app/PhotoGrid'
 import OnboardingBanner from '@/app/app/_components/OnboardingBanner'
+import { PendingUploadRedirect } from '@/app/app/_components/PendingUploadRedirect'
 
 export default async function DashboardPage() {
   const session = await getSessionOrDevBypass()
@@ -39,6 +40,7 @@ export default async function DashboardPage() {
 
   return (
     <div className="pb-24 lg:pb-12 bg-offwhite min-h-screen">
+      <PendingUploadRedirect />
 
       {/* No-credits banner */}
       {creditsRemaining === 0 && (

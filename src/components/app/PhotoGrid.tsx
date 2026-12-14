@@ -289,7 +289,7 @@ export default function PhotoGrid({ photos }: { photos: Photo[] }) {
       {/* Preview modal */}
       {preview && previewIdx !== null && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8 bg-charcoal-900/85 backdrop-blur-sm"
+          className="on-ink fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8 bg-charcoal-900/85 backdrop-blur-sm"
           onClick={close}
         >
           <div
@@ -300,9 +300,9 @@ export default function PhotoGrid({ photos }: { photos: Photo[] }) {
             <div className="flex items-center justify-between mb-3">
               <div className="min-w-0">
                 {preview.vehicleName && (
-                  <div className="text-sm font-medium text-as-ink truncate">{preview.vehicleName}</div>
+                  <div className="text-sm font-medium text-as-cream truncate">{preview.vehicleName}</div>
                 )}
-                <div className="text-[12px] text-as-muted flex items-center gap-1.5">
+                <div className="text-[12px] text-as-cream/75 flex items-center gap-1.5">
                   <span>{preview.styleUsed ?? 'Personnalisé'}</span>
                   <span>·</span>
                   <span suppressHydrationWarning>{timeAgo(preview.createdAt)}</span>
@@ -314,7 +314,7 @@ export default function PhotoGrid({ photos }: { photos: Photo[] }) {
                 {preview.status === 'ENHANCED' && !preview.isRetouch && (
                   <button
                     onClick={() => setShowMarketingKit(true)}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-white/[0.12] hover:bg-white/[0.06] text-as-ink font-semibold text-sm transition-all"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-white/[0.12] hover:bg-white/[0.06] text-as-cream font-semibold text-sm transition-all"
                   >
                     <Clapperboard className="w-4 h-4" strokeWidth={2} /> Kit marketing
                   </button>
@@ -331,7 +331,7 @@ export default function PhotoGrid({ photos }: { photos: Photo[] }) {
                 )}
                 <button
                   onClick={close}
-                  className="w-9 h-9 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.08] flex items-center justify-center text-as-muted hover:text-as-ink transition-colors"
+                  className="w-9 h-9 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.08] flex items-center justify-center text-as-cream/75 hover:text-as-cream transition-colors"
                   aria-label="Fermer"
                 >
                   <X className="w-4 h-4" strokeWidth={2} />
@@ -349,8 +349,8 @@ export default function PhotoGrid({ photos }: { photos: Photo[] }) {
                   'absolute left-1 sm:left-0 sm:-translate-x-1/2 z-10 w-9 h-9 sm:w-11 sm:h-11 rounded-full flex items-center justify-center transition-all',
                   'bg-charcoal-800/90 border border-white/[0.12] backdrop-blur',
                   hasPrev
-                    ? 'text-as-ink hover:bg-white/[0.12] hover:border-white/[0.25] cursor-pointer'
-                    : 'text-charcoal/20 cursor-not-allowed'
+                    ? 'text-as-cream hover:bg-white/[0.12] hover:border-white/[0.25] cursor-pointer'
+                    : 'text-as-cream/25 cursor-not-allowed'
                 )}
                 aria-label="Rendu précédent"
               >
@@ -398,8 +398,8 @@ export default function PhotoGrid({ photos }: { photos: Photo[] }) {
                   'absolute right-1 sm:right-0 sm:translate-x-1/2 z-10 w-9 h-9 sm:w-11 sm:h-11 rounded-full flex items-center justify-center transition-all',
                   'bg-charcoal-800/90 border border-white/[0.12] backdrop-blur',
                   hasNext
-                    ? 'text-as-ink hover:bg-white/[0.12] hover:border-white/[0.25] cursor-pointer'
-                    : 'text-charcoal/20 cursor-not-allowed'
+                    ? 'text-as-cream hover:bg-white/[0.12] hover:border-white/[0.25] cursor-pointer'
+                    : 'text-as-cream/25 cursor-not-allowed'
                 )}
                 aria-label="Rendu suivant"
               >

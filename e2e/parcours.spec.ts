@@ -101,6 +101,38 @@ test('bibliothèque : le rendu s’y trouve et se télécharge, ou l’invitatio
   await expect(link).toHaveAttribute('download', /^autostudio-.*\.png$/)
 })
 
+test('visionneuse : sur son fond sombre, textes clairs et focus clavier visible', async () => {
+  // A finished render placed in this account's library (local database), so the viewer opens
+  // without a Gemini call.
+  const [ws] = await query<{ id: string }>(
+    `SELECT m."workspaceId" AS id FROM "WorkspaceMember" m JOIN "User" u ON u.id = m."userId" WHERE u.email = $1`,
+    [email],
+  )
+  await query(
+    `INSERT INTO "Photo" (id, "workspaceId", "originalUrl", "enhancedUrl", "thumbnailUrl", status, "styleUsed", "updatedAt")
+     VALUES ($1, $2, '/compare/suv/before-md.webp', '/compare/suv/studio-blanc-md.webp', '/compare/suv/thumb-studio-blanc.webp', 'ENHANCED', 'studio-blanc', NOW())`,
+    [`e2e-visionneuse-${Date.now()}`, ws.id],
+  )
+  await page.goto('/app/library')
+  await page.locator('main button img').first().click()
+  const close = page.getByRole('button', { name: 'Fermer' })
+  await expect(close).toBeVisible()
+
+  // Reached with the keyboard, as a keyboard user would.
+  for (let i = 0; i < 60 && !(await close.evaluate(el => el === document.activeElement)); i++) await page.keyboard.press('Tab')
+  await expect(close).toBeFocused()
+  const luminance = (css: string) => {
+    const [r, g, b] = (css.match(/[\d.]+/g) ?? []).map(Number).map(v => v / 255).map(v => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+  }
+  // The near-black overlay: the focus ring, the icons and the captions must be light on it.
+  expect(luminance(await close.evaluate(el => getComputedStyle(el).outlineColor))).toBeGreaterThan(0.5)
+  expect(luminance(await close.evaluate(el => getComputedStyle(el).color))).toBeGreaterThan(0.5)
+  const caption = page.getByText('studio-blanc', { exact: true }).last()
+  expect(luminance(await caption.evaluate(el => getComputedStyle(el).color))).toBeGreaterThan(0.5)
+  await page.keyboard.press('Escape')
+})
+
 test('facturation sans Stripe : le choix d’un plan ou d’un pack donne un message clair', async () => {
   await page.goto('/app/billing')
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Découverte')

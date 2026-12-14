@@ -1,7 +1,8 @@
 import { defineConfig } from '@playwright/test'
 
 // End-to-end tests against the local dev server and the local database (.env.local).
-//   npm run test:e2e                    public site (desktop and phone) + customer journey, no render
+//   npm run test:e2e                    public site (desktop and phone) + customer journey + photo
+//                                         dropped on the home, no render
 //   E2E_RENDER=1 npm run test:e2e       + one real render and one refused photo without a car (Gemini,
 //                                         about 0.05 €: agree on a budget before running it)
 // The installed Chrome is used (channel: 'chrome'): no browser download.
@@ -37,5 +38,6 @@ export default defineConfig({
       use: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 },
     },
     { name: 'parcours', testMatch: /parcours\.spec\.ts/, use: { viewport: { width: 1440, height: 900 } } },
+    { name: 'depot', testMatch: /depot\.spec\.ts/, use: { viewport: { width: 1440, height: 900 } } },
   ],
 })

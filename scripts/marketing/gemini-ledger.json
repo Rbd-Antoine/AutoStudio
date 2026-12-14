@@ -3849,5 +3849,16 @@
       "serviceTier": "standard"
     },
     "note": "2400x1792, 18 s"
+  },
+  {
+    "at": "2026-12-14T11:41:32.271Z",
+    "car": "e2e/fixtures/voiture.jpg",
+    "decor": "showroom-lumiere",
+    "tag": "e2e-parcours",
+    "estEur": 0.05,
+    "note": "tâche 10 de la refonte croquis (npm run test:e2e avec E2E_RENDER=1, 29 tests réussis) ; plus deux lectures de photo par le modèle texte, négligeables",
+    "ok": true,
+    "size": "editor",
+    "model": "gemini-nano-banana-2.1"
   }
 ]

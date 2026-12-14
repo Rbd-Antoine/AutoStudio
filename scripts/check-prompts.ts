@@ -5,6 +5,7 @@
 //   npm run check:prompts
 import assert from 'node:assert/strict'
 import { buildBackgroundSwapPrompt } from '../src/lib/carPrompts'
+import { CAR_BACKGROUNDS } from '../src/lib/carBackgrounds'
 
 const p = buildBackgroundSwapPrompt()
 
@@ -33,4 +34,19 @@ assert.match(p, /Never\s+add\s+a\s+badge,\s+emblem,\s+logo/i)
 // The dealer's own request still reaches the model.
 assert.match(buildBackgroundSwapPrompt('fond plus clair'), /"fond plus clair"/)
 
-console.log('OK : consigne de rendu (perspective, voiture intacte, demande du client)')
+// A seamless studio has no wall, corner or floor joint: the parking clause would invite the model
+// to invent them on a cyclorama. Studios keep the instruction their site renders were made with
+// (24/11/2026), plus the no-added-badge rule; the room choice goes by the background's own flag.
+const studio = buildBackgroundSwapPrompt(undefined, 'seamless')
+assert.ok(!/PARKING|wall|corner|joint|vanishing/i.test(studio), 'no wall, corner or joint asked of a studio')
+assert.match(studio, /Replace the background of IMAGE 1 with the exact scene shown in IMAGE 2/)
+assert.match(studio, /Keep the exact camera angle, framing, and perspective of IMAGE 1/)
+assert.match(studio, /contact shadows/i)
+assert.match(studio, /pixel-identical/i)
+assert.match(studio, /Never\s+add\s+a\s+badge,\s+emblem,\s+logo/i)
+assert.match(buildBackgroundSwapPrompt('fond plus clair', 'seamless'), /"fond plus clair"/)
+assert.equal(buildBackgroundSwapPrompt(undefined, 'walls'), p, 'a room with walls keeps the parking clause')
+const seamless = Object.fromEntries(CAR_BACKGROUNDS.map(b => [b.slug, b.seamless]))
+assert.deepEqual(seamless, { 'showroom-lumiere': false, 'studio-noir': true, 'studio-blanc': true, 'showroom-nuit': false })
+
+console.log('OK : consigne de rendu (perspective, voiture intacte, demande du client, studios sans murs)')

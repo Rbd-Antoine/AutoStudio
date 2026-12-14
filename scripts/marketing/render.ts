@@ -105,7 +105,8 @@ async function main() {
     { text: buildRetouchPrompt(retouch) },
     { inline_data: { mime_type: 'image/jpeg', data: await jpegBase64(carFile, 2400) } },
   ] : [
-    { text: buildBackgroundSwapPrompt() },
+    // The product's prompt for this background: a seamless studio's leaves walls out.
+    { text: buildBackgroundSwapPrompt(undefined, !decorFile && CAR_BACKGROUNDS.find(b => b.slug === decor)?.seamless ? 'seamless' : 'walls') },
     { inline_data: { mime_type: 'image/jpeg', data: await jpegBase64(carFile) } },
     // A preset goes as the product sends it: a showroom at the car's angle (--recede=, read on the
     // photo as the product's photo check reads it), a studio head-on.

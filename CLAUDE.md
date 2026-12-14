@@ -83,14 +83,16 @@ jardins), dont les correctifs génériques ont été repris le 21/11/2026 (branc
 2. Vérifications avant débit : session, membre du workspace, format réel de l'image, email
    vérifié (un seul rendu gratuit sans vérification), présence d'un véhicule
    (`photo-check.server.ts`, refus seulement sur un « aucun véhicule » net). Le même appel dit
-   de quel côté la voiture s'éloigne (`recede` : gauche, droite, aucun).
+   de quel côté la voiture s'éloigne (`recede` : gauche, droite, aucun ; mesuré le 14/12 : juste
+   sur les 6 photos d'exemple, et opposé sur chacun de leurs miroirs).
 3. `deductCredits` (UPDATE atomique, 402 si le solde manque ; superutilisateurs non débités),
    `Photo` en `PROCESSING`, débit lié à la photo aussitôt.
 4. `swapBackground` (photo + image du décor, format de la photo imposé), envoi de l'original sur
    Blob en parallèle ; puis `protectVehicle` si le service est configuré. Le modèle garde le
    point de vue de la pièce reçue : une voiture de trois quarts reçoit donc le showroom vu de
    biais, ou son miroir (`background-reference.server.ts`, `angled` dans `carBackgrounds.ts`).
-   Les studios n'ont pas de murs et restent de face.
+   Les studios n'ont pas de murs : ils restent de face et leur consigne ne parle ni de murs ni de
+   joints (`seamless`, `buildBackgroundSwapPrompt(…, 'seamless')`).
 5. Rendu sur Blob, `Photo` en `ENHANCED` avec `generationInput` (modèle, décor, cadre, consigne,
    issue de la protection).
 6. En cas d'échec ou à 285 s : remboursement, `Photo` en `FAILED`, `Render Failed`, message en

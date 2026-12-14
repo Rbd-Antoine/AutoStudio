@@ -3860,5 +3860,16 @@
     "ok": true,
     "size": "editor",
     "model": "gemini-nano-banana-2.1"
+  },
+  {
+    "at": "2026-12-14T12:02:47.330Z",
+    "car": "sources/*.webp + e2e/fixtures/voiture.jpg (+ miroirs)",
+    "decor": "contrôle de photo",
+    "tag": "mesure-sens",
+    "estEur": 0.01,
+    "note": "12 lectures du contrôle de photo (modèle texte, moins d’un millième chacune) : sens de la voiture juste sur 6 photos sur 6, opposé sur chaque miroir",
+    "ok": true,
+    "size": "768",
+    "model": "photo-check"
   }
 ]

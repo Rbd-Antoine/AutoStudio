@@ -89,12 +89,19 @@ function dealerRequest(characteristics?: string) {
 constraints below.`
 }
 
+/** A room with walls, glass and floor joints to park the car square to, or a seamless studio. */
+export type RoomKind = 'walls' | 'seamless'
+
 /**
  * The render's prompt: the car photo (IMAGE 1) and the room (IMAGE 2). The model keeps IMAGE 2's
  * viewpoint, so a showroom is sent at the angle the car is seen at (background-reference.server.ts);
  * the wording below keeps it from pasting the room flat and asks for the car parked square in it.
+ * A seamless studio (`seamless` in carBackgrounds.ts) has no wall, corner or joint: the parking
+ * clause would invite the model to invent them, so it gets the instruction its site renders were
+ * made with (24/11/2026), with the no-added-badge rule found since.
  */
-export function buildBackgroundSwapPrompt(characteristics?: string) {
+export function buildBackgroundSwapPrompt(characteristics?: string, room: RoomKind = 'walls') {
+  if (room === 'seamless') return seamlessStudioPrompt(characteristics)
   return `You will receive two images. IMAGE 1 is a vehicle photo. IMAGE 2 is a reference
 background/scene photo.
 
@@ -116,6 +123,45 @@ ${MOOD}
 ${dealerRequest(characteristics)}
 
 ${vehicleRules('IMAGE 1')}
+- No hallucinated people, other vehicles, or logos in the new background unless already
+  present in IMAGE 1 or IMAGE 2.
+
+OUTPUT: a single photorealistic image, same resolution/aspect ratio as IMAGE 1, showing
+the vehicle from IMAGE 1 placed believably into the scene from IMAGE 2.`
+}
+
+function seamlessStudioPrompt(characteristics?: string) {
+  return `You will receive two images. IMAGE 1 is a vehicle photo. IMAGE 2 is a reference
+background/scene photo.
+
+TASK: Replace the background of IMAGE 1 with the exact scene shown in IMAGE 2. This is a
+BACKGROUND REPLACEMENT ONLY — the vehicle itself must remain completely untouched.
+
+SCENE: Keep the exact camera angle, framing, and perspective of IMAGE 1. Segment the
+vehicle precisely and replace only what is behind and around it with the scene from
+IMAGE 2 — the ground plane directly under the car may be adapted to match that scene, but
+the vehicle's position, size, and pose in frame must stay identical.
+
+MOOD: Photorealistic, professional automotive photography — not illustrative, not
+stylized, not cartoon-like. Match the lighting and perspective of IMAGE 2 as closely as
+possible while keeping the result fully believable as an unedited photo.
+
+${dealerRequest(characteristics)}
+
+CONSTRAINTS (always apply):
+- Never alter the vehicle itself: body panels, paint color and finish, wheels, glass,
+  badges, lights, and the license plate must be pixel-identical to IMAGE 1 in shape and
+  detail — only relighting/color-grading them to match the new scene's ambient light and
+  reflections is allowed, never structural changes.
+- Do not add, remove, or move any part of the vehicle, and never invent or alter text on
+  badges, plates, or dealership markings.
+- Never add a badge, emblem, logo, lettering or model name to the vehicle that is not clearly
+  visible in IMAGE 1, even if you recognise the model; a smooth bonnet or grille stays smooth.
+- Generate realistic contact shadows and, where the scene calls for it, plausible
+  reflections of the vehicle on the new ground surface — mismatched or missing shadows
+  break the illusion immediately.
+- Never place the vehicle in a physically implausible position (floating, wrong scale
+  relative to the new background, tilted ground plane that doesn't match its wheels).
 - No hallucinated people, other vehicles, or logos in the new background unless already
   present in IMAGE 1 or IMAGE 2.
 

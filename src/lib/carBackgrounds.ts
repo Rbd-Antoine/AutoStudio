@@ -9,7 +9,8 @@
 // glass, then removed: scripts/marketing, ASSETS.md); its mirror serves a car running off to the
 // left (background-reference.server.ts). `image` stays the head-on room, for a car seen from the
 // front, the side or the back, and the editor's thumbnail. A seamless studio has no wall or joint
-// to align with (`angled: null`).
+// to align with (`angled: null`), and `seamless` keeps the parking clause, which speaks of walls
+// and joints, out of its prompt (carPrompts.ts).
 export const CAR_BACKGROUNDS = [
   {
     slug: 'showroom-lumiere',
@@ -17,6 +18,7 @@ export const CAR_BACKGROUNDS = [
     desc: 'Showroom vitré, sol de pierre clair, lumière du jour',
     image: '/background/showroom-lumiere.jpg',
     angled: '/background/showroom-lumiere-biais.jpg',
+    seamless: false,
   },
   {
     slug: 'studio-noir',
@@ -24,6 +26,7 @@ export const CAR_BACKGROUNDS = [
     desc: 'Studio photo, fond noir infini, grande boîte à lumière',
     image: '/background/studio-noir.jpg',
     angled: null,
+    seamless: true,
   },
   {
     slug: 'studio-blanc',
@@ -31,6 +34,7 @@ export const CAR_BACKGROUNDS = [
     desc: 'Cyclorama blanc, lumière douce, rendu catalogue',
     image: '/background/studio-blanc.jpg',
     angled: null,
+    seamless: true,
   },
   {
     slug: 'showroom-nuit',
@@ -38,6 +42,7 @@ export const CAR_BACKGROUNDS = [
     desc: 'Béton ciré, bois et éclairages LED chaleureux',
     image: '/background/showroom-nuit.jpg',
     angled: '/background/showroom-nuit-biais.jpg',
+    seamless: false,
   },
 ] as const
 

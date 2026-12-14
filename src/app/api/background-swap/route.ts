@@ -177,6 +177,8 @@ export async function POST(req: NextRequest) {
     // walls (background-reference.server.ts); the dealer's own background goes as uploaded.
     const reference = ownBackground ? null : await loadBackgroundReference(backgroundSlug, photoCheck.recede)
     const background = ownBackground ?? reference!
+    // A seamless studio has no wall to park the car square to: its prompt leaves walls out.
+    const room = CAR_BACKGROUNDS.find(b => b.slug === backgroundSlug)?.seamless ? 'seamless' : 'walls'
 
     let deduction: DeductResult | null = null
     if (!isSuperuser) {
@@ -236,6 +238,7 @@ export async function POST(req: NextRequest) {
           { data: background.base64, mimeType: background.mimeType },
           characteristics,
           { aspectRatio, timeoutMs: Math.min(GEMINI_TIMEOUT_MS, left - STORE_MARGIN_MS) },
+          room,
         ),
         uploadBase64WithFallback(image.base64, image.mimeType, `original-${photo.id}.jpg`),
       ])

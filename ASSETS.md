@@ -25,7 +25,7 @@ Les rendus bruts (`scripts/marketing/renders/`) ne sont pas versionnés.
 | `public/background/*.jpg`, `thumb-*.webp` | Les quatre décors de l'éditeur (showroom lumière, studio noir, studio blanc, showroom du soir), générés par Gemini le 24/11/2026 (`render.ts --scene=fond-…`) : vides, sans marque ni texte. Les vignettes en sont des réductions. |
 | `scripts/marketing/sources/{coupe,suv,berline,sportive}.webp` | Photos « avant » générées le 23/11/2026 pour la démonstration : voitures génériques, sans logo ni plaque lisible. Leurs silhouettes rappellent des modèles réels. |
 | `scripts/marketing/sources/citadine.webp` | Photo « avant » d'une citadine grise ordinaire sur un parc de bourg, générée le 13/12/2026 : sans logo ni plaque lisible (seule la bande bleue européenne porte une lettre, illisible à l'écran). |
-| `public/compare/<voiture>/` | La photo « avant » et ses vrais rendus sur les quatre décors, cadrés sur la photo par `compare_assets.py`. Le coupé n'a pas de rendu studio noir : celui qui avait été tiré a été refusé. |
+| `public/compare/<voiture>/` | La photo « avant » et ses vrais rendus sur les quatre décors, cadrés sur la photo par `compare_assets.py`, en 2000, 1000 (`-sm`) et 720 px (`-md`, la taille d'un écran de téléphone) de large, plus une vignette de 240 px. Le coupé n'a pas de rendu studio noir : celui qui avait été tiré a été refusé. |
 | `public/renders/<voiture>/` | Les mêmes rendus, entiers et non recadrés (sections « lot »). |
 | `public/compare/custom/*`, `public/features/votre-fond-logo.webp` | Démonstration « votre fond » : showroom généré, photo du coupé, logo fictif posé par `src/lib/logo-overlay.server.ts`. |
 | `public/features/generation.webp` | Moitié photo et moitié rendu du coupé (`site_images.py`). |

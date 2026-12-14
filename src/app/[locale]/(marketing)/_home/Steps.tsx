@@ -10,8 +10,8 @@ export function Steps() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/compare/citadine/before-sm.webp"
-          srcSet="/compare/citadine/before-md.webp 600w, /compare/citadine/before-sm.webp 1000w"
-          sizes="(min-width: 768px) 30vw, 100vw"
+          srcSet="/compare/citadine/before-md.webp 720w, /compare/citadine/before-sm.webp 1000w"
+          sizes="(min-width: 768px) 30vw, calc(100vw - 32px)"
           alt="Photo d'une citadine grise prise sur un parc d'occasion, devant un grillage et un entrepôt"
           width={1000}
           height={750}
@@ -43,8 +43,8 @@ export function Steps() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/compare/citadine/studio-noir-sm.webp"
-          srcSet="/compare/citadine/studio-noir-sm.webp 1000w, /compare/citadine/studio-noir.webp 2000w"
-          sizes="(min-width: 768px) 30vw, 100vw"
+          srcSet="/compare/citadine/studio-noir-md.webp 720w, /compare/citadine/studio-noir-sm.webp 1000w, /compare/citadine/studio-noir.webp 2000w"
+          sizes="(min-width: 768px) 30vw, calc(100vw - 32px)"
           alt="Rendu AutoStudio de la même citadine dans le décor studio noir"
           width={1000}
           height={750}

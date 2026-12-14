@@ -49,7 +49,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       </head>
       <body className="bg-white text-ink antialiased">
         <Providers>{children}</Providers>
-        <SpeedInsights />
+        {/* Its script is served by Vercel's edge (/_vercel/speed-insights): anywhere else,
+            `next start` on a developer's machine included, it is a 404 and a console error. */}
+        {process.env.VERCEL && <SpeedInsights />}
       </body>
     </html>
   )

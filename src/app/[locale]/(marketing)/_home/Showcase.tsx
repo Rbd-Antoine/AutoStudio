@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { cn } from '@/lib/utils'
 import { BeforeAfter } from '@/components/site/BeforeAfter'
 import {
@@ -14,16 +14,27 @@ export function Showcase({ note }: { note: string }) {
   const [decor, setDecor] = useState<DecorSlug>('showroom-lumiere')
   const decors = decorsFor(car)
 
+  // The chosen car's other renders are fetched once the gallery comes near the screen, so a
+  // click on a decor shows at once. Not earlier: on a phone they would compete with the hero.
+  const gallery = useRef<HTMLDivElement>(null)
+  const [near, setNear] = useState(false)
   useEffect(() => {
-    const id = window.setTimeout(() => {
-      for (const d of decorsFor(car)) {
-        const img = new Image()
-        img.sizes = '(min-width: 1024px) 66vw, 100vw'
-        img.srcset = comparePicture(car, d).srcSet
-      }
-    }, 400)
-    return () => window.clearTimeout(id)
-  }, [car])
+    const el = gallery.current
+    if (!el) return
+    const io = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) { setNear(true); io.disconnect() }
+    }, { rootMargin: '400px 0px' })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+  useEffect(() => {
+    if (!near) return
+    for (const d of decorsFor(car)) {
+      const img = new Image()
+      img.sizes = '(min-width: 1024px) 66vw, calc(100vw - 32px)'
+      img.srcset = comparePicture(car, d).srcSet
+    }
+  }, [car, near])
 
   const pickCar = (next: CarId) => {
     setCar(next)
@@ -31,12 +42,12 @@ export function Showcase({ note }: { note: string }) {
   }
 
   return (
-    <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-10">
+    <div ref={gallery} className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-10">
       <div>
       <BeforeAfter
         before={{ ...comparePicture(car, 'before'), alt: `Photo d'origine : ${carName(car).toLowerCase()} sur un parc de véhicules d'occasion` }}
         after={{ ...comparePicture(car, decor), alt: `Rendu AutoStudio : ${carName(car).toLowerCase()} dans le décor ${decorName(decor)}` }}
-        sizes="(min-width: 1024px) 66vw, 100vw"
+        sizes="(min-width: 1024px) 66vw, calc(100vw - 32px)"
         className="ring-1 ring-showroom-line"
       />
         <p className="mt-4 text-sm leading-relaxed text-[#9AA0A8]">{fr(note)}</p>
@@ -44,13 +55,13 @@ export function Showcase({ note }: { note: string }) {
       <div className="flex flex-col gap-8">
         <Picker
           label="La voiture"
-          items={SHOWCASE_CARS.map(c => ({ id: c.id, name: c.name, thumb: compareThumb(c.id, 'before'), large: `/compare/${c.id}/before-md.webp 600w` }))}
+          items={SHOWCASE_CARS.map(c => ({ id: c.id, name: c.name, thumb: compareThumb(c.id, 'before'), large: `/compare/${c.id}/before-md.webp 720w` }))}
           value={car}
           onPick={id => pickCar(id as CarId)}
         />
         <Picker
           label="Le décor"
-          items={decors.map(d => ({ id: d, name: decorName(d), thumb: compareThumb(car, d), large: `/compare/${car}/${d}-sm.webp 1000w` }))}
+          items={decors.map(d => ({ id: d, name: decorName(d), thumb: compareThumb(car, d), large: `/compare/${car}/${d}-md.webp 720w` }))}
           value={decor}
           onPick={id => setDecor(id as DecorSlug)}
         />

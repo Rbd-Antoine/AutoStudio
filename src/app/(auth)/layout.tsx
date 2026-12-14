@@ -60,7 +60,7 @@ export default async function AuthLayout({ children }: { children: React.ReactNo
           />
           <div className="absolute bottom-3 left-3 w-[32%] overflow-hidden rounded-md shadow-[0_8px_24px_-8px_rgba(0,0,0,0.7)] ring-2 ring-white">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/compare/berline/before-md.webp" alt="La photo d'origine, prise sur un parking" width={600} height={450} className="block aspect-[4/3] w-full object-cover" />
+            <img src="/compare/berline/before-md.webp" alt="La photo d'origine, prise sur un parking" width={720} height={540} className="block aspect-[4/3] w-full object-cover" />
             <span className="absolute left-1.5 top-1.5 rounded bg-black/70 px-1.5 py-0.5 text-[0.6875rem] font-semibold">Avant</span>
           </div>
           </div>

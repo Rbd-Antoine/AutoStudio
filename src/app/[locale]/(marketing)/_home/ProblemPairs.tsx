@@ -38,7 +38,7 @@ export function ProblemPairs() {
               <img
                 src={`/compare/${p.car}/${p.decor}-sm.webp`}
                 srcSet={comparePicture(p.car, p.decor).srcSet}
-                sizes="(min-width: 768px) 33vw, 100vw"
+                sizes="(min-width: 768px) 33vw, calc(100vw - 32px)"
                 alt={`Rendu AutoStudio dans le décor ${decorName(p.decor)}`}
                 width={1000}
                 height={750}
@@ -50,8 +50,8 @@ export function ProblemPairs() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={compareThumb(p.car, 'before')}
-                  srcSet={`${compareThumb(p.car, 'before')} 240w, /compare/${p.car}/before-md.webp 600w`}
-                  sizes="(min-width: 768px) 12vw, 34vw"
+                  srcSet={`${compareThumb(p.car, 'before')} 240w, /compare/${p.car}/before-md.webp 720w`}
+                  sizes="(min-width: 768px) 12vw, 31vw"
                   alt={p.beforeAlt}
                   width={240}
                   height={180}

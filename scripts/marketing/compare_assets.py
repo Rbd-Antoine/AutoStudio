@@ -17,8 +17,9 @@ zoom into the real render, so the car lands exactly where it is on the photo (no
 is refused only if the zoomed frame would leave the render, or the fit rotates the picture.
 The whole, unframed render is kept too, for the sections that show the room.
 
-Output, per car (2000 x 1500 for high-density screens, `-sm` at 1000 x 750, quality 84):
-  public/compare/<car>/before.webp, before-md.webp (600 x 450, the small "before" insets),
+Output, per car (2000 x 1500 for high-density screens, `-sm` at 1000 x 750, quality 84, `-md` at
+720 x 540, quality 80, what a phone screen needs):
+  public/compare/<car>/before.webp and its -sm, -md,
   <decor>.webp (framed on the photo), thumb-<name>.webp (240 x 180)
   public/renders/<car>/<decor>.webp (the whole render), -sm
 
@@ -57,6 +58,7 @@ def save(img: np.ndarray, path: Path) -> None:
     pil = Image.fromarray(img).resize((W, H), Image.Resampling.LANCZOS)
     pil.save(path.with_suffix(".webp"), quality=84, method=6)
     pil.resize((W // 2, H // 2), Image.Resampling.LANCZOS).save(path.parent / f"{path.stem}-sm.webp", quality=84, method=6)
+    pil.resize((720, 540), Image.Resampling.LANCZOS).save(path.parent / f"{path.stem}-md.webp", quality=80, method=6)
     pil.resize((240, 180), Image.Resampling.LANCZOS).save(path.parent / f"thumb-{path.stem}.webp", quality=80, method=6)
 
 
@@ -107,7 +109,6 @@ def main() -> None:
         out.mkdir(parents=True, exist_ok=True)
         photo = load(HERE / "sources" / f"{car}.webp")
         save(photo, out / "before")
-        Image.fromarray(photo).resize((600, 450), Image.Resampling.LANCZOS).save(out / "before-md.webp", quality=82, method=6)
         for d in DECORS:
             img = None
             for tag in TAGS:

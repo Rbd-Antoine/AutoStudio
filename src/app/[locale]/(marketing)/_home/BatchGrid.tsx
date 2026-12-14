@@ -15,7 +15,7 @@ export function BatchGrid() {
               <img
                 key={car}
                 src={`/compare/${car}/before-md.webp`}
-                srcSet={`/compare/${car}/thumb-before.webp 240w, /compare/${car}/before-md.webp 600w`}
+                srcSet={`/compare/${car}/thumb-before.webp 240w, /compare/${car}/before-md.webp 720w`}
                 sizes="(min-width: 1024px) 140px, (min-width: 640px) 18vw, 45vw"
                 alt=""
                 width={600}

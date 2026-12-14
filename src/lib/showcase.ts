@@ -40,10 +40,10 @@ export function carName(id: CarId): string {
   return SHOWCASE_CARS.find(c => c.id === id)?.name ?? id
 }
 
-/** A picture of the comparator set: 'before' or a decor, with its 1000 px and 2000 px files. */
+/** A picture of the comparator set: 'before' or a decor, with its 720, 1000 and 2000 px files (720 is what a phone needs). */
 export function comparePicture(car: CarId, name: 'before' | DecorSlug) {
   const base = `/compare/${car}/${name}`
-  return { src: `${base}.webp`, srcSet: `${base}-sm.webp 1000w, ${base}.webp 2000w` }
+  return { src: `${base}.webp`, srcSet: `${base}-md.webp 720w, ${base}-sm.webp 1000w, ${base}.webp 2000w` }
 }
 
 export function compareThumb(car: CarId, name: 'before' | DecorSlug) {

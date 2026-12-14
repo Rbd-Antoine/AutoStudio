@@ -196,6 +196,19 @@ export default function EditorClient() {
 
   useEffect(() => { refreshCredits() }, [refreshCredits])
 
+  // The workspace comes from /api/me, which can still be on its way when a dealer clicks right
+  // after the page opens (slow network, or a test). Asked again here rather than telling them
+  // to reload the page.
+  const ensureWorkspaceId = useCallback(async (): Promise<string | null> => {
+    if (workspaceId) return workspaceId
+    const id: string | null = await fetch('/api/me')
+      .then(r => (r.ok ? r.json() : null))
+      .then(d => d?.workspaceId ?? null)
+      .catch(() => null)
+    if (id) setWorkspaceId(id)
+    return id
+  }, [workspaceId])
+
   // The dealer's saved background and logo preferences, and the brand kit's logo.
   useEffect(() => {
     try {
@@ -294,8 +307,9 @@ export default function EditorClient() {
       focusAndScroll(uploadSectionRef)
       return
     }
-    if (!workspaceId) {
-      setGen({ status: 'error', error: 'Session non chargée — rechargez la page et réessayez.' })
+    const wsId = await ensureWorkspaceId()
+    if (!wsId) {
+      setGen({ status: 'error', error: 'Votre session a expiré : rechargez la page, puis reconnectez-vous si besoin.' })
       return
     }
     if (backgroundSlug === 'custom' && !customBg) {
@@ -322,7 +336,7 @@ export default function EditorClient() {
               images: [{ base64: p.base64, mimeType: p.mimeType }],
               backgroundSlug,
               characteristics: characteristics.trim() || undefined,
-              workspaceId,
+              workspaceId: wsId,
               ...(backgroundSlug === 'custom' && customBg ? { customBackground: splitDataUrl(customBg) } : {}),
               ...(withLogo ? { logo: { corner: logoCorner } } : {}),
             }),
@@ -382,12 +396,13 @@ export default function EditorClient() {
     } catch (err) {
       setGen({ status: 'error', error: err instanceof Error ? err.message : 'Erreur inconnue' })
     }
-  }, [files, workspaceId, backgroundSlug, characteristics, refreshCredits, customBg, logoOn, brandLogo, logoCorner])
+  }, [files, ensureWorkspaceId, backgroundSlug, characteristics, refreshCredits, customBg, logoOn, brandLogo, logoCorner])
 
   const handleRetouch = useCallback(async () => {
     if (!retouchText.trim() || !selected) return
-    if (!workspaceId) {
-      setRetouchError('Session non chargée — rechargez la page et réessayez.')
+    const wsId = await ensureWorkspaceId()
+    if (!wsId) {
+      setRetouchError('Votre session a expiré : rechargez la page, puis reconnectez-vous si besoin.')
       setRetouchStatus('error')
       return
     }
@@ -408,7 +423,7 @@ export default function EditorClient() {
         body: JSON.stringify({
           ...payload,
           instruction: retouchText.trim(),
-          workspaceId,
+          workspaceId: wsId,
           styleSlug: backgroundSlug,
         }),
       })
@@ -442,7 +457,7 @@ export default function EditorClient() {
       setRetouchError(err instanceof Error ? err.message : 'Erreur inconnue')
       setRetouchStatus('error')
     }
-  }, [retouchText, selected, workspaceId, backgroundSlug, refreshCredits])
+  }, [retouchText, selected, ensureWorkspaceId, backgroundSlug, refreshCredits])
 
   const handleDownload = async () => {
     const url = selected?.url
@@ -681,7 +696,7 @@ export default function EditorClient() {
                   {[
                     { label: 'Changer le fond',    icon: Palette,    onClick: () => focusAndScroll(styleSectionRef),        disabled: false },
                     { label: 'Modifier le prompt', icon: PenLine,   onClick: () => focusAndScroll(characteristicsRef),     disabled: false },
-                    { label: 'Regénérer',          icon: RefreshCw, onClick: () => { if (canGenerate) handleGenerate() },  disabled: !canGenerate },
+                    { label: 'Régénérer',          icon: RefreshCw, onClick: () => { if (canGenerate) handleGenerate() },  disabled: !canGenerate },
                     { label: 'Retoucher',          icon: Wand2,     onClick: () => focusAndScroll(retouchInputRef),        disabled: false },
                   ].map(action => (
                     <button
@@ -828,12 +843,12 @@ export default function EditorClient() {
               (that's where handleGenerate scrolls to) — only render this one for errors that
               happen once files exist, e.g. an API failure, so the message isn't duplicated. */}
           {gen.status === 'error' && files.length > 0 && (
-            <div className="order-10 lg:order-none rounded-2xl bg-rose-50 border border-rose-200 px-5 py-4 text-sm text-rose-700">
+            <div role="alert" className="order-10 lg:order-none rounded-2xl bg-rose-50 border border-rose-200 px-5 py-4 text-sm text-rose-700">
               {gen.error}
             </div>
           )}
           {partialError && (
-            <div className="order-10 lg:order-none rounded-2xl bg-amber-50 border border-amber-200 px-5 py-4 text-sm text-amber-700">
+            <div role="alert" className="order-10 lg:order-none rounded-2xl bg-amber-50 border border-amber-200 px-5 py-4 text-sm text-amber-700">
               {partialError}
             </div>
           )}

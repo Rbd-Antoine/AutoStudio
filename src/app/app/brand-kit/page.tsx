@@ -83,9 +83,11 @@ export default function BrandKitPage() {
       <div className="px-6 lg:px-10 py-8 max-w-[900px] space-y-6">
         {/* Business name */}
         <div className="rounded-2xl border border-accent-100 bg-white shadow-sm p-6">
-          <h2 className="font-display font-semibold text-base text-charcoal mb-4">Nom de l&apos;entreprise</h2>
+          <h2 id="brand-name-title" className="font-display font-semibold text-base text-charcoal mb-4">Nom de l&apos;entreprise</h2>
           <input
             type="text"
+            aria-labelledby="brand-name-title"
+            autoComplete="organization"
             value={businessName}
             onChange={e => setBusinessName(e.target.value)}
             placeholder="Concession Dupont"
@@ -99,6 +101,7 @@ export default function BrandKitPage() {
           <div className="flex items-center gap-5">
             <button
               onClick={() => fileRef.current?.click()}
+              aria-label={displayedLogo ? 'Changer le logo' : 'Importer un logo'}
               className="w-24 h-24 rounded-xl border-2 border-dashed border-accent-200 hover:border-accent-400 flex items-center justify-center bg-offwhite hover:bg-accent-50 transition-all shrink-0 overflow-hidden"
             >
               {displayedLogo
@@ -128,12 +131,14 @@ export default function BrandKitPage() {
           <div className="flex items-center gap-3">
             <input
               type="color"
+              aria-label="Couleur de marque"
               value={primaryColor}
               onChange={e => setPrimaryColor(e.target.value)}
               className="w-12 h-12 shrink-0 rounded-xl cursor-pointer bg-transparent border-0 p-0"
             />
             <input
               type="text"
+              aria-label="Code hexadécimal de la couleur"
               value={primaryColor}
               onChange={e => setPrimaryColor(e.target.value)}
               className="w-32 bg-offwhite border border-accent-200 rounded-lg px-3 py-2 text-sm font-mono uppercase text-charcoal focus:outline-none focus:border-accent-400"
@@ -143,7 +148,7 @@ export default function BrandKitPage() {
         </div>
 
         {error && (
-          <p className="text-sm text-rose-600 bg-rose-50 border border-rose-100 rounded-xl px-4 py-3">{error}</p>
+          <p role="alert" className="text-sm text-rose-600 bg-rose-50 border border-rose-100 rounded-xl px-4 py-3">{error}</p>
         )}
 
         <button

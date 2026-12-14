@@ -89,6 +89,7 @@ export default function BillingPage() {
   const [pricing, setPricing]             = useState<PricingData | null>(null)
   const [history, setHistory]             = useState<CreditTx[]>([])
   const [portalLoading, setPortalLoading] = useState(false)
+  const [portalError, setPortalError]     = useState<string | null>(null)
   const [checkoutLoading, setCheckoutLoading] = useState<string | null>(null)
   const [checkoutError, setCheckoutError]     = useState<string | null>(null)
   const [cancelLoading, setCancelLoading]     = useState(false)
@@ -229,18 +230,28 @@ export default function BillingPage() {
 
   const openPortal = useCallback(async () => {
     if (!workspace?.workspaceId || portalLoading) return
+    // A free workspace has no Stripe customer yet: the portal can only answer "no billing
+    // history". What such a dealer wants is to pick a plan, so the button leads there.
+    if (workspace.plan === 'FREE') {
+      const plans = document.getElementById('changer-de-plan')
+      plans?.scrollIntoView({ block: 'start' })
+      plans?.focus({ preventScroll: true })
+      return
+    }
     setPortalLoading(true)
+    setPortalError(null)
     try {
       const res = await fetch('/api/billing/portal', {
         method:  'POST',
         headers: { 'Content-Type': 'application/json' },
         body:    JSON.stringify({ workspaceId: workspace.workspaceId }),
       })
-      const { url, error } = await res.json()
-      if (!res.ok) throw new Error(error)
+      const { url, error } = await res.json().catch(() => ({}))
+      if (!res.ok || !url) throw new Error(error)
       window.location.href = url
     } catch (e) {
       console.error('[billing] portal error:', e)
+      setPortalError('Le portail de facturation est momentanément indisponible. Réessayez dans un instant.')
     } finally {
       setPortalLoading(false)
     }
@@ -269,10 +280,12 @@ export default function BillingPage() {
       // A caught-elsewhere real bug this session: an unhandled server exception (e.g. Stripe
       // misconfigured) returns a non-JSON body, and res.json() throwing was previously
       // swallowed silently here — the button just stopped spinning with zero explanation.
-      const { url, error } = await res.json().catch(() => {
+      const { url, error, message } = await res.json().catch(() => {
         throw new Error('Le paiement est temporairement indisponible. Réessayez dans un instant.')
       })
-      if (!res.ok) throw new Error(error ?? 'Le paiement a échoué. Réessayez.')
+      // `message` is the sentence meant for the dealer; `error` can be a code such as
+      // "email_not_verified", which must never reach the screen as is.
+      if (!res.ok) throw new Error(message ?? (error?.includes(' ') ? error : null) ?? 'Le paiement a échoué. Réessayez.')
       window.location.href = url
     } catch (e) {
       setCheckoutError(e instanceof Error ? e.message : 'Le paiement a échoué. Réessayez.')
@@ -308,10 +321,13 @@ export default function BillingPage() {
                 disabled={portalLoading || !workspace}
                 className="rounded-xl bg-accent-500 hover:bg-accent-600 disabled:opacity-50 text-white px-5 py-2.5 font-semibold text-sm transition-colors"
               >
-                {portalLoading ? 'Ouverture…' : 'Gérer mon plan'}
+                {portalLoading ? 'Ouverture…' : plan === 'FREE' ? 'Choisir un plan' : 'Gérer mon plan'}
               </button>
             </div>
           </div>
+          {portalError && (
+            <p role="alert" className="mt-3 text-sm text-rose-600 md:text-right">{portalError}</p>
+          )}
         </div>
       </section>
 
@@ -353,14 +369,24 @@ export default function BillingPage() {
             </ul>
 
             <div className="pt-4 border-t border-accent-100 flex flex-wrap items-center justify-between gap-3">
-              <button
-                onClick={openPortal}
-                disabled={portalLoading || !workspace}
-                className="hit-area relative text-accent-600 hover:text-accent-700 disabled:opacity-50 inline-flex items-center gap-1 text-sm font-medium"
-              >
-                Gérer mon plan
-                <ExternalLink className="w-3 h-3" strokeWidth={1.75} />
-              </button>
+              {plan === 'FREE' ? (
+                <button
+                  onClick={openPortal}
+                  disabled={!workspace}
+                  className="hit-area relative text-accent-600 hover:text-accent-700 disabled:opacity-50 inline-flex items-center gap-1 text-sm font-medium"
+                >
+                  Voir les plans
+                </button>
+              ) : (
+                <button
+                  onClick={openPortal}
+                  disabled={portalLoading || !workspace}
+                  className="hit-area relative text-accent-600 hover:text-accent-700 disabled:opacity-50 inline-flex items-center gap-1 text-sm font-medium"
+                >
+                  Gérer mon plan
+                  <ExternalLink className="w-3 h-3" strokeWidth={1.75} />
+                </button>
+              )}
               {plan !== 'FREE' && plan !== 'UNLIMITED' && (
                 <button
                   onClick={toggleCancellation}
@@ -430,7 +456,7 @@ export default function BillingPage() {
                 </p>
               </div>
             )}
-            <h2 className="font-display font-bold text-lg text-charcoal mb-3">Changer de plan</h2>
+            <h2 id="changer-de-plan" tabIndex={-1} className="font-display font-bold text-lg text-charcoal mb-3 outline-none">Changer de plan</h2>
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 items-stretch">
               {pricing.plans.map((p) => {
                 const isCurrent = p.id === plan
@@ -506,7 +532,7 @@ export default function BillingPage() {
               })}
             </div>
             {checkoutError && (
-              <p className="text-center text-sm text-rose-600 bg-rose-50 border border-rose-100 rounded-xl px-4 py-2.5 mt-4 max-w-md mx-auto">
+              <p role="alert" className="text-center text-sm text-rose-600 bg-rose-50 border border-rose-100 rounded-xl px-4 py-2.5 mt-4 max-w-md mx-auto">
                 {checkoutError}
               </p>
             )}

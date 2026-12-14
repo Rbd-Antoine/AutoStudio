@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { cn } from '@/lib/utils'
+import { fr } from '@/lib/typo'
 
 // A render annotated the way Florelis annotates its sketches (ported 14/12/2026): a numbered amber
 // disc on each thing worth noticing, a pen line from it to a white label from lg up, a numbered
@@ -55,7 +56,7 @@ export function Annotated({ src, srcSet, before, alt, beforeAlt, notes, sizes, c
                 <p key={`l${i}`} aria-hidden
                   className="absolute hidden max-w-[24%] -translate-y-1/2 rounded-[3px] bg-white px-2 py-1 text-[13px] font-semibold leading-snug text-as-ink shadow-[0_1px_4px_rgba(0,0,0,0.25)] lg:block"
                   style={{ left: `${lx}%`, top: `${ly}%` }}>
-                  {n.label}
+                  {fr(n.label)}
                 </p>
               )
             })}
@@ -75,7 +76,7 @@ export function Annotated({ src, srcSet, before, alt, beforeAlt, notes, sizes, c
           {notes.map((n, i) => (
             <li key={i} className="flex items-start gap-1.5">
               <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-as-action text-[11px] font-bold text-as-ink" aria-hidden>{i + 1}</span>
-              {n.label}
+              {fr(n.label)}
             </li>
           ))}
         </ol>

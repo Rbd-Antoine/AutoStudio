@@ -3,20 +3,24 @@ import { Annotated, type Note } from '@/components/croquis/Annotated'
 import { H2, H3, RULE, SOFT } from '@/components/croquis/styles'
 import { comparePicture } from '@/lib/showcase'
 
-// One render read like a plan (Florelis' annotated sketch): each disc sits on what the render of
-// the citadine in the daylight showroom (public/compare/citadine/showroom-lumiere) really shows,
-// placed on its 4:3 picture on 14/12/2026. Then what changes and what does not, as a table.
+// One render read like a plan (Florelis' annotated sketch): what a buyer's eye checks on a render,
+// each disc on the render of the citadine in the daylight showroom
+// (public/compare/citadine/showroom-lumiere, 4:3), compared with its photo on 14/12/2026:
+// 1. the rear wheel mirrored in the tiles; 2. the dark line where the front tyre meets the floor
+// (the rear one has it too); 3. the windscreen, where the showroom now shows through instead of the
+// car park; 4. the plate, already blank on the photo and blank on the render. AutoStudio never
+// blurs a plate itself (the prompt keeps it as photographed), so the note says where it was masked.
 const NOTES: Note[] = [
-  { x: 87, y: 84, label: 'Sol recréé, avec le reflet de la voiture', labelAt: [70, 95] },
-  { x: 51, y: 86, label: 'Ombre de contact sous chaque roue', labelAt: [26, 95] },
-  { x: 70, y: 44, label: "Carrosserie, vitres et jantes d'origine", labelAt: [60, 14] },
-  { x: 18, y: 69, label: "Plaque d'origine", labelAt: [2, 86] },
+  { x: 86, y: 77, label: 'Reflet de la voiture dans le carrelage', labelAt: [68, 92] },
+  { x: 51, y: 87, label: 'Ombre de contact sous chaque roue : la voiture est posée', labelAt: [22, 95] },
+  { x: 44, y: 37, label: 'Vitres : le showroom se voit au travers, plus le parking', labelAt: [52, 13] },
+  { x: 18, y: 68, label: 'Plaque masquée sur la photo : elle le reste sur le rendu', labelAt: [2, 83] },
 ]
 
 const ROWS: [string, string][] = [
-  ['Le décor : murs, vitrine, plafond', 'La voiture : carrosserie, couleur, jantes, vitres'],
-  ['Le sol, sa lumière et le reflet de la voiture', 'La plaque et les inscriptions déjà présentes'],
-  ["L'ombre de contact sous chaque roue", "Le cadrage et l'angle de votre photo"],
+  ['Le décor : murs, baies vitrées, plafond', 'La voiture : carrosserie, couleur, jantes'],
+  ["Ce qu'on voit à travers les vitres", 'La plaque, masquée ou non, et les inscriptions déjà présentes'],
+  ["Le sol, le reflet de la voiture et l'ombre de contact sous chaque roue", "Le cadrage et l'angle de votre photo"],
 ]
 
 export function AnnotatedRender() {

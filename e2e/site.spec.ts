@@ -79,6 +79,33 @@ test('accueil : l’encadré « Ce qu’AutoStudio vérifie » ne cite que de vr
   await expect(box.getByRole('listitem')).toHaveText([/bien une voiture/, /L’angle de la voiture/, /bien une photo/])
 })
 
+test('les notes manuscrites sont écrites au marqueur, sur le site comme à la connexion', async ({ page }) => {
+  // Permanent Marker, the felt pen dealers write prices with on a windscreen. next/font renames the
+  // family in production (__Permanent_Marker_…), hence the pattern; the face must also have really loaded.
+  for (const [path, note] of [['/', '#verifications'], ['/signin', 'aside span']] as const) {
+    await page.goto(path)
+    const el = page.locator(note).first()
+    expect(await el.evaluate(n => getComputedStyle(n).fontFamily)).toMatch(/Permanent[ _]Marker/)
+    // A browser only fetches a face it draws: the sign-in page hides its picture column on a phone.
+    if (!(await el.isVisible())) continue
+    const loaded = await page.evaluate(async () => {
+      await document.fonts.ready
+      return [...document.fonts].some(f => /Permanent[ _]Marker/.test(f.family) && f.status === 'loaded')
+    })
+    expect(loaded, `${path} : police du marqueur chargée`).toBe(true)
+  }
+})
+
+test('accueil : le rendu annoté montre le reflet, l’ombre, les vitres et la plaque', async ({ page }) => {
+  // Each note was checked against the citadine's photo and render on 14/12/2026: the wheel mirrored
+  // in the tiles, the dark line where each tyre meets the floor, the showroom seen through the
+  // windscreen where the photo showed the car park, the plate blank on both. AutoStudio never blurs
+  // a plate itself: the note says the plate was masked on the photo.
+  await page.goto('/')
+  const legend = page.locator('section[aria-labelledby="annote-title"] figure ol > li')
+  await expect(legend).toHaveText([/^1\s*Reflet/, /^2\s*Ombre de contact/, /^3\s*Vitres/, /^4\s*Plaque masquée sur la photo/])
+})
+
 test('accueil : le comparateur du haut se pilote au clavier', async ({ page }) => {
   await page.goto('/')
   await refuseCookies(page)

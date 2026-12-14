@@ -30,7 +30,7 @@ export function Hero({ freeRenders }: { freeRenders: number }) {
               sweep
             />
             <figcaption className={`${NOTE} mt-2 text-as-cream/85 sm:text-[19px]`}>
-              La photo prise sur le parc, puis son vrai rendu : faites glisser.
+              La photo prise sur le parc, puis son vrai rendu&nbsp;: faites glisser.
             </figcaption>
           </figure>
           <div className="lg:col-span-6 lg:col-start-1 lg:row-start-4">

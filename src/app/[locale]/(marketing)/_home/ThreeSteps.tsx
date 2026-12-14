@@ -88,7 +88,7 @@ export function ThreeSteps() {
             <p className={cn('mt-2 text-base', SOFT)}>
               {fr('Le rendu arrive en moins d’une minute, en haute définition. Téléchargez-le seul, ou tout le lot d’un coup, pour vos annonces et vos réseaux.')}
             </p>
-            <p className={cn(NOTE, 'mt-3')}>Pas de voiture sur la photo ? Le rendu est refusé, et rien n&apos;est débité.</p>
+            <p className={cn(NOTE, 'mt-3')}>{fr('Pas de voiture sur la photo ? Le rendu est refusé, et rien n’est débité.')}</p>
           </li>
         </ol>
       </div>

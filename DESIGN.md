@@ -12,7 +12,7 @@ comme un carnet d'atelier :
 - un papier crème ;
 - des titres étroits et serrés ;
 - de vrais rendus, posés à plat ;
-- des notes manuscrites et des flèches au stylo, qui montrent ce qu'il faut regarder.
+- des notes au marqueur et des flèches au stylo, qui montrent ce qu'il faut regarder.
 
 L'ambre du logo ne sert qu'à l'action. Les galeries de voitures, l'appel final et le pied de
 page sont sur l'encre.
@@ -51,8 +51,11 @@ les variables shadcn (`--primary`, `--border`…) y renvoient.
   Pendant le chargement, `Archivo Condensed Fallback` (Arial réduite) occupe la même largeur, pour
   que la page ne saute pas.
 - **Texte** : Inter, partout (site et application).
-- **Notes** : Architects Daughter, classe `NOTE`, seulement pour une légende ou une note courte à
-  côté d'une image. Jamais pour un paragraphe ni un bouton. Elle n'est chargée que par les pages
+- **Notes** : Permanent Marker, classe `NOTE`, seulement pour une légende ou une note courte à
+  côté d'une image. C'est l'écriture au marqueur des prix sur les pare-brise d'un parc d'occasion
+  (choisie le 14/12/2026 à la place de l'écriture d'architecte de Florelis, jugée hors du
+  garage). Ses minuscules sont de petites capitales : quelques mots, jamais un paragraphe ni un
+  bouton. `text-pretty` évite un mot seul en dernière ligne. Elle n'est chargée que par les pages
   publiques et les pages de connexion.
 - Typographie française : `fr()` (`src/lib/typo.ts`) met l'espace insécable avant `? ! : ; »` et
   après `«`.
@@ -62,6 +65,10 @@ les variables shadcn (`--primary`, `--border`…) y renvoient.
 
 - `HandArrow` : flèche au stylo, dans quatre directions, décorative (`aria-hidden`).
 - `Annotated` : un rendu avec des notes numérotées.
+  - Chaque note nomme ce qu'un acheteur regarde sur un rendu et qui se voit vraiment sur l'image
+    (accueil : reflet dans le carrelage, ombre de contact, showroom vu à travers les vitres,
+    plaque). Une note se vérifie en comparant le rendu à sa photo d'origine ; AutoStudio ne
+    floute jamais une plaque lui-même, aucune note ne le laisse croire.
   - Sur grand écran, chaque note est un libellé relié à un point par un trait.
   - Ailleurs, les notes forment une liste numérotée.
   - Un bouton montre la photo d'origine.
@@ -85,7 +92,7 @@ les variables shadcn (`--primary`, `--border`…) y renvoient.
   visible. Les ancres tombent sous l'en-tête (`scroll-margin-top`).
 - Le bandeau d'appel des pages (`CtaBand`) est en encre, collé au pied de page par un filet.
 - Pages de connexion : formulaire sur le papier, à droite un vrai rendu avec sa photo d'origine
-  et une légende manuscrite.
+  et une légende au marqueur.
 - Boutons `.btn` hauts d'au moins 44 px ; focus visible partout (encre sur le papier, sable sur
   l'encre).
 - Scroll natif. Le défilement doux ne sert qu'aux ancres et il est coupé en
@@ -122,4 +129,4 @@ coupé en `prefers-reduced-motion`. Le reste répond à une action du visiteur.
   - durée de promotion inventée.
 - Dégradés, halos, glassmorphism, grain, emojis, étincelles « IA ».
 - Animations d'apparition à chaque section, sections collantes géantes.
-- L'écriture manuscrite pour un paragraphe, un bouton ou un prix.
+- L'écriture au marqueur pour un paragraphe, un bouton ou un prix.
